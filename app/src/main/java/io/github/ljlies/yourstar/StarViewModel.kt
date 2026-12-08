@@ -1,0 +1,515 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.yourstar
+
+import android.app.Application
+import android.net.Uri
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.ljlies.yourstar.data.AppRecord
+import io.github.ljlies.yourstar.data.AppStore
+import io.github.ljlies.yourstar.data.FdroidIndex
+import io.github.ljlies.yourstar.data.FdroidRepo
+import io.github.ljlies.yourstar.data.FdroidRepoStore
+import io.github.ljlies.yourstar.data.Forge
+import io.github.ljlies.yourstar.data.ForgeApi
+import io.github.ljlies.yourstar.data.ForgeDetector
+import io.github.ljlies.yourstar.data.ForgeException
+import io.github.ljlies.yourstar.data.Installed
+import io.github.ljlies.yourstar.data.Matcher
+import io.github.ljlies.yourstar.data.Obtainium
+import io.github.ljlies.yourstar.data.Origin
+import io.github.ljlies.yourstar.data.PackageGuess
+import io.github.ljlies.yourstar.data.RepoIndex
+import io.github.ljlies.yourstar.data.RepoLink
+import io.github.ljlies.yourstar.data.Status
+import io.github.ljlies.yourstar.data.Tokens
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+/** What's on screen. */
+data class UiState(
+    val apps: List<AppRecord> = emptyList(),
+    val scanning: Boolean = false,
+    val progress: String? = null,
+    val lastScan: Long = 0,
+    /** Apps with a request to their forge in flight. */
+    val busy: Set<String> = emptySet(),
+    /** Hosts with a token. */
+    val tokenHosts: Set<String> = emptySet(),
+    val hostForges: Map<String, Forge> = emptyMap(),
+    /** An app the user wanted to star on a forge with no token yet: ask what to do. */
+    val tokenPrompt: String? = null,
+    val message: UserMessage? = null,
+) {
+    fun link(app: AppRecord): RepoLink? = app.repoUrl?.let { url -> RepoLink.parse(url) { hostForges[it] } }
+
+    /** Whether starring [app] can go through its forge's API (else it's done in the browser). */
+    fun canStar(app: AppRecord): Boolean = link(app)?.let { it.forge != Forge.OTHER } ?: false
+
+    fun hasToken(app: AppRecord): Boolean = link(app)?.host in tokenHosts
+
+    val queue: List<AppRecord>
+        get() = apps.filter { it.status == Status.QUEUE && it.repoUrl != null && it.installed }.sortedBy { it.label.lowercase() }
+}
+
+/** A message for the snackbar; [undo] offers to take back the last action. */
+data class UserMessage(val text: String, val undo: Boolean = false, val id: Long = System.nanoTime())
+
+class StarViewModel(app: Application) : AndroidViewModel(app) {
+    private val ctx get() = getApplication<Application>()
+    private val store = AppStore(app)
+    private val repoStore = FdroidRepoStore(app)
+    private val tokens = Tokens(app)
+    val settings = Settings(app)
+
+    private val _state = MutableStateFlow(UiState())
+    val state: StateFlow<UiState> = _state.asStateFlow()
+
+    private val _repos = MutableStateFlow(repoStore.load())
+    val repos: StateFlow<List<FdroidRepo>> = _repos.asStateFlow()
+
+    private val infoLoading = ConcurrentHashMap.newKeySet<String>()
+    private val infoLimit = Semaphore(4)
+
+    /** How to take back the last star/skip: the app as it was, and the star to restore through the API. */
+    private var undo: Pair<AppRecord, Boolean?>? = null
+
+    init {
+        _state.value = UiState(
+            apps = store.load(), lastScan = settings.lastScan, tokenHosts = tokens.hosts(), hostForges = settings.hostForges,
+        )
+        // The first time, look at the phone right away; then once a day, for new apps and new index entries
+        if (System.currentTimeMillis() - settings.lastScan > DAY) scan()
+    }
+
+    private fun str(id: Int, vararg args: Any): String = ctx.getString(id, *args)
+
+    private fun say(text: String, undo: Boolean = false) = _state.update { it.copy(message = UserMessage(text, undo)) }
+
+    fun messageShown(id: Long) = _state.update { if (it.message?.id == id) it.copy(message = null) else it }
+
+    private fun record(pkg: String): AppRecord? = _state.value.apps.firstOrNull { it.pkg == pkg }
+
+    /** Changes one app's record and saves them all. */
+    @Synchronized
+    private fun change(pkg: String, transform: (AppRecord) -> AppRecord) {
+        _state.update { s -> s.copy(apps = s.apps.map { if (it.pkg == pkg) transform(it) else it }) }
+        store.save(_state.value.apps)
+    }
+
+    @Synchronized
+    private fun replaceAll(apps: List<AppRecord>) {
+        _state.update { it.copy(apps = apps) }
+        store.save(apps)
+    }
+
+    private fun busy(pkg: String, on: Boolean) = _state.update { it.copy(busy = if (on) it.busy + pkg else it.busy - pkg) }
+
+    // ---- Finding the apps and their repositories ----
+
+    fun scan() {
+        if (_state.value.scanning) return
+        _state.update { it.copy(scanning = true, progress = str(R.string.scan_installed)) }
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { doScan() }
+                val withRepo = _state.value.apps.count { it.repoUrl != null && it.installed }
+                say(ctx.resources.getQuantityString(R.plurals.scan_done, withRepo, withRepo))
+            } catch (e: Exception) {
+                say(e.message ?: e.toString())
+            } finally {
+                settings.lastScan = System.currentTimeMillis()
+                _state.update { it.copy(scanning = false, progress = null, lastScan = settings.lastScan) }
+            }
+        }
+    }
+
+    private fun progress(text: String) = _state.update { it.copy(progress = text) }
+
+    private suspend fun doScan() = kotlinx.coroutines.coroutineScope {
+        val installed = Installed.list(ctx)
+
+        // The F-Droid indexes, a few at a time; a repository that can't be read now uses its last copy
+        val repos = _repos.value
+        val enabled = repos.filter { it.enabled }
+        val done = AtomicInteger(0)
+        progress(str(R.string.scan_repos, 0, enabled.size))
+        val limit = Semaphore(4)
+        val results: List<Pair<FdroidRepo, RepoIndex?>> = enabled.map { r ->
+            async {
+                limit.withPermit {
+                    val cached = repoStore.cached(r.address)
+                    val result = try {
+                        val idx = FdroidIndex.fetch(r.address, cached)
+                        if (idx !== cached) repoStore.cache(r.address, idx)
+                        r.copy(apps = idx.sources.size, error = null) to idx
+                    } catch (e: Exception) {
+                        r.copy(error = e.message ?: e.toString()) to cached
+                    }
+                    progress(str(R.string.scan_repos, done.incrementAndGet(), enabled.size))
+                    result
+                }
+            }
+        }.awaitAll()
+        val updated = results.associateBy({ it.first.address }, { it.first })
+        _repos.value = repos.map { updated[it.address] ?: it }
+        repoStore.save(_repos.value)
+
+        var apps = Matcher.merge(
+            _state.value.apps, installed,
+            results.mapNotNull { (r, idx) -> idx?.let { r.name to it.sources } },
+            store.obtainium(),
+            unavailable = results.filter { it.second == null }.map { it.first.name }.toSet(),
+        )
+        replaceAll(apps)
+
+        // Which forge runs on hosts the app doesn't know yet
+        val forges = settings.hostForges.toMutableMap()
+        val unknown = apps.mapNotNull { a -> a.repoUrl?.let { RepoLink.parse(it) } }
+            .filter { it.forge == Forge.OTHER && it.host !in RepoLink.KNOWN_OTHER && it.host !in forges }
+            .map { it.host }.distinct()
+        if (unknown.isNotEmpty()) {
+            progress(str(R.string.scan_hosts))
+            unknown.map { host -> async { limit.withPermit { host to ForgeDetector.detect(host) } } }.awaitAll()
+                .forEach { (host, forge) -> forges[host] = forge }
+            settings.hostForges = forges
+            _state.update { it.copy(hostForges = forges) }
+        }
+
+        // Package names that point to a repository: only for apps no source knows
+        if (settings.guessFromPackageNames) {
+            val toGuess = apps.filter { it.repoUrl == null && !it.guessed && it.installed }
+            val guessed = AtomicInteger(0)
+            var rateLimited = false
+            progress(str(R.string.scan_guess, 0, toGuess.size))
+            val found = toGuess.map { a ->
+                async {
+                    limit.withPermit {
+                        var result: AppRecord = a.copy(guessed = true)
+                        for (candidate in PackageGuess.candidates(a.pkg)) {
+                            if (rateLimited) { result = a; break }
+                            try {
+                                val info = ForgeApi.of(candidate.forge)!!.info(candidate, tokens.get(candidate.host))
+                                result = a.copy(
+                                    repoUrl = info.canonical.webUrl, origin = Origin(Origin.Kind.GUESS), guessed = true,
+                                    description = info.description, stars = info.stars, archived = info.archived,
+                                    starredByMe = info.starredByMe, infoAt = System.currentTimeMillis(),
+                                )
+                                break
+                            } catch (e: ForgeException) {
+                                if (e.kind == ForgeException.Kind.RATE_LIMITED) { rateLimited = true; result = a }
+                            } catch (e: IOException) {
+                                result = a // offline: try again next time
+                                break
+                            }
+                        }
+                        progress(str(R.string.scan_guess, guessed.incrementAndGet(), toGuess.size))
+                        result
+                    }
+                }
+            }.awaitAll().associateBy { it.pkg }
+            apps = _state.value.apps.map { found[it.pkg] ?: it }
+            replaceAll(apps)
+        }
+    }
+
+    // ---- Details from the forges ----
+
+    /** Fetches [pkg]'s repository details (description, stars, whether it's starred) when they're a day old. */
+    fun loadInfo(pkg: String, force: Boolean = false) {
+        val a = record(pkg) ?: return
+        val link = _state.value.link(a) ?: return
+        val api = ForgeApi.of(link.forge) ?: return
+        if (!force && System.currentTimeMillis() - a.infoAt < DAY) return
+        if (!infoLoading.add(pkg)) return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                infoLimit.withPermit {
+                    val info = api.info(link, tokens.get(link.host))
+                    change(pkg) {
+                        it.copy(
+                            repoUrl = if (info.canonical != link) info.canonical.webUrl else it.repoUrl,
+                            description = info.description, stars = info.stars, archived = info.archived,
+                            starredByMe = info.starredByMe, infoAt = System.currentTimeMillis(),
+                        )
+                    }
+                }
+            } catch (e: ForgeException) {
+                // Not found: don't ask again today; anything else: next time
+                if (e.kind == ForgeException.Kind.NOT_FOUND) change(pkg) { it.copy(infoAt = System.currentTimeMillis()) }
+            } catch (_: IOException) {
+            } finally {
+                infoLoading.remove(pkg)
+            }
+        }
+    }
+
+    // ---- Starring and skipping ----
+
+    /**
+     * The star: stars the app's repository through its forge's API. For a forge without one, the
+     * screen opens the repository in the browser and calls [markStarredByHand].
+     */
+    fun star(pkg: String) {
+        val a = record(pkg) ?: return
+        val link = _state.value.link(a) ?: return
+        val api = ForgeApi.of(link.forge) ?: return markStarredByHand(pkg)
+        val token = tokens.get(link.host) ?: run { _state.update { it.copy(tokenPrompt = pkg) }; return }
+        busy(pkg, true)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { api.setStarred(link, token, true) }
+                undo = a to (a.starredByMe == true)
+                change(pkg) {
+                    it.copy(
+                        status = Status.STARRED, byHand = false, decidedAt = System.currentTimeMillis(), starredByMe = true,
+                        stars = it.stars?.let { n -> if (a.starredByMe == true) n else n + 1 },
+                    )
+                }
+                say(str(R.string.starred_msg, a.label), undo = true)
+            } catch (e: Exception) {
+                say(errorText(e, link))
+            } finally {
+                busy(pkg, false)
+            }
+        }
+    }
+
+    /** Starred in the browser: the app only notes it. */
+    fun markStarredByHand(pkg: String) {
+        val a = record(pkg) ?: return
+        undo = a to null
+        change(pkg) { it.copy(status = Status.STARRED, byHand = true, decidedAt = System.currentTimeMillis()) }
+        _state.update { it.copy(tokenPrompt = null) }
+        say(str(R.string.starred_by_hand_msg, a.label), undo = true)
+    }
+
+    fun dismissTokenPrompt() = _state.update { it.copy(tokenPrompt = null) }
+
+    /**
+     * The crossed-out star: skips the app, after unstarring it first if the settings say so (and
+     * it's starred, or might be).
+     */
+    fun skip(pkg: String) {
+        val a = record(pkg) ?: return
+        val link = _state.value.link(a)
+        val api = link?.let { ForgeApi.of(it.forge) }
+        val token = link?.let { tokens.get(it.host) }
+        if (!settings.skipUnstars || api == null || token == null || a.starredByMe == false) {
+            undo = a to null
+            change(pkg) { it.copy(status = Status.SKIPPED, decidedAt = System.currentTimeMillis()) }
+            say(str(R.string.skipped_msg, a.label), undo = true)
+            return
+        }
+        busy(pkg, true)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { api.setStarred(link, token, false) }
+                undo = a to (a.starredByMe != false)
+                change(pkg) {
+                    it.copy(
+                        status = Status.SKIPPED, decidedAt = System.currentTimeMillis(), starredByMe = false, byHand = false,
+                        stars = it.stars?.let { n -> if (a.starredByMe == true) n - 1 else n },
+                    )
+                }
+                say(str(R.string.unstarred_skipped_msg, a.label), undo = true)
+            } catch (e: Exception) {
+                say(errorText(e, link))
+            } finally {
+                busy(pkg, false)
+            }
+        }
+    }
+
+    /** Unstars without changing where the app is (from the app's details). */
+    fun unstar(pkg: String) {
+        val a = record(pkg) ?: return
+        val link = _state.value.link(a) ?: return
+        val api = ForgeApi.of(link.forge) ?: return
+        val token = tokens.get(link.host) ?: run { say(str(R.string.need_token_msg, link.host)); return }
+        busy(pkg, true)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { api.setStarred(link, token, false) }
+                undo = a to true
+                change(pkg) {
+                    it.copy(
+                        status = if (it.status == Status.STARRED) Status.SKIPPED else it.status, starredByMe = false, byHand = false,
+                        stars = it.stars?.let { n -> if (a.starredByMe == true) n - 1 else n },
+                    )
+                }
+                say(str(R.string.unstarred_msg, a.label), undo = true)
+            } catch (e: Exception) {
+                say(errorText(e, link))
+            } finally {
+                busy(pkg, false)
+            }
+        }
+    }
+
+    fun requeue(pkg: String) {
+        val a = record(pkg) ?: return
+        undo = a to null
+        change(pkg) { it.copy(status = Status.QUEUE, byHand = false) }
+        say(str(R.string.requeued_msg, a.label), undo = true)
+    }
+
+    /** Takes back the last star, skip or move: the app goes back where it was, and so does its star. */
+    fun undo() {
+        val (before, star) = undo ?: return
+        undo = null
+        val link = _state.value.link(before)
+        val api = link?.let { ForgeApi.of(it.forge) }
+        val token = link?.let { tokens.get(it.host) }
+        if (star == null || api == null || token == null) {
+            change(before.pkg) { before }
+            return
+        }
+        busy(before.pkg, true)
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { api.setStarred(link, token, star) }
+                change(before.pkg) { before }
+            } catch (e: Exception) {
+                say(errorText(e, link))
+            } finally {
+                busy(before.pkg, false)
+            }
+        }
+    }
+
+    /** Sets the repository address by hand; empty clears it (the next refresh may find one again). */
+    fun setRepo(pkg: String, url: String) {
+        val clean = url.trim()
+        if (clean.isEmpty()) {
+            change(pkg) { it.copy(repoUrl = null, origin = null, infoAt = 0, description = null, stars = null, starredByMe = null, guessed = true) }
+            return
+        }
+        val link = RepoLink.parse(clean) { _state.value.hostForges[it] } ?: return say(str(R.string.bad_url_msg))
+        change(pkg) {
+            it.copy(
+                repoUrl = link.webUrl, origin = Origin(Origin.Kind.MANUAL), infoAt = 0,
+                description = null, stars = null, starredByMe = null,
+                status = if (it.repoUrl == null) Status.QUEUE else it.status,
+            )
+        }
+        // A host the app doesn't know yet: find out what it runs
+        if (link.forge == Forge.OTHER && link.host !in RepoLink.KNOWN_OTHER && link.host !in _state.value.hostForges) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val forge = ForgeDetector.detect(link.host)
+                setHostForge(link.host, forge)
+                loadInfo(pkg, force = true)
+            }
+        } else {
+            loadInfo(pkg, force = true)
+        }
+    }
+
+    private fun errorText(e: Exception, link: RepoLink): String = when {
+        e is ForgeException && e.kind == ForgeException.Kind.BAD_TOKEN -> str(R.string.error_bad_token, link.host)
+        e is ForgeException && e.kind == ForgeException.Kind.NO_PERMISSION -> str(R.string.error_no_permission, link.host)
+        e is ForgeException && e.kind == ForgeException.Kind.NOT_FOUND -> str(R.string.error_not_found, link.display)
+        e is ForgeException && e.kind == ForgeException.Kind.RATE_LIMITED -> str(R.string.error_rate, link.host)
+        e is IOException -> str(R.string.error_network, link.host)
+        else -> e.message ?: e.toString()
+    }
+
+    // ---- Accounts ----
+
+    fun token(host: String): String? = tokens.get(host)
+    fun tokenUser(host: String): String? = tokens.user(host)
+
+    /**
+     * Checks [token] with [host]'s forge and saves it. Returns an error to show, or null when it
+     * worked. An empty token removes it.
+     */
+    suspend fun saveToken(host: String, forge: Forge, token: String): String? {
+        if (token.isBlank()) {
+            tokens.set(host, null)
+            _state.update { it.copy(tokenHosts = tokens.hosts()) }
+            return null
+        }
+        val api = ForgeApi.of(forge) ?: return str(R.string.error_no_api, host)
+        return try {
+            val user = withContext(Dispatchers.IO) { api.whoAmI(host, token.trim()) }
+            tokens.set(host, token, user)
+            if (host != "github.com" && host !in RepoLink.KNOWN_GITLAB && host !in RepoLink.KNOWN_GITEA) setHostForge(host, forge)
+            _state.update { it.copy(tokenHosts = tokens.hosts()) }
+            // Whether each app is starred: worth asking again now that it can be asked
+            _state.value.apps.filter { _state.value.link(it)?.host == host }.forEach { a -> change(a.pkg) { it.copy(infoAt = 0) } }
+            null
+        } catch (e: ForgeException) {
+            if (e.kind == ForgeException.Kind.BAD_TOKEN) str(R.string.error_bad_token, host) else e.message
+        } catch (e: IOException) {
+            str(R.string.error_network, host)
+        } catch (e: Exception) {
+            // The Keystore can fail on some phones
+            e.message ?: e.toString()
+        }
+    }
+
+    fun setHostForge(host: String, forge: Forge) {
+        val m = settings.hostForges + (host to forge)
+        settings.hostForges = m
+        _state.update { it.copy(hostForges = m) }
+    }
+
+    /** Asks [host] which forge it runs. */
+    suspend fun detectForge(host: String): Forge = withContext(Dispatchers.IO) { ForgeDetector.detect(host) }
+
+    // ---- F-Droid repositories and Obtainium ----
+
+    fun setRepoEnabled(address: String, enabled: Boolean) = saveRepos(_repos.value.map { if (it.address == address) it.copy(enabled = enabled) else it })
+
+    fun addRepo(address: String, name: String) {
+        val a = FdroidIndex.normalizeAddress(address)
+        if (_repos.value.any { FdroidIndex.normalizeAddress(it.address) == a }) return
+        saveRepos(_repos.value + FdroidRepo(a, name.ifBlank { RepoLink.parse(a)?.host ?: a }))
+    }
+
+    fun removeRepo(address: String) = saveRepos(_repos.value.filter { it.address != address })
+
+    fun resetRepos() = saveRepos(FdroidRepo.DEFAULTS)
+
+    private fun saveRepos(list: List<FdroidRepo>) {
+        _repos.value = list
+        repoStore.save(list)
+    }
+
+    fun obtainiumCount(): Int = store.obtainium().size
+
+    fun importObtainium(uri: Uri) {
+        viewModelScope.launch {
+            val links = withContext(Dispatchers.IO) {
+                runCatching {
+                    ctx.contentResolver.openInputStream(uri)!!.use { Obtainium.parse(it.readBytes().toString(Charsets.UTF_8)) }
+                }.getOrNull()
+            }
+            if (links == null) {
+                say(str(R.string.obtainium_error))
+                return@launch
+            }
+            withContext(Dispatchers.IO) { store.saveObtainium(links) }
+            say(ctx.resources.getQuantityString(R.plurals.obtainium_imported, links.size, links.size))
+            scan()
+        }
+    }
+
+    private companion object {
+        const val DAY = 24 * 60 * 60 * 1000L
+    }
+}

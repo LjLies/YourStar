@@ -1,0 +1,1 @@
+Prima versione: la coda delle tue app open source, stelle su GitHub, GitLab e Forgejo/Gitea, repository dagli indici F-Droid, da Obtainium e dai nomi dei pacchetti.

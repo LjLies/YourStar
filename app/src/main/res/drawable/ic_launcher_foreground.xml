@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A star, with two glints of the night sky around it -->
+    <path android:fillColor="@color/launcher_star" android:strokeColor="@color/launcher_star"
+        android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M54.00,34.00L59.41,47.56L73.97,48.51L62.75,57.84L66.34,71.99L54.00,64.20L41.66,71.99L45.25,57.84L34.03,48.51L48.59,47.56Z" />
+    <path android:fillColor="@color/launcher_glint" android:pathData="M75,29Q76.32,33.68 81,35Q76.32,36.32 75,41Q73.68,36.32 69,35Q73.68,33.68 75,29Z" />
+    <path android:fillColor="@color/launcher_glint" android:pathData="M34,70Q34.88,73.12 38,74Q34.88,74.88 34,78Q33.12,74.88 30,74Q33.12,73.12 34,70Z" />
+</vector>

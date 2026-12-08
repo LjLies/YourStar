@@ -1,0 +1,1 @@
+First version: the queue of your open-source apps, starring on GitHub, GitLab and Forgejo/Gitea, repositories from F-Droid indexes, Obtainium and package names.

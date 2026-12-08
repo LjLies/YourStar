@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Indietro</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="save">Salva</string>
+    <string name="remove">Rimuovi</string>
+    <string name="undo">Annulla</string>
+    <string name="search">Cerca</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Ancora %d app</item>
+        <item quantity="many">Ancora %d app</item>
+        <item quantity="other">Ancora %d app</item>
+    </plurals>
+    <string name="refresh">Cerca di nuovo le app</string>
+    <string name="all_apps">Tutte le app</string>
+    <string name="settings">Impostazioni</string>
+    <string name="star">Metti la stella</string>
+    <string name="star_in_browser">Stella nel browser</string>
+    <string name="skip">Salta</string>
+    <string name="unstar">Togli la stella</string>
+    <string name="requeue">Rimetti in coda</string>
+    <string name="open_repo">Apri il repository</string>
+    <string name="tag_already_starred">Già con stella</string>
+    <string name="tag_archived">Archiviato</string>
+    <string name="origin_guess">Dal nome del pacchetto</string>
+    <string name="origin_manual">Aggiunto da te</string>
+    <string name="token_hint">Aggiungi un token per %1$s per mettere la stella alle sue app da qui, senza aprire il browser.</string>
+    <string name="add_token">Aggiungi un token</string>
+    <string name="welcome_title">Metti una stella alle app che usi</string>
+    <string name="welcome_body">YourStar trova quali delle tue app sono open source, e dove sta il loro codice. Poi dai una stella a quelle che ti piacciono, o saltale.</string>
+    <string name="welcome_button">Guarda le mie app</string>
+    <string name="done_title">Finito!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app con stella,</item>
+        <item quantity="many">%d app con stella,</item>
+        <item quantity="other">%d app con stella,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d saltata.</item>
+        <item quantity="many">%d saltate.</item>
+        <item quantity="other">%d saltate.</item>
+    </plurals>
+    <string name="no_token_title">Nessun token per %1$s</string>
+    <string name="no_token_body">Per mettere le stelle ai repository su %1$s da qui, YourStar ha bisogno di un token di accesso. Oppure apri il repository e metti la stella lì: conterà come fatto.</string>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Guardo le app installate…</string>
+    <string name="scan_repos">Leggo i repository F-Droid (%1$d di %2$d)…</string>
+    <string name="scan_hosts">Controllo i siti che ospitano il codice…</string>
+    <string name="scan_guess">Cerco repository dai nomi dei pacchetti (%1$d di %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app con un repository</item>
+        <item quantity="many">%d app con un repository</item>
+        <item quantity="other">%d app con un repository</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="starred_msg">Stella messa a %1$s</string>
+    <string name="starred_by_hand_msg">%1$s: metti la stella nel browser. Ora è tra quelle con stella</string>
+    <string name="skipped_msg">%1$s saltata</string>
+    <string name="unstarred_skipped_msg">Stella tolta a %1$s, saltata</string>
+    <string name="unstarred_msg">Stella tolta a %1$s</string>
+    <string name="requeued_msg">%1$s è di nuovo in coda</string>
+    <string name="need_token_msg">Prima aggiungi un token per %1$s</string>
+    <string name="bad_url_msg">Non è un indirizzo web</string>
+    <string name="error_bad_token">%1$s ha rifiutato il token: controllalo in Account</string>
+    <string name="error_no_permission">Il token per %1$s non può mettere stelle: vedi in Account il permesso che gli serve</string>
+    <string name="error_not_found">%1$s: repository non trovato</string>
+    <string name="error_rate">%1$s: troppe richieste, riprova più tardi</string>
+    <string name="error_network">Impossibile raggiungere %1$s</string>
+    <string name="error_no_api">%1$s non permette di mettere stelle da un\'app</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">In coda</string>
+    <string name="filter_starred">Con stella</string>
+    <string name="filter_skipped">Saltate</string>
+    <string name="filter_no_repo">Senza repository</string>
+    <string name="list_empty">Niente qui.</string>
+    <string name="no_repo_explained">Nessuna fonte sa dov\'è il codice di queste app. Se una è open source, aggiungi a mano il suo repository.</string>
+    <string name="not_installed">non installata</string>
+    <string name="installed_by">Installata da %1$s</string>
+    <string name="no_repo">Nessun repository noto.</string>
+    <string name="found_in">Da %1$s</string>
+    <string name="status_queue">In coda</string>
+    <string name="status_starred">Con stella</string>
+    <string name="status_starred_by_hand">Stella messa nel browser</string>
+    <string name="status_skipped">Saltata</string>
+    <string name="no_api_explained">%1$s non ha stelle che le app possano mettere: la stella apre il repository nel browser.</string>
+    <string name="search_github">Cerca su GitHub</string>
+    <string name="add_repo_address">Aggiungi il repository</string>
+    <string name="edit_repo_address">Cambia il repository</string>
+    <string name="repo_address">Repository</string>
+    <string name="repo_address_help">L\'indirizzo del codice sorgente dell\'app, ad esempio su GitHub, GitLab o Codeberg. Lascialo vuoto per toglierlo.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Stelle</string>
+    <string name="accounts">Account</string>
+    <string name="accounts_none">Ancora nessun token: le stelle aprono il browser</string>
+    <string name="settings_skip">La stella barrata</string>
+    <string name="skip_only">Salta solo l\'app</string>
+    <string name="skip_unstars">Toglie la stella all\'app, poi la salta</string>
+    <string name="settings_finding">Trovare i repository</string>
+    <string name="fdroid_repos">Repository F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d di %2$d in uso</string>
+    <string name="obtainium_import">Importa da Obtainium</string>
+    <string name="obtainium_import_desc">In Obtainium: Importa/esporta → Esporta, poi scegli qui il file</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d link da Obtainium</item>
+        <item quantity="many">%d link da Obtainium</item>
+        <item quantity="other">%d link da Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Non sembra un\'esportazione di Obtainium</string>
+    <string name="guess">Indovina dai nomi dei pacchetti</string>
+    <string name="guess_desc">io.github.utente.app è spesso github.com/utente/app: usato se il repository esiste</string>
+    <string name="settings_general">Generali</string>
+    <string name="settings_language">Lingua</string>
+    <string name="language_system">Sistema</string>
+    <string name="settings_about_desc">Versione, licenza, codice sorgente</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Mettere stelle tramite l\'API di un sito richiede un token di accesso per il tuo account lì. Ai token basta il permesso per le stelle; YourStar non li usa per altro.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">nessun token</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="many">%d app</item>
+        <item quantity="other">%d app</item>
+    </plurals>
+    <string name="add_server">Aggiungi un server</string>
+    <string name="add_server_help">Un GitLab, Forgejo o Gitea installato in proprio: il suo indirizzo.</string>
+    <string name="forge_other">nessuna API</string>
+    <string name="which_forge">Che software usa questo server?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Crea un token</string>
+    <string name="token_help_github">Crea un token \"fine-grained\". In \"Permissions\" aggiungi \"Starring\" e impostalo su \"Read and write\": non serve altro (l\'accesso ai repository può restare \"Public repositories\"). Va bene anche un token classico, con lo scope \"public_repo\", ma può fare molto più che mettere stelle.</string>
+    <string name="token_help_gitlab">Crea un personal access token con lo scope \"api\" (GitLab non ne ha uno più ristretto che possa mettere stelle). La pagina si apre con lo scope già selezionato.</string>
+    <string name="token_help_gitea">In \"Generate new token\", imposta il permesso \"user\" su \"Read and write\" e lascia stare gli altri.</string>
+    <string name="token_storage">Il token resta su questo telefono, cifrato con una chiave nel Keystore di Android, e non va nei backup.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">I repository F-Droid i cui indici dicono dov\'è il codice sorgente di ogni app. Quando due hanno la stessa app, vince quello più in alto nella lista.</string>
+    <string name="repos_add">Aggiungi un repository</string>
+    <string name="repos_address">Indirizzo</string>
+    <string name="repos_name">Nome (facoltativo)</string>
+    <string name="repos_error">Impossibile leggerlo: %1$s</string>
+    <string name="repos_remove_confirm">Rimuovere %1$s?</string>
+    <string name="repos_reset">Torna alla lista predefinita</string>
+    <string name="repos_reset_confirm">Sostituire la lista con quella predefinita?</string>
+
+    <!-- About -->
+    <string name="about_title">Informazioni</string>
+    <string name="about_body">Passa in rassegna le tue app open source installate, così puoi mettere una stella ai loro repository su GitHub, GitLab, Codeberg e simili: un piccolo grazie a chi le fa.</string>
+    <string name="about_how_title">Da dove vengono i repository</string>
+    <string name="about_how">Gli indici dei repository F-Droid (F-Droid, IzzyOnDroid e quelli dei singoli progetti) indicano il codice sorgente di ogni app. L\'esportazione di Obtainium aggiunge le app che segue, e nomi di pacchetto come io.github.utente.app portano a github.com/utente/app quando quel repository esiste. Puoi anche aggiungere o cambiare a mano il repository di qualsiasi app.</string>
+    <string name="about_privacy_title">Cosa esce dal telefono</string>
+    <string name="about_privacy">Gli indici F-Droid vengono scaricati per intero, così i repository non sanno quali app hai. I dettagli dei repository e le stelle passano per il sito dove sta ciascun repository (GitHub, GitLab, Codeberg…), con il tuo token se ne hai aggiunto uno.</string>
+    <string name="about_license">Software libero: GPL-3.0-or-later. Niente tracciamento, niente pubblicità, niente servizi Google.</string>
+    <string name="about_source">Codice sorgente</string>
+</resources>

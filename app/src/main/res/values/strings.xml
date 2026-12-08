@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">YourStar</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="remove">Remove</string>
+    <string name="undo">Undo</string>
+    <string name="search">Search</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">%d app to go</item>
+        <item quantity="other">%d apps to go</item>
+    </plurals>
+    <string name="refresh">Look for apps again</string>
+    <string name="all_apps">All apps</string>
+    <string name="settings">Settings</string>
+    <string name="star">Star</string>
+    <string name="star_in_browser">Star in the browser</string>
+    <string name="skip">Skip</string>
+    <string name="unstar">Unstar</string>
+    <string name="requeue">Back to the queue</string>
+    <string name="open_repo">Open the repository</string>
+    <string name="tag_already_starred">Already starred</string>
+    <string name="tag_archived">Archived</string>
+    <string name="origin_guess">From the package name</string>
+    <string name="origin_manual">Added by you</string>
+    <string name="token_hint">Add a token for %1$s to star its apps from here, without opening the browser.</string>
+    <string name="add_token">Add a token</string>
+    <string name="welcome_title">Star the apps you use</string>
+    <string name="welcome_body">YourStar finds which of your apps are open source, and where their code lives. Then give a star to the ones you like, or skip them.</string>
+    <string name="welcome_button">Look at my apps</string>
+    <string name="done_title">All done!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app starred,</item>
+        <item quantity="other">%d apps starred,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d skipped.</item>
+        <item quantity="other">%d skipped.</item>
+    </plurals>
+    <string name="no_token_title">No token for %1$s</string>
+    <string name="no_token_body">To star repositories on %1$s from here, YourStar needs an access token. Or open the repository and star it there: it will count as starred.</string>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Looking at the installed apps…</string>
+    <string name="scan_repos">Reading F-Droid repositories (%1$d of %2$d)…</string>
+    <string name="scan_hosts">Checking code hosting sites…</string>
+    <string name="scan_guess">Looking for repositories by package name (%1$d of %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app with a repository</item>
+        <item quantity="other">%d apps with a repository</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="starred_msg">Starred %1$s</string>
+    <string name="starred_by_hand_msg">%1$s: star it in the browser. It\'s now in Starred</string>
+    <string name="skipped_msg">Skipped %1$s</string>
+    <string name="unstarred_skipped_msg">Unstarred and skipped %1$s</string>
+    <string name="unstarred_msg">Unstarred %1$s</string>
+    <string name="requeued_msg">%1$s is back in the queue</string>
+    <string name="need_token_msg">Add a token for %1$s first</string>
+    <string name="bad_url_msg">That isn\'t a web address</string>
+    <string name="error_bad_token">%1$s refused the token: check it in Accounts</string>
+    <string name="error_no_permission">The token for %1$s isn\'t allowed to star: see Accounts for the permission it needs</string>
+    <string name="error_not_found">%1$s: repository not found</string>
+    <string name="error_rate">%1$s: too many requests, try again later</string>
+    <string name="error_network">Can\'t reach %1$s</string>
+    <string name="error_no_api">%1$s has no way to star from an app</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Queue</string>
+    <string name="filter_starred">Starred</string>
+    <string name="filter_skipped">Skipped</string>
+    <string name="filter_no_repo">No repository</string>
+    <string name="list_empty">Nothing here.</string>
+    <string name="no_repo_explained">No source knows where these apps\' code is. If one is open source, add its repository by hand.</string>
+    <string name="not_installed">not installed</string>
+    <string name="installed_by">Installed by %1$s</string>
+    <string name="no_repo">No repository known.</string>
+    <string name="found_in">From %1$s</string>
+    <string name="status_queue">In the queue</string>
+    <string name="status_starred">Starred</string>
+    <string name="status_starred_by_hand">Starred in the browser</string>
+    <string name="status_skipped">Skipped</string>
+    <string name="no_api_explained">%1$s has no starring that apps can use: the star opens the repository in the browser.</string>
+    <string name="search_github">Search on GitHub</string>
+    <string name="add_repo_address">Add the repository</string>
+    <string name="edit_repo_address">Change the repository</string>
+    <string name="repo_address">Repository</string>
+    <string name="repo_address_help">The address of the app\'s source code, e.g. on GitHub, GitLab or Codeberg. Leave it empty to remove it.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Starring</string>
+    <string name="accounts">Accounts</string>
+    <string name="accounts_none">No tokens yet: stars open the browser</string>
+    <string name="settings_skip">The crossed-out star</string>
+    <string name="skip_only">Only skips the app</string>
+    <string name="skip_unstars">Unstars the app, then skips it</string>
+    <string name="settings_finding">Finding repositories</string>
+    <string name="fdroid_repos">F-Droid repositories</string>
+    <string name="fdroid_repos_desc">%1$d of %2$d in use</string>
+    <string name="obtainium_import">Import from Obtainium</string>
+    <string name="obtainium_import_desc">In Obtainium: Import/export → Export, then pick the file here</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d link from Obtainium</item>
+        <item quantity="other">%d links from Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">That doesn\'t look like an Obtainium export</string>
+    <string name="guess">Guess from package names</string>
+    <string name="guess_desc">io.github.user.app is often github.com/user/app: used when the repository exists</string>
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="settings_about_desc">Version, license, source code</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Starring through a site\'s API needs an access token for your account there. Tokens only need permission to star; YourStar uses them for nothing else.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">no token</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="add_server">Add a server</string>
+    <string name="add_server_help">A self-hosted GitLab, Forgejo or Gitea: its address.</string>
+    <string name="forge_other">no API</string>
+    <string name="which_forge">Which software does this server run?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Create a token</string>
+    <string name="token_help_github">Create a fine-grained token. Under \"Permissions\", add \"Starring\" and set it to \"Read and write\": that\'s all it needs (repository access can stay at \"Public repositories\"). A classic token works too, with the \"public_repo\" scope, but it can do much more than starring.</string>
+    <string name="token_help_gitlab">Create a personal access token with the \"api\" scope (GitLab has no narrower one that can star). The page opens with it already selected.</string>
+    <string name="token_help_gitea">Under \"Generate new token\", set the \"user\" permission to \"Read and write\" and leave the others alone.</string>
+    <string name="token_storage">The token stays on this phone, encrypted with a key in the Android Keystore, and isn\'t backed up.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">The F-Droid repositories whose indexes say where each app\'s source code is. When two have the same app, the one higher in the list wins.</string>
+    <string name="repos_add">Add a repository</string>
+    <string name="repos_address">Address</string>
+    <string name="repos_name">Name (optional)</string>
+    <string name="repos_error">Couldn\'t read it: %1$s</string>
+    <string name="repos_remove_confirm">Remove %1$s?</string>
+    <string name="repos_reset">Back to the default list</string>
+    <string name="repos_reset_confirm">Replace the list with the default one?</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_body">Goes through your installed open-source apps, so you can star their repositories on GitHub, GitLab, Codeberg and the like: a small thank-you to the people who make them.</string>
+    <string name="about_how_title">Where the repositories come from</string>
+    <string name="about_how">The indexes of F-Droid repositories (F-Droid, IzzyOnDroid and projects\' own) list each app\'s source code. Obtainium\'s export adds the apps it follows, and package names like io.github.user.app point to github.com/user/app when that repository exists. You can also add or change any app\'s repository by hand.</string>
+    <string name="about_privacy_title">What leaves the phone</string>
+    <string name="about_privacy">The F-Droid indexes are downloaded whole, so the repositories don\'t learn which apps you have. Repository details and stars go to the site each repository is on (GitHub, GitLab, Codeberg…), with your token when you added one.</string>
+    <string name="about_license">Free software: GPL-3.0-or-later. No tracking, no ads, no Google services.</string>
+    <string name="about_source">Source code</string>
+</resources>
