@@ -426,7 +426,8 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     /** What went wrong, and below it the site's own answer (status and message), to know exactly why. */
     private fun errorText(e: Exception, link: RepoLink): String = when {
         e is ForgeException && e.kind == ForgeException.Kind.BAD_TOKEN -> str(R.string.error_bad_token, link.host)
-        e is ForgeException && e.kind == ForgeException.Kind.NO_PERMISSION -> str(R.string.error_no_permission, link.host)
+        e is ForgeException && e.kind == ForgeException.Kind.NO_PERMISSION ->
+            if (link.forge == Forge.GITHUB) str(R.string.error_no_permission_github) else str(R.string.error_no_permission, link.host)
         e is ForgeException && e.kind == ForgeException.Kind.NOT_FOUND -> str(R.string.error_not_found, link.display)
         e is ForgeException && e.kind == ForgeException.Kind.RATE_LIMITED -> str(R.string.error_rate, link.host)
         e is IOException -> str(R.string.error_network, link.host)

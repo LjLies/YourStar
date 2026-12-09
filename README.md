@@ -52,7 +52,7 @@ first, with a button to search GitHub for the package name.
 
 | Site | API | Token |
 |---|---|---|
-| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | Fine-grained: *Account permissions → Starring: Read and write* (nothing else). Classic: `public_repo` |
+| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | Fine-grained: *Repository access: Public repositories* (with "All" or "Only select" repositories it can only reach your own, and GitHub answers "Resource not accessible by personal access token") and *Starring: Read and write* in the user permissions. Classic: `public_repo` |
 | GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | Personal access token with `api` (no narrower scope can star) |
 | Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | `user`: Read and write |
 | Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
