@@ -1,4 +1,4 @@
-<p>YourStar telefonunuzda yüklü açık kaynaklı uygulamaları gözden geçirir; böylece depolarını GitHub, GitLab, Codeberg ve benzerlerinde yıldızlayabilirsiniz: onları yapanlara küçük bir teşekkür.</p>
+<p>YourStar telefonunuzda yüklü açık kaynaklı uygulamaları gözden geçirir; böylece depolarını GitHub, GitLab, Codeberg ve benzerlerinde yıldızlayabilirsiniz.</p>
 <p>Henüz yıldızlanmamış uygulamalar bir sırada bekler. Bir uygulamanın deposunu yıldızlamak için yıldızına dokunun (site onaylayınca dolu olur; kaldırmak için yeniden dokunun) ya da atlamak için uygulamayı kaydırıp kaldırın. Sitesinde zaten yıldızladığınız uygulamalar doğrudan Yıldızlı bölümüne gider. Her uygulama kendi filtresinde (Sırada, Yıldızlı, Atlananlar, Deposuz) kalır ve orada fikrinizi değiştirebilirsiniz.</p>
 <p><b>Depolar nereden geliyor</b></p>
 <ul>
@@ -12,4 +12,4 @@
 <li>GitHub, GitLab (gitlab.com ve kendi kurulumlar, örn. KDE, GNOME) ve Forgejo/Gitea (Codeberg ve kendi kurulumlar) doğrudan yıldızlanır: oturum açarak (GitHub, gitlab.com) veya hesabınızın erişim belirteciyle.</li>
 <li>Başka yerlerde ya da belirteç olmadan yıldız, depoyu tarayıcıda açar; orada yıldızlarsınız.</li>
 </ul>
-<p>Belirteçler telefonda kalır, Android Keystore'daki bir anahtarla şifrelenir. İzleme yok, reklam yok, Google hizmeti yok.</p>
+<p>Belirteçler telefonda kalır, Android Keystore'daki bir anahtarla şifrelenir.</p>

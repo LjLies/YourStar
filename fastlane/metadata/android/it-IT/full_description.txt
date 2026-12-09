@@ -1,4 +1,4 @@
-<p>YourStar passa in rassegna le app open source installate sul telefono, così puoi mettere una stella ai loro repository su GitHub, GitLab, Codeberg e simili: un piccolo grazie a chi le fa.</p>
+<p>YourStar passa in rassegna le app open source installate sul telefono, così puoi mettere una stella ai loro repository su GitHub, GitLab, Codeberg e simili.</p>
 <p>Le app ancora senza stella aspettano in coda. Tocca la stella di un'app per metterla al suo repository (diventa piena quando il sito lo conferma; toccala di nuovo per toglierla), o scorri via l'app per saltarla. Le app a cui hai già messo la stella sul loro sito vanno direttamente tra quelle con stella. Ogni app resta sotto il suo filtro (In coda, Con stella, Saltate, Senza repository), dove puoi cambiare idea.</p>
 <p><b>Da dove vengono i repository</b></p>
 <ul>
@@ -12,4 +12,4 @@
 <li>Su GitHub, GitLab (gitlab.com e installazioni proprie, ad es. KDE, GNOME) e Forgejo/Gitea (Codeberg e installazioni proprie) la stella si mette direttamente, accedendo (GitHub, gitlab.com), o con un token di accesso del tuo account.</li>
 <li>Altrove, o senza token, la stella apre il repository nel browser per metterla lì.</li>
 </ul>
-<p>I token restano sul telefono, cifrati con una chiave nel Keystore di Android. Niente tracciamento, niente pubblicità, niente servizi Google.</p>
+<p>I token restano sul telefono, cifrati con una chiave nel Keystore di Android.</p>

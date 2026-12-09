@@ -1,4 +1,4 @@
-<p>YourStar repassa les apps de codi obert instal·lades al teu telèfon, perquè puguis posar una estrella als seus repositoris a GitHub, GitLab, Codeberg i similars: un petit agraïment a qui les fa.</p>
+<p>YourStar repassa les apps de codi obert instal·lades al teu telèfon, perquè puguis posar una estrella als seus repositoris a GitHub, GitLab, Codeberg i similars.</p>
 <p>Les apps que encara no tenen estrella esperen en una cua. Toca l'estrella d'una app per posar-la al seu repositori (s'omple quan el lloc ho confirma; torna a tocar-la per treure-la), o llisca l'app cap a un costat per ometre-la. Les apps a les quals ja has posat estrella al seu lloc van directament a Amb estrella. Cada app es queda sota el seu filtre (A la cua, Amb estrella, Omeses, Sense repositori), on pots canviar d'idea.</p>
 <p><b>D'on surten els repositoris</b></p>
 <ul>
@@ -12,4 +12,4 @@
 <li>GitHub, GitLab (gitlab.com i instal·lacions pròpies, p. ex. KDE, GNOME) i Forgejo/Gitea (Codeberg i instal·lacions pròpies) reben l'estrella directament, iniciant la sessió (GitHub, gitlab.com) o amb un token d'accés del teu compte.</li>
 <li>A la resta de llocs, o sense token, l'estrella obre el repositori al navegador per posar-la-hi.</li>
 </ul>
-<p>Els tokens es queden al telèfon, xifrats amb una clau a l'Android Keystore. Sense seguiment, sense publicitat, sense serveis de Google.</p>
+<p>Els tokens es queden al telèfon, xifrats amb una clau a l'Android Keystore.</p>
