@@ -6,6 +6,7 @@ package io.github.ljlies.yourstar.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontFamily
@@ -198,6 +199,13 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                             ) {
                                 Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
                                 Text(stringResource(R.string.sign_in_copy_open, site), modifier = Modifier.padding(start = 8.dp))
+                            }
+                            // For signing in from another device, e.g. a computer already signed in to the site
+                            SelectionContainer {
+                                Text(
+                                    stringResource(R.string.sign_in_elsewhere, c.verificationUri),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)

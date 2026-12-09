@@ -139,6 +139,7 @@
     <string name="sign_in_phishing">Inserisci solo codici che YourStar ti ha appena mostrato qui: il codice di qualcun altro darebbe l\'accesso a lui.</string>
     <string name="sign_in_waiting">Aspetto che tu lo approvi su %1$s…</string>
     <string name="sign_in_copy_open">Copia il codice e apri %1$s</string>
+    <string name="sign_in_elsewhere">Oppure, su un altro dispositivo, vai su %1$s e inserisci lì il codice.</string>
     <string name="sign_in_code_help">Inserisci questo codice su %1$s per permettere a YourStar di mettere stelle per te:</string>
     <string name="sign_in_help">Accedi con il tuo account GitHub: YourStar mostra un codice, lo approvi su github.com, ed è fatta. Chiede lo scope \"public_repo\", che GitHub richiede per le stelle; permette anche di modificare i tuoi repository pubblici, cosa che YourStar non fa mai.</string>
     <string name="sign_in_help_gitlab">Accedi con il tuo account GitLab: YourStar mostra un codice, lo approvi su gitlab.com, ed è fatta. GitLab richiede lo scope \"api\" per le stelle, e dà accesso completo al tuo account GitLab; YourStar lo usa solo per mettere e togliere stelle.</string>

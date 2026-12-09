@@ -135,6 +135,7 @@
     <string name="sign_in_phishing">Only ever enter a code YourStar has just shown you here: someone else\'s code would give them access instead.</string>
     <string name="sign_in_waiting">Waiting for you to approve it on %1$s…</string>
     <string name="sign_in_copy_open">Copy the code and open %1$s</string>
+    <string name="sign_in_elsewhere">Or, on another device, go to %1$s and enter the code there.</string>
     <string name="sign_in_code_help">Enter this code on %1$s to let YourStar star repositories for you:</string>
     <string name="sign_in_help">Sign in with your GitHub account: YourStar shows a code, you approve it on github.com, and that\'s it. It asks for the \"public_repo\" scope, which GitHub requires for starring; it also allows changing your own public repositories, which YourStar never does.</string>
     <string name="sign_in_help_gitlab">Sign in with your GitLab account: YourStar shows a code, you approve it on gitlab.com, and that\'s it. GitLab requires the \"api\" scope for starring, and it gives full access to your GitLab account; YourStar only ever uses it to star and unstar.</string>
