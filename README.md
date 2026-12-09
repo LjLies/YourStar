@@ -4,9 +4,10 @@ Goes through the open-source apps installed on your Android phone, so you can st
 repositories on GitHub, GitLab, Codeberg and the like, or donate.
 
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="The queue by day: each app with its repository and its star, one just starred and fading">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="30%" alt="The queue by night">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="30%" alt="The accounts: a token per site">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="23%" alt="The queue by day: each app with its repository and its star, one just starred and fading">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="23%" alt="The queue by night">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="23%" alt="An app's details: YourStar's own entry, starred, with its repository and actions">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="23%" alt="The accounts: a token per site">
 </p>
 
 ## How it works
