@@ -1,0 +1,6 @@
+Prima versione stabile.
+• Una coda delle tue app open source installate: tocca la stella per metterla al repository, scorri per saltare.
+• Repository dagli indici F-Droid (F-Droid, IzzyOnDroid e una trentina di altri), da Obtainium e dai nomi dei pacchetti, o aggiunti a mano.
+• Accedi con GitHub, gitlab.com o Codeberg, o usa un token; le app che hai già stellato saltano la coda.
+• Link per donare da F-Droid, FUNDING.yml e funding.json; Bitcoin e Litecoin si aprono in un wallet.
+• Chiede prima di scaricare gli indici con i dati mobili. 19 lingue.

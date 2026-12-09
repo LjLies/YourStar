@@ -1,0 +1,6 @@
+First stable release.
+• A queue of your installed open-source apps: tap the star to star a repository, swipe to skip.
+• Repositories from F-Droid indexes (F-Droid, IzzyOnDroid and ~30 more), Obtainium and package names, or added by hand.
+• Sign in with GitHub, gitlab.com or Codeberg, or use a token; apps you already starred skip the queue.
+• Donate links from F-Droid, FUNDING.yml and funding.json; Bitcoin and Litecoin open in a wallet.
+• Asks before downloading indexes on mobile data. 19 languages.
