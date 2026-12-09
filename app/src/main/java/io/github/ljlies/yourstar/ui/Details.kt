@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
@@ -91,7 +92,7 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
                     if (app.status == Status.QUEUE) AssistChip(
                         onClick = { actions.skip(app); onDismiss() },
                         label = { Text(stringResource(R.string.skip)) },
-                        leadingIcon = { StarOffIcon(null, size = 18.dp) },
+                        leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
                     )
                     if (app.status == Status.SKIPPED) AssistChip(
                         onClick = { actions.requeue(app); onDismiss() },

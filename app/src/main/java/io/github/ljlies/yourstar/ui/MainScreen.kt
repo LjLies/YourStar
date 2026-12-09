@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -279,7 +280,7 @@ private fun SwipeAway(onSwipe: (() -> Unit)?, requeue: Boolean, modifier: Modifi
             ) {
                 if (active) {
                     if (requeue) Icon(Icons.Rounded.Replay, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
-                    else StarOffIcon(null, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = 28.dp)
+                    else Icon(Icons.Rounded.VisibilityOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
                 }
             }
         },

@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.util.LruCache
 import android.widget.Toast
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -35,7 +33,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
@@ -49,14 +46,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -157,20 +149,6 @@ fun ConfirmDialog(text: String, onYes: () -> Unit, onNo: () -> Unit) {
         confirmButton = { TextButton(onClick = onYes) { Text(stringResource(R.string.ok)) } },
         dismissButton = { TextButton(onClick = onNo) { Text(stringResource(R.string.cancel)) } },
     )
-}
-
-/** The crossed-out star: an outlined star with a slash through it, cut out of the star. */
-@Composable
-fun StarOffIcon(contentDescription: String?, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current, size: Dp = 24.dp) {
-    Box(modifier.size(size).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-        Icon(Icons.Rounded.StarOutline, contentDescription, tint = tint, modifier = Modifier.fillMaxSize())
-        Canvas(Modifier.fillMaxSize()) {
-            val a = Offset(size.toPx() * 0.12f, size.toPx() * 0.12f)
-            val b = Offset(size.toPx() * 0.88f, size.toPx() * 0.88f)
-            drawLine(Color.Black, a, b, strokeWidth = 5.5f * density, cap = StrokeCap.Round, blendMode = BlendMode.Clear)
-            drawLine(tint, a, b, strokeWidth = 2f * density, cap = StrokeCap.Round)
-        }
-    }
 }
 
 private val iconCache = LruCache<String, ImageBitmap>(200)
