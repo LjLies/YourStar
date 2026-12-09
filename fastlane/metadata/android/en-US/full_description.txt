@@ -9,7 +9,7 @@
 </ul>
 <p><b>Starring</b></p>
 <ul>
-<li>GitHub, GitLab (gitlab.com and self-hosted, e.g. KDE, GNOME) and Forgejo/Gitea (Codeberg and self-hosted) are starred directly, with an access token for your account. On GitHub a fine-grained token needs only the "Starring" permission.</li>
+<li>GitHub, GitLab (gitlab.com and self-hosted, e.g. KDE, GNOME) and Forgejo/Gitea (Codeberg and self-hosted) are starred directly, by signing in to GitHub, or with an access token for your account.</li>
 <li>Elsewhere, or without a token, the star opens the repository in the browser to star it there.</li>
 </ul>
 <p>Tokens stay on the phone, encrypted with a key in the Android Keystore. No tracking, no ads, no Google services.</p>

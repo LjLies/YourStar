@@ -24,12 +24,63 @@ class Tokens(context: Context) {
 
     fun hosts(): Set<String> = prefs.all.keys.filter { it.startsWith(TOKEN) }.map { it.removePrefix(TOKEN) }.toSet()
 
-    fun get(host: String): String? = prefs.getString(TOKEN + host, null)?.let { runCatching { decrypt(it) }.getOrNull() }
+    /** The token as stored, even if it has expired: for showing, not for using. */
+    fun stored(host: String): String? = prefs.getString(TOKEN + host, null)?.let { runCatching { decrypt(it) }.getOrNull() }
+
+    /** Whether the token came from signing in (and is renewed by the app), rather than being pasted. */
+    fun signedIn(host: String): Boolean = prefs.contains(REFRESH + host) || prefs.getBoolean(SIGNED_IN + host, false)
+
+    /**
+     * A token to use: renewed first when it has expired or is about to (blocking: call off the
+     * main thread). null when there's none, or it expired and couldn't be renewed: then it's
+     * removed, and [lost] says the user has to sign in again.
+     */
+    @Synchronized
+    fun get(host: String): String? {
+        val token = stored(host) ?: return null
+        val expiresAt = prefs.getLong(EXPIRES + host, 0)
+        if (expiresAt == 0L || System.currentTimeMillis() < expiresAt - RENEW_MARGIN) return token
+        val refresh = prefs.getString(REFRESH + host, null)?.let { runCatching { decrypt(it) }.getOrNull() }
+        val renewed = refresh?.let { renew?.invoke(host, it) }
+        return when {
+            renewed != null -> {
+                saveGrant(host, renewed, user(host))
+                renewed.accessToken
+            }
+            // Offline: try the old one, and renew next time
+            refresh != null && lastRenewOffline -> token
+            else -> {
+                set(host, null)
+                lost += host
+                null
+            }
+        }
+    }
+
+    /** Hosts whose sign-in ran out since the app started: the screen asks to sign in again. */
+    val lost: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
+
+    /** Renews a token from its refresh token (null: refused); set by whoever knows the host's sign-in. */
+    var renew: ((host: String, refreshToken: String) -> GitHubSignIn.Grant?)? = null
+
+    /** The last renewal failed for want of a connection, not because it was refused. */
+    @Volatile var lastRenewOffline = false
+
+    /** Saves a token from signing in, with its refresh token and expiry. */
+    fun saveGrant(host: String, grant: GitHubSignIn.Grant, user: String?) = prefs.edit {
+        putString(TOKEN + host, encrypt(grant.accessToken))
+        putBoolean(SIGNED_IN + host, true)
+        if (user != null) putString(USER + host, user)
+        if (grant.refreshToken != null) putString(REFRESH + host, encrypt(grant.refreshToken)) else remove(REFRESH + host)
+        if (grant.expiresAt != null) putLong(EXPIRES + host, grant.expiresAt) else remove(EXPIRES + host)
+    }
 
     /** The account name the token belongs to, as found when it was saved. */
     fun user(host: String): String? = prefs.getString(USER + host, null)
 
     fun set(host: String, token: String?, user: String? = null) = prefs.edit {
+        // Whatever was there goes: a pasted token has no refresh token or expiry
+        remove(REFRESH + host); remove(EXPIRES + host); remove(SIGNED_IN + host)
         if (token.isNullOrBlank()) {
             remove(TOKEN + host); remove(USER + host)
         } else {
@@ -72,5 +123,11 @@ class Tokens(context: Context) {
         const val ALIAS = "yourstar-tokens"
         const val TOKEN = "token:"
         const val USER = "user:"
+        const val REFRESH = "refresh:"
+        const val EXPIRES = "expires:"
+        const val SIGNED_IN = "signedin:"
+
+        /** Renewed this long before it expires, so a request doesn't race the expiry. */
+        const val RENEW_MARGIN = 5 * 60 * 1000L
     }
 }

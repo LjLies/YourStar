@@ -40,6 +40,27 @@ object Http {
         }
     }
 
+    /** A POST with a form or other text [body]; the answer is read whatever its status. */
+    fun post(url: String, body: String, headers: Map<String, String> = emptyMap(), timeoutMs: Int = 20_000): Response {
+        val c = URL(url).openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"
+            c.connectTimeout = timeoutMs
+            c.readTimeout = timeoutMs
+            c.setRequestProperty("User-Agent", userAgent)
+            headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+            val bytes = body.toByteArray()
+            c.doOutput = true
+            c.setFixedLengthStreamingMode(bytes.size)
+            c.outputStream.use { it.write(bytes) }
+            val code = c.responseCode
+            val text = (if (code >= 400) c.errorStream else c.inputStream)?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+            return Response(code, text, c.headerFields)
+        } finally {
+            c.disconnect()
+        }
+    }
+
     /**
      * Opens a connection whose body the caller streams: check [HttpURLConnection.getResponseCode],
      * then read [body]. The caller disconnects.

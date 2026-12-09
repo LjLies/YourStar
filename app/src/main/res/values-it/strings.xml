@@ -26,8 +26,8 @@
     <string name="tag_archived">Archiviato</string>
     <string name="origin_guess">Dal nome del pacchetto</string>
     <string name="origin_manual">Aggiunto da te</string>
-    <string name="token_hint">Aggiungi un token per %1$s per mettere la stella alle sue app da qui, senza aprire il browser.</string>
-    <string name="add_token">Aggiungi un token</string>
+    <string name="token_hint">Collega il tuo account %1$s per mettere la stella alle sue app da qui, senza aprire il browser.</string>
+    <string name="add_token">Collega</string>
     <string name="welcome_title">Metti una stella alle app che usi</string>
     <string name="welcome_body">YourStar trova quali delle tue app sono open source, e dove sta il loro codice. Poi dai una stella a quelle che ti piacciono, o saltale.</string>
     <string name="welcome_button">Guarda le mie app</string>
@@ -42,8 +42,8 @@
         <item quantity="many">%d saltate.</item>
         <item quantity="other">%d saltate.</item>
     </plurals>
-    <string name="no_token_title">Nessun token per %1$s</string>
-    <string name="no_token_body">Per mettere le stelle ai repository su %1$s da qui, YourStar ha bisogno di un token di accesso. Oppure apri il repository e metti la stella lì: conterà come fatto.</string>
+    <string name="no_token_title">Non collegato a %1$s</string>
+    <string name="no_token_body">Per mettere le stelle ai repository su %1$s da qui, collega il tuo account. Oppure apri il repository e metti la stella lì: conterà come fatto.</string>
 
     <!-- Scanning -->
     <string name="scan_installed">Guardo le app installate…</string>
@@ -65,7 +65,7 @@
     <string name="bad_url_msg">Non è un indirizzo web</string>
     <string name="error_bad_token">%1$s ha rifiutato il token: controllalo in Account</string>
     <string name="error_no_permission">Il token per %1$s non può mettere stelle: vedi in Account il permesso che gli serve</string>
-    <string name="error_no_permission_github">GitHub ha rifiutato il token. Serve il permesso \"Starring\" su \"Read and write\". Se c\'è già, il proprietario del repository potrebbe non accettare token fine-grained: lì funziona un token classico con lo scope \"public_repo\".</string>
+    <string name="error_no_permission_github">GitHub ha rifiutato il token. Per mettere stelle serve un token classico con lo scope \"public_repo\": un token fine-grained può metterle solo ai tuoi repository.</string>
     <string name="error_not_found">%1$s: repository non trovato</string>
     <string name="error_rate">%1$s: troppe richieste, riprova più tardi</string>
     <string name="error_network">Impossibile raggiungere %1$s</string>
@@ -96,7 +96,7 @@
     <!-- Settings -->
     <string name="settings_starring">Stelle</string>
     <string name="accounts">Account</string>
-    <string name="accounts_none">Ancora nessun token: le stelle aprono il browser</string>
+    <string name="accounts_none">Ancora nessun account collegato: le stelle aprono il browser</string>
     <string name="settings_finding">Trovare i repository</string>
     <string name="fdroid_repos">Repository F-Droid</string>
     <string name="fdroid_repos_desc">%1$d di %2$d in uso</string>
@@ -116,9 +116,9 @@
     <string name="settings_about_desc">Versione, licenza, codice sorgente</string>
 
     <!-- Accounts -->
-    <string name="accounts_intro">Mettere stelle tramite l\'API di un sito richiede un token di accesso per il tuo account lì. Ai token basta il permesso per le stelle; YourStar non li usa per altro.</string>
+    <string name="accounts_intro">Per mettere stelle tramite l\'API di un sito, YourStar ha bisogno di accedere al tuo account lì: con l\'accesso (GitHub) o un token. Lo usa solo per le stelle.</string>
     <string name="signed_in_as">%1$s</string>
-    <string name="no_token">nessun token</string>
+    <string name="no_token">non collegato</string>
     <plurals name="apps_count">
         <item quantity="one">%d app</item>
         <item quantity="many">%d app</item>
@@ -130,7 +130,19 @@
     <string name="which_forge">Che software usa questo server?</string>
     <string name="token">Token</string>
     <string name="create_token">Crea un token</string>
-    <string name="token_help_github">Crea un token \"fine-grained\" e in \"Permissions\" aggiungi \"Starring\" (permessi dell\'account) impostato su \"Read and write\": non serve altro, e l\'accesso ai repository può restare \"Public repositories\". Alcune organizzazioni però non accettano token fine-grained sui loro repository: se GitHub rifiuta la stella su quelli, usa un token classico con lo scope \"public_repo\" (funziona ovunque, ma può anche modificare i tuoi repository pubblici).</string>
+    <string name="token_help_github">Crea un token classico con lo scope \"public_repo\": la pagina si apre con lo scope già selezionato. I token \"fine-grained\" non vanno bene: GitHub permette loro di mettere stelle solo ai repository a cui hanno accesso, che possono essere solo i tuoi, mai quelli altrui. Un token classico con \"public_repo\" può anche modificare i tuoi repository pubblici, quindi non dargli altri scope oltre a quello.</string>
+    <string name="sign_out">Esci</string>
+    <string name="paste_token_instead">Incolla invece un token</string>
+    <string name="signed_in_explained">Accesso effettuato come %1$s. YourStar rinnova l\'accesso da sé; puoi revocarlo su GitHub in Settings → Applications.</string>
+    <string name="sign_in_again">L\'accesso a %1$s è scaduto: accedi di nuovo in Account</string>
+    <string name="sign_in_failed">L\'accesso a GitHub non è riuscito: %1$s</string>
+    <string name="sign_in_phishing">Inserisci solo codici che YourStar ti ha appena mostrato qui: il codice di qualcun altro darebbe l\'accesso a lui.</string>
+    <string name="sign_in_waiting">Aspetto che tu lo approvi su GitHub…</string>
+    <string name="sign_in_copy_open">Copia il codice e apri GitHub</string>
+    <string name="sign_in_code_help">Inserisci questo codice su GitHub per permettere a YourStar di mettere stelle per te:</string>
+    <string name="sign_in_help">Accedi con il tuo account GitHub: YourStar mostra un codice, lo approvi su github.com, ed è fatta. Chiede lo scope \"public_repo\", che GitHub richiede per le stelle; permette anche di modificare i tuoi repository pubblici, cosa che YourStar non fa mai.</string>
+    <string name="sign_in_github">Accedi con GitHub</string>
+    <string name="token_fine_grained_warning">Questo è un token fine-grained: può mettere stelle solo ai tuoi repository. Usane uno classico con \"public_repo\".</string>
     <string name="token_help_gitlab">Crea un personal access token con lo scope \"api\" (GitLab non ne ha uno più ristretto che possa mettere stelle). La pagina si apre con lo scope già selezionato.</string>
     <string name="token_help_gitea">In \"Generate new token\", imposta il permesso \"user\" su \"Read and write\" e lascia stare gli altri.</string>
     <string name="token_storage">Il token resta su questo telefono, cifrato con una chiave nel Keystore di Android, e non va nei backup.</string>

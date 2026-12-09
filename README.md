@@ -52,7 +52,7 @@ first, with a button to search GitHub for the package name.
 
 | Site | API | Token |
 |---|---|---|
-| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | Fine-grained: *Starring: Read and write* in the account permissions (repository access can stay at "Public repositories"). Organizations that restrict fine-grained tokens may refuse it ("Resource not accessible by personal access token"): a classic token with `public_repo` works everywhere, but can also write to your own public repositories |
+| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
 | GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | Personal access token with `api` (no narrower scope can star) |
 | Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | `user`: Read and write |
 | Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
@@ -72,6 +72,24 @@ message), and stays until it's dismissed.
 The same APIs give each repository's description, its stars, whether it's archived, and (with a
 token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
 per app.
+
+### Signing in to GitHub
+
+Accounts → github.com → **Sign in with GitHub** uses GitHub's OAuth device flow: YourStar shows a
+code, you approve it at github.com/login/device, and GitHub gives the app a token for your account.
+It needs only the OAuth app's client ID (`GITHUB_CLIENT_ID` in `app/build.gradle.kts`), which is
+public: there's no client secret, so F-Droid builds it like any other app. The tokens expire after 8
+hours and YourStar renews them with the refresh token, which device-flow tokens allow without a
+secret; if a renewal is refused, the app asks to sign in again. The access can be revoked on GitHub
+under Settings → Applications.
+
+GitHub asks for `public_repo`, the only OAuth scope that can star. It also allows changing your own
+public repositories, which YourStar never does. Anyone can start a sign-in with a public client ID,
+so only ever enter a code YourStar has just shown you.
+
+A fork can register its own OAuth app (GitHub → Settings → Developer settings → OAuth Apps, with
+*Enable Device Flow*) and put its client ID in `GITHUB_CLIENT_ID`, or leave it empty to offer only
+pasted tokens.
 
 Tokens are stored encrypted with an AES key in the Android Keystore, and left out of backups.
 

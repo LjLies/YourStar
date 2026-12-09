@@ -16,6 +16,8 @@ import io.github.ljlies.yourstar.data.Forge
 import io.github.ljlies.yourstar.data.ForgeApi
 import io.github.ljlies.yourstar.data.ForgeDetector
 import io.github.ljlies.yourstar.data.ForgeException
+import io.github.ljlies.yourstar.data.GitHub
+import io.github.ljlies.yourstar.data.GitHubSignIn
 import io.github.ljlies.yourstar.data.Installed
 import io.github.ljlies.yourstar.data.Matcher
 import io.github.ljlies.yourstar.data.Obtainium
@@ -115,6 +117,19 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private var undo: AppRecord? = null
 
     init {
+        tokens.renew = { host, refreshToken ->
+            gitHubSignIn?.takeIf { host == GITHUB }?.let { signIn ->
+                try {
+                    signIn.refresh(refreshToken).also { tokens.lastRenewOffline = false }
+                } catch (e: IOException) {
+                    tokens.lastRenewOffline = true
+                    null
+                } catch (e: ForgeException) {
+                    tokens.lastRenewOffline = false
+                    null
+                }
+            }
+        }
         _state.value = UiState(
             apps = store.load(), lastScan = settings.lastScan, tokenHosts = tokens.hosts(), hostForges = settings.hostForges,
             dismissedCards = settings.dismissedTokenCards,
@@ -232,7 +247,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                         for (candidate in PackageGuess.candidates(a.pkg)) {
                             if (rateLimited) { result = a; break }
                             try {
-                                val info = ForgeApi.of(candidate.forge)!!.info(candidate, tokens.get(candidate.host))
+                                val info = ForgeApi.of(candidate.forge)!!.info(candidate, token(candidate.host))
                                 result = a.copy(
                                     repoUrl = info.canonical.webUrl, origin = Origin(Origin.Kind.GUESS), guessed = true,
                                     description = info.description, stars = info.stars, archived = info.archived,
@@ -269,7 +284,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         if (hosts.isEmpty()) return@coroutineScope
         progress(str(R.string.scan_stars))
         val starred: Map<String, Set<String>> = hosts.map { (host, forge) ->
-            async { host to runCatching { ForgeApi.of(forge)!!.starredRepos(host, tokens.get(host)!!) }.getOrNull() }
+            async { host to runCatching { ForgeApi.of(forge)!!.starredRepos(host, token(host)!!) }.getOrNull() }
         }.awaitAll().mapNotNull { (h, set) -> set?.let { h to it } }.toMap()
         val apps = _state.value.apps.map { a ->
             val link = _state.value.link(a) ?: return@map a
@@ -296,7 +311,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 infoLimit.withPermit {
-                    val info = api.info(link, tokens.get(link.host))
+                    val info = api.info(link, token(link.host))
                     change(pkg) {
                         it.copy(
                             repoUrl = if (info.canonical != link) info.canonical.webUrl else it.repoUrl,
@@ -328,13 +343,15 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         val link = _state.value.link(a) ?: return
         val starring = !_state.value.isStarred(a)
         val api = ForgeApi.of(link.forge) ?: return toggleByHand(pkg)
-        val token = tokens.get(link.host) ?: run {
+        if (link.host !in _state.value.tokenHosts) {
             if (starring) _state.update { it.copy(tokenPrompt = pkg) } else toggleByHand(pkg)
             return
         }
         busy(pkg, true)
         viewModelScope.launch {
             try {
+                // The token may need renewing first, which takes a request
+                val token = withContext(Dispatchers.IO) { token(link.host) } ?: return@launch
                 withContext(Dispatchers.IO) { api.setStarred(link, token, starring) }
                 change(pkg) {
                     val was = it.starredByMe == true
@@ -436,8 +453,70 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Accounts ----
 
-    fun token(host: String): String? = tokens.get(host)
+    /**
+     * The token to use for [host], renewed if it's about to expire (blocking: off the main thread).
+     * A sign-in that couldn't be renewed is gone: the user is told to sign in again.
+     */
+    private fun token(host: String): String? {
+        val t = tokens.get(host)
+        if (t == null && host in tokens.lost) {
+            tokens.lost -= host
+            _state.update { it.copy(tokenHosts = tokens.hosts()) }
+            sayError(str(R.string.sign_in_again, host))
+        }
+        return t
+    }
+
+    /** The stored token, for the token dialog. */
+    fun storedToken(host: String): String? = tokens.stored(host).takeUnless { tokens.signedIn(host) }
     fun tokenUser(host: String): String? = tokens.user(host)
+    fun signedIn(host: String): Boolean = tokens.signedIn(host)
+
+    /** null when this build has no GitHub OAuth app (a fork without its own client ID). */
+    private val gitHubSignIn: GitHubSignIn? = BuildConfig.GITHUB_CLIENT_ID.takeIf { it.isNotBlank() }?.let { GitHubSignIn(it) }
+    val canSignInToGitHub: Boolean get() = gitHubSignIn != null
+
+    /** Step 1 of signing in to GitHub: the code the user approves on github.com. */
+    suspend fun gitHubSignInCode(): GitHubSignIn.DeviceCode = withContext(Dispatchers.IO) { gitHubSignIn!!.requestCode() }
+
+    /**
+     * Step 2: waits until the user approved [code] (or refused it, or it expired), then saves the
+     * token. Returns an error to show, or null when signed in. Cancelling the coroutine stops it.
+     */
+    suspend fun gitHubSignInWait(code: GitHubSignIn.DeviceCode): String? = withContext(Dispatchers.IO) {
+        val signIn = gitHubSignIn!!
+        var interval = code.interval.coerceAtLeast(1)
+        val deadline = System.currentTimeMillis() + code.expiresIn * 1000L
+        while (System.currentTimeMillis() < deadline) {
+            kotlinx.coroutines.delay(interval * 1000L)
+            val poll = try {
+                signIn.poll(code)
+            } catch (e: IOException) {
+                continue // a blip: ask again at the next interval
+            }
+            when (poll) {
+                GitHubSignIn.Poll.Pending -> Unit
+                GitHubSignIn.Poll.SlowDown -> interval += 5
+                is GitHubSignIn.Poll.Failed -> return@withContext str(R.string.sign_in_failed, poll.error)
+                is GitHubSignIn.Poll.Done -> return@withContext try {
+                    val user = GitHub.whoAmI(GITHUB, poll.grant.accessToken)
+                    tokens.saveGrant(GITHUB, poll.grant, user)
+                    tokensChanged(GITHUB)
+                    null
+                } catch (e: Exception) {
+                    e.message ?: e.toString()
+                }
+            }
+        }
+        str(R.string.sign_in_failed, "expired_token")
+    }
+
+    /** After a token was added or changed: ask again whether each app there is starred. */
+    private suspend fun tokensChanged(host: String) {
+        _state.update { it.copy(tokenHosts = tokens.hosts()) }
+        _state.value.apps.filter { _state.value.link(it)?.host == host }.forEach { a -> change(a.pkg) { it.copy(infoAt = 0) } }
+        withContext(Dispatchers.IO) { syncStars(host) }
+    }
 
     /**
      * Checks [token] with [host]'s forge and saves it. Returns an error to show, or null when it
@@ -453,11 +532,8 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         return try {
             val user = withContext(Dispatchers.IO) { api.whoAmI(host, token.trim()) }
             tokens.set(host, token, user)
-            if (host != "github.com" && host !in RepoLink.KNOWN_GITLAB && host !in RepoLink.KNOWN_GITEA) setHostForge(host, forge)
-            _state.update { it.copy(tokenHosts = tokens.hosts()) }
-            // Whether each app is starred: worth asking again now that it can be asked
-            _state.value.apps.filter { _state.value.link(it)?.host == host }.forEach { a -> change(a.pkg) { it.copy(infoAt = 0) } }
-            withContext(Dispatchers.IO) { syncStars(host) }
+            if (host != GITHUB && host !in RepoLink.KNOWN_GITLAB && host !in RepoLink.KNOWN_GITEA) setHostForge(host, forge)
+            tokensChanged(host)
             null
         } catch (e: ForgeException) {
             if (e.kind == ForgeException.Kind.BAD_TOKEN) str(R.string.error_bad_token, host) else e.message
@@ -517,6 +593,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
+        const val GITHUB = "github.com"
         const val DAY = 24 * 60 * 60 * 1000L
     }
 }

@@ -28,9 +28,13 @@ android {
         applicationId = "io.github.ljlies.yourstar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.0-beta2"
+        versionCode = 3
+        versionName = "0.1.0-beta3"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/YourStar\"")
+        // The GitHub OAuth app that "Sign in with GitHub" uses (device flow; public, not a secret).
+        // A fork can register its own OAuth app and put its client ID here, or leave it empty to
+        // offer only pasted tokens.
+        buildConfigField("String", "GITHUB_CLIENT_ID", "\"Ov23liHme4z2xZlXptrD\"")
     }
 
     androidResources {

@@ -3,6 +3,14 @@
 
 package io.github.ljlies.yourstar.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontFamily
+import io.github.ljlies.yourstar.data.GitHubSignIn
+import kotlinx.coroutines.Job
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -68,7 +76,9 @@ fun forgeName(forge: Forge): String = when (forge) {
 
 /** Where to make a token that can star, and what to tick. */
 fun tokenPage(host: String, forge: Forge): String = when (forge) {
-    Forge.GITHUB -> "https://github.com/settings/personal-access-tokens/new"
+    // Classic, with public_repo ticked: a fine-grained token can only star the repositories it was
+    // given (the owner's own, or some of them), never anyone else's
+    Forge.GITHUB -> "https://github.com/settings/tokens/new?scopes=public_repo&description=YourStar"
     Forge.GITLAB -> "https://$host/-/user_settings/personal_access_tokens?name=YourStar&scopes=api"
     Forge.GITEA -> "https://$host/user/settings/applications"
     Forge.OTHER -> "https://$host"
@@ -127,11 +137,35 @@ fun AccountsScreen(vm: StarViewModel, onBack: () -> Unit) {
 private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var token by remember { mutableStateOf(vm.token(host).orEmpty()) }
+    var token by remember { mutableStateOf(vm.storedToken(host).orEmpty()) }
     var forge by remember { mutableStateOf(initialForge) }
     var error by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
-    val hadToken = remember { vm.token(host) != null }
+    val hadToken = remember { host in vm.state.value.tokenHosts }
+    // GitHub: signing in is the way; pasting a token is the fallback, behind a button
+    val signIn = forge == Forge.GITHUB && vm.canSignInToGitHub
+    var pasting by remember { mutableStateOf(!signIn || (hadToken && !vm.signedIn(host))) }
+    var code by remember { mutableStateOf<GitHubSignIn.DeviceCode?>(null) }
+    var signInJob by remember { mutableStateOf<Job?>(null) }
+
+    fun startSignIn() {
+        error = null
+        signInJob = scope.launch {
+            try {
+                val c = vm.gitHubSignInCode()
+                code = c
+                error = vm.gitHubSignInWait(c)
+                if (error == null) onDismiss()
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                error = e.message ?: e.toString()
+            } finally {
+                code = null
+                signInJob = null
+            }
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(host) },
@@ -142,6 +176,49 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                     Text(stringResource(R.string.which_forge), style = MaterialTheme.typography.bodyMedium)
                     for (f in listOf(Forge.GITEA, Forge.GITLAB)) OutlinedButton(onClick = { forge = f; vm.setHostForge(host, f) }) { Text(forgeName(f)) }
                     return@Column
+                }
+                if (signIn) {
+                    val c = code
+                    when {
+                        c != null -> {
+                            // The code to approve on github.com, and a button that copies it and goes there
+                            Text(stringResource(R.string.sign_in_code_help), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                c.userCode, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace,
+                                modifier = Modifier.align(Alignment.CenterHorizontally),
+                            )
+                            FilledTonalButton(
+                                onClick = {
+                                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                                    clipboard.setPrimaryClip(ClipData.newPlainText("GitHub code", c.userCode))
+                                    openUrl(context, c.verificationUri)
+                                },
+                                modifier = Modifier.align(Alignment.CenterHorizontally),
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
+                                Text(stringResource(R.string.sign_in_copy_open), modifier = Modifier.padding(start = 8.dp))
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                                Text(stringResource(R.string.sign_in_waiting), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 10.dp))
+                            }
+                            Text(stringResource(R.string.sign_in_phishing), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        signInJob != null -> CircularProgressIndicator(Modifier.size(24.dp).align(Alignment.CenterHorizontally))
+                        else -> {
+                            if (hadToken && vm.signedIn(host)) {
+                                Text(stringResource(R.string.signed_in_explained, vm.tokenUser(host) ?: host), style = MaterialTheme.typography.bodyMedium)
+                            } else {
+                                Text(stringResource(R.string.sign_in_help), style = MaterialTheme.typography.bodyMedium)
+                                Button(onClick = { startSignIn() }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                                    Text(stringResource(R.string.sign_in_github))
+                                }
+                            }
+                            error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                            if (!pasting) TextButton(onClick = { pasting = true }) { Text(stringResource(R.string.paste_token_instead)) }
+                        }
+                    }
+                    if (!pasting || code != null || signInJob != null) return@Column
                 }
                 Text(
                     when (forge) {
@@ -161,29 +238,35 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    isError = error != null,
-                    supportingText = error?.let { { Text(it) } },
+                    isError = error != null && !signIn,
+                    supportingText = ((if (!signIn) error else null) ?: if (forge == Forge.GITHUB && token.trim().startsWith("github_pat_")) stringResource(R.string.token_fine_grained_warning) else null)
+                        ?.let { { Text(it) } },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(stringResource(R.string.token_storage), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
         confirmButton = {
-            if (saving) CircularProgressIndicator(Modifier.size(24.dp))
-            else if (forge != Forge.OTHER) TextButton(onClick = {
-                saving = true
-                scope.launch {
-                    error = vm.saveToken(host, forge, token)
-                    saving = false
-                    if (error == null) onDismiss()
-                }
-            }) { Text(stringResource(R.string.save)) }
+            when {
+                saving -> CircularProgressIndicator(Modifier.size(24.dp))
+                signInJob != null -> TextButton(onClick = { signInJob?.cancel() }) { Text(stringResource(R.string.cancel)) }
+                forge != Forge.OTHER && pasting -> TextButton(onClick = {
+                    saving = true
+                    scope.launch {
+                        error = vm.saveToken(host, forge, token)
+                        saving = false
+                        if (error == null) onDismiss()
+                    }
+                }) { Text(stringResource(R.string.save)) }
+            }
         },
         dismissButton = {
-            if (hadToken && !saving) TextButton(onClick = {
-                scope.launch { vm.saveToken(host, forge, ""); onDismiss() }
-            }) { Text(stringResource(R.string.remove)) }
-            else TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            if (signInJob == null) {
+                if (hadToken && !saving) TextButton(onClick = {
+                    scope.launch { vm.saveToken(host, forge, ""); onDismiss() }
+                }) { Text(stringResource(if (vm.signedIn(host)) R.string.sign_out else R.string.remove)) }
+                else TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            }
         },
     )
 }
