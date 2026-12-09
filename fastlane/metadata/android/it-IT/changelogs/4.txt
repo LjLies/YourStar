@@ -1,0 +1,1 @@
+Collegarsi da una stella apre lì l'accesso o il token di quel sito, poi mette la stella all'app; la lista resta dov'era. I token vengono controllati prima di salvarli, senza mettere nuove stelle. I token di Codeberg richiedono anche "repository", come ora spiegato, e le pagine dei token mostrano il loro indirizzo per crearne uno da computer.

@@ -129,13 +129,25 @@ fun AccountsScreen(vm: StarViewModel, onBack: () -> Unit) {
         }
     }
     editing?.let { host ->
-        TokenDialog(vm, host, forgeOf(host, state.hostForges)) { editing = null }
+        TokenDialog(vm, host, forgeOf(host, state.hostForges), onDismiss = { editing = null })
     }
     if (adding) AddServerDialog(vm, onDismiss = { adding = false }) { host -> adding = false; editing = host }
 }
 
+/**
+ * Connecting one site: signing in where the app can, else (or as well) pasting a token. From a
+ * star tapped without a connected account, [onConnected] goes on to star that app, and
+ * [onBrowserInstead] offers to star it in the browser.
+ */
 @Composable
-private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, onDismiss: () -> Unit) {
+fun TokenDialog(
+    vm: StarViewModel,
+    host: String,
+    initialForge: Forge,
+    onDismiss: () -> Unit,
+    onConnected: () -> Unit = onDismiss,
+    onBrowserInstead: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var token by remember { mutableStateOf(vm.storedToken(host).orEmpty()) }
@@ -157,7 +169,7 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                 val c = vm.signInCode(host)
                 code = c
                 error = vm.signInWait(host, forge, c)
-                if (error == null) onDismiss()
+                if (error == null) onConnected()
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 error = e.message ?: e.toString()
@@ -172,7 +184,8 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
         onDismissRequest = onDismiss,
         title = { Text(host) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Column {
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (forge == Forge.OTHER) {
                     // A server the app doesn't know: let the user say what it runs
                     Text(stringResource(R.string.which_forge), style = MaterialTheme.typography.bodyMedium)
@@ -244,6 +257,13 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                     Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
                     Text(stringResource(R.string.create_token), modifier = Modifier.padding(start = 8.dp))
                 }
+                // For making the token on a computer, where one may be signed in already
+                SelectionContainer {
+                    Text(
+                        stringResource(R.string.token_page_elsewhere, tokenPage(host, forge)),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 OutlinedTextField(
                     value = token, onValueChange = { token = it; error = null },
                     label = { Text(stringResource(R.string.token)) },
@@ -257,6 +277,10 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                 )
                 Text(stringResource(R.string.token_storage), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (onBrowserInstead != null && code == null && signInJob == null && !saving) {
+                TextButton(onClick = onBrowserInstead) { Text(stringResource(R.string.star_in_browser_instead)) }
+            }
+          }
         },
         confirmButton = {
             when {
@@ -267,7 +291,7 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                     scope.launch {
                         error = vm.saveToken(host, forge, token)
                         saving = false
-                        if (error == null) onDismiss()
+                        if (error == null) onConnected()
                     }
                 }) { Text(stringResource(R.string.save)) }
             }

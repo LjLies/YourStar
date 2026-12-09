@@ -8,7 +8,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
@@ -51,6 +51,8 @@ fun AppRoot(vm: StarViewModel) {
     val state by vm.state.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     var filter by rememberSaveable { mutableStateOf(AppFilter.QUEUE) }
+    // Each filter's scroll position, kept while other screens are open (Accounts, Settings…)
+    val listStates = remember { HashMap<AppFilter, LazyListState>() }
     val undoLabel = stringResource(R.string.undo)
 
     // Cleared only once shown: a newer message replaces it (cancelling this one), nothing else does.
@@ -100,7 +102,7 @@ fun AppRoot(vm: StarViewModel) {
         AnimatedContent(screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { s ->
             when (s) {
                 Screen.MAIN -> MainScreen(
-                    state, actions, filter, onFilter = { filter = it }, onRefresh = vm::scan,
+                    state, actions, filter, listStates.getOrPut(filter) { LazyListState() }, onFilter = { filter = it }, onRefresh = vm::scan,
                     onSettings = { screen = Screen.SETTINGS }, onAccounts = { openAccounts(Screen.MAIN) },
                     onDismissTokenCard = vm::dismissTokenCard,
                 )
@@ -116,21 +118,16 @@ fun AppRoot(vm: StarViewModel) {
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(8.dp))
     }
 
-    // Starring on a forge with no token yet: add one, or star it in the browser
+    // A star tapped where no account is connected yet: that site's own sign-in or token dialog,
+    // right over the list. Once connected, the app gets its star; or it's starred in the browser.
     state.tokenPrompt?.let { pkg ->
         val app = state.apps.firstOrNull { it.pkg == pkg } ?: return@let
         val link = state.link(app) ?: return@let
-        AlertDialog(
-            onDismissRequest = vm::dismissTokenPrompt,
-            title = { Text(stringResource(R.string.no_token_title, link.host)) },
-            text = { Text(stringResource(R.string.no_token_body, link.host)) },
-            confirmButton = {
-                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                    TextButton(onClick = { vm.dismissTokenPrompt(); openAccounts(screen) }) { Text(stringResource(R.string.add_token)) }
-                    TextButton(onClick = { vm.toggleByHand(app.pkg) }) { Text(stringResource(R.string.star_in_browser)) }
-                    TextButton(onClick = vm::dismissTokenPrompt) { Text(stringResource(R.string.cancel)) }
-                }
-            },
+        TokenDialog(
+            vm, link.host, forgeOf(link.host, state.hostForges),
+            onDismiss = vm::dismissTokenPrompt,
+            onConnected = { vm.dismissTokenPrompt(); vm.toggleStar(pkg) },
+            onBrowserInstead = { vm.toggleByHand(pkg) },
         )
     }
 }

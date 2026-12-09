@@ -19,6 +19,7 @@
     <string name="settings">Impostazioni</string>
     <string name="star">Metti la stella</string>
     <string name="star_in_browser">Stella nel browser</string>
+    <string name="star_in_browser_instead">Metti invece la stella nel browser</string>
     <string name="skip">Salta</string>
     <string name="unstar">Togli la stella</string>
     <string name="requeue">Rimetti in coda</string>
@@ -42,8 +43,6 @@
         <item quantity="many">%d saltate.</item>
         <item quantity="other">%d saltate.</item>
     </plurals>
-    <string name="no_token_title">Non collegato a %1$s</string>
-    <string name="no_token_body">Per mettere le stelle ai repository su %1$s da qui, collega il tuo account. Oppure apri il repository e metti la stella lì: conterà come fatto.</string>
 
     <!-- Scanning -->
     <string name="scan_installed">Guardo le app installate…</string>
@@ -64,8 +63,9 @@
     <string name="requeued_msg">%1$s è di nuovo in coda</string>
     <string name="bad_url_msg">Non è un indirizzo web</string>
     <string name="error_bad_token">%1$s ha rifiutato il token: controllalo in Account</string>
-    <string name="error_no_permission">Il token per %1$s non può mettere stelle: vedi in Account il permesso che gli serve</string>
     <string name="error_no_permission_github">GitHub ha rifiutato il token. Per mettere stelle serve un token classico con lo scope \"public_repo\": un token fine-grained può metterle solo ai tuoi repository.</string>
+    <string name="error_no_permission_gitea">Il sito ha rifiutato il token: per le stelle servono \"user\" e \"repository\" entrambi su \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab ha rifiutato il token: per le stelle serve lo scope \"api\".</string>
     <string name="error_not_found">%1$s: repository non trovato</string>
     <string name="error_rate">%1$s: troppe richieste, riprova più tardi</string>
     <string name="error_network">Impossibile raggiungere %1$s</string>
@@ -130,6 +130,7 @@
     <string name="which_forge">Che software usa questo server?</string>
     <string name="token">Token</string>
     <string name="create_token">Crea un token</string>
+    <string name="token_page_elsewhere">Oppure, da un computer: %1$s</string>
     <string name="token_help_github">Crea un token classico con lo scope \"public_repo\": la pagina si apre con lo scope già selezionato. I token \"fine-grained\" non vanno bene: GitHub permette loro di mettere stelle solo ai repository a cui hanno accesso, che possono essere solo i tuoi, mai quelli altrui. Un token classico con \"public_repo\" può anche modificare i tuoi repository pubblici, quindi non dargli altri scope oltre a quello.</string>
     <string name="sign_out">Esci</string>
     <string name="paste_token_instead">Incolla invece un token</string>
@@ -146,7 +147,7 @@
     <string name="sign_in_with">Accedi con %1$s</string>
     <string name="token_fine_grained_warning">Questo è un token fine-grained: può mettere stelle solo ai tuoi repository. Usane uno classico con \"public_repo\".</string>
     <string name="token_help_gitlab">Crea un personal access token con lo scope \"api\" (GitLab non ne ha uno più ristretto che possa mettere stelle). La pagina si apre con lo scope già selezionato.</string>
-    <string name="token_help_gitea">In \"Generate new token\", imposta il permesso \"user\" su \"Read and write\" e lascia stare gli altri.</string>
+    <string name="token_help_gitea">In \"Generate new token\", imposta sia il permesso \"user\" sia \"repository\" su \"Read and write\", e lascia stare gli altri. YourStar controlla che il token possa mettere stelle prima di salvarlo.</string>
     <string name="token_storage">Il token resta su questo telefono, cifrato con una chiave nel Keystore di Android, e non va nei backup.</string>
 
     <!-- F-Droid repositories -->

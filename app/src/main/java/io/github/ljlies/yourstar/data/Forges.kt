@@ -46,6 +46,19 @@ interface ForgeApi {
     /** The paths of every repository the account starred, lowercase. */
     fun starredRepos(host: String, token: String): Set<String>
 
+    /** One repository the account starred (its path), or null when there's none. */
+    fun oneStarred(host: String, token: String): String?
+
+    /**
+     * Checks that [token] may star, without starring anything new: it stars again a repository
+     * the account already starred, which changes nothing, and lets the site say yes or no (throws
+     * [ForgeException] for no). An account with no stars can't be checked this way.
+     */
+    fun checkCanStar(host: String, token: String, forge: Forge) {
+        val path = oneStarred(host, token) ?: return
+        setStarred(RepoLink(host, path, forge), token, true)
+    }
+
     companion object {
         fun of(forge: Forge): ForgeApi? = when (forge) {
             Forge.GITHUB -> GitHub
@@ -70,6 +83,12 @@ private fun check(r: Http.Response, what: String): Http.Response {
         else -> ForgeException.Kind.OTHER
     }
     throw ForgeException(kind, "$what: HTTP ${r.code}" + if (message.isNotBlank()) " ($message)" else "")
+}
+
+/** The [key] of the first item of the JSON array at [url], or null when it's empty. */
+private fun firstName(url: String, headers: Map<String, String>, what: String, key: String): String? {
+    val a = JSONArray(check(Http.request(url, headers = headers), what).body)
+    return if (a.length() == 0) null else a.getJSONObject(0).optString(key).takeIf { it.isNotEmpty() }
 }
 
 /** Reads [url] page by page (it ends in "page="), taking [key] from each item, until a page comes back short. */
@@ -117,6 +136,22 @@ object GitHub : ForgeApi {
 
     override fun starredRepos(host: String, token: String): Set<String> =
         pagedNames("$API/user/starred?per_page=100&page=", 100, headers(token), host, "full_name")
+
+    override fun oneStarred(host: String, token: String): String? =
+        firstName("$API/user/starred?per_page=1", headers(token), host, "full_name")
+
+    /**
+     * Fine-grained tokens can only star the repositories they were given, never other people's:
+     * refused outright. With no stars to try, the scopes GitHub lists for classic and OAuth tokens
+     * have to include public_repo (or repo).
+     */
+    override fun checkCanStar(host: String, token: String, forge: Forge) {
+        if (token.startsWith("github_pat_")) throw ForgeException(ForgeException.Kind.NO_PERMISSION, "fine-grained token")
+        if (oneStarred(host, token) != null) return super.checkCanStar(host, token, forge)
+        val scopes = check(Http.request("$API/user", headers = headers(token)), host).header("x-oauth-scopes") ?: return
+        val list = scopes.split(',').map { it.trim() }
+        if ("public_repo" !in list && "repo" !in list) throw ForgeException(ForgeException.Kind.NO_PERMISSION, "scopes: $scopes")
+    }
 }
 
 /** GitLab's REST API, on any instance. Starring needs a personal access token with the api scope. */
@@ -151,6 +186,9 @@ object GitLab : ForgeApi {
 
     override fun starredRepos(host: String, token: String): Set<String> =
         pagedNames("https://$host/api/v4/projects?starred=true&simple=true&per_page=100&page=", 100, headers(token), host, "path_with_namespace")
+
+    override fun oneStarred(host: String, token: String): String? =
+        firstName("https://$host/api/v4/projects?starred=true&simple=true&per_page=1", headers(token), host, "path_with_namespace")
 }
 
 /** The Gitea/Forgejo API (Codeberg…). Starring needs a token with the user scope, read and write. */
@@ -183,6 +221,9 @@ object Gitea : ForgeApi {
 
     override fun starredRepos(host: String, token: String): Set<String> =
         pagedNames("${api(host)}/user/starred?limit=50&page=", 50, headers(token), host, "full_name")
+
+    override fun oneStarred(host: String, token: String): String? =
+        firstName("${api(host)}/user/starred?limit=1", headers(token), host, "full_name")
 }
 
 /** Finds out which forge runs on a host that isn't in [RepoLink]'s lists, by asking its API. */

@@ -443,7 +443,11 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private fun errorText(e: Exception, link: RepoLink): String = when {
         e is ForgeException && e.kind == ForgeException.Kind.BAD_TOKEN -> str(R.string.error_bad_token, link.host)
         e is ForgeException && e.kind == ForgeException.Kind.NO_PERMISSION ->
-            if (link.forge == Forge.GITHUB) str(R.string.error_no_permission_github) else str(R.string.error_no_permission, link.host)
+            when (link.forge) {
+                Forge.GITHUB -> str(R.string.error_no_permission_github)
+                Forge.GITLAB -> str(R.string.error_no_permission_gitlab)
+                else -> str(R.string.error_no_permission_gitea)
+            }
         e is ForgeException && e.kind == ForgeException.Kind.NOT_FOUND -> str(R.string.error_not_found, link.display)
         e is ForgeException && e.kind == ForgeException.Kind.RATE_LIMITED -> str(R.string.error_rate, link.host)
         e is IOException -> str(R.string.error_network, link.host)
@@ -505,7 +509,9 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                 DeviceSignIn.Poll.SlowDown -> interval += 5
                 is DeviceSignIn.Poll.Failed -> return@withContext str(R.string.sign_in_failed, poll.error)
                 is DeviceSignIn.Poll.Done -> return@withContext try {
-                    val user = ForgeApi.of(forge)!!.whoAmI(host, poll.grant.accessToken)
+                    val api = ForgeApi.of(forge)!!
+                    val user = api.whoAmI(host, poll.grant.accessToken)
+                    api.checkCanStar(host, poll.grant.accessToken, forge)
                     tokens.saveGrant(host, poll.grant, user)
                     tokensChanged(host)
                     null
@@ -536,13 +542,26 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         }
         val api = ForgeApi.of(forge) ?: return str(R.string.error_no_api, host)
         return try {
-            val user = withContext(Dispatchers.IO) { api.whoAmI(host, token.trim()) }
+            val user = withContext(Dispatchers.IO) {
+                api.whoAmI(host, token.trim()).also { api.checkCanStar(host, token.trim(), forge) }
+            }
             tokens.set(host, token, user)
             if (host != GITHUB && host !in RepoLink.KNOWN_GITLAB && host !in RepoLink.KNOWN_GITEA) setHostForge(host, forge)
             tokensChanged(host)
             null
         } catch (e: ForgeException) {
-            if (e.kind == ForgeException.Kind.BAD_TOKEN) str(R.string.error_bad_token, host) else e.message
+            when (e.kind) {
+                ForgeException.Kind.BAD_TOKEN -> str(R.string.error_bad_token, host)
+                // Not saved: say what the token is missing, for this kind of site
+                ForgeException.Kind.NO_PERMISSION -> str(
+                    when (forge) {
+                        Forge.GITHUB -> R.string.error_no_permission_github
+                        Forge.GITLAB -> R.string.error_no_permission_gitlab
+                        else -> R.string.error_no_permission_gitea
+                    },
+                ) + "\n" + e.message
+                else -> e.message
+            }
         } catch (e: IOException) {
             str(R.string.error_network, host)
         } catch (e: Exception) {

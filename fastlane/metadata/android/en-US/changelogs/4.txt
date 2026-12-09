@@ -1,0 +1,1 @@
+Connecting from a star opens that site's sign-in or token right there, then stars the app; the list keeps its place. Tokens are checked before they're saved, without starring anything new. Codeberg tokens need "repository" too, as now explained, and token pages show their address for making one on a computer.

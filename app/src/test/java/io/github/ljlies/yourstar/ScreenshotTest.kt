@@ -86,7 +86,7 @@ class ScreenshotTest {
     }
 
     private fun main(state: UiState, name: String, dark: Boolean = false, filter: AppFilter = AppFilter.QUEUE) =
-        shoot(name, dark) { MainScreen(state, AppActions(), filter, {}, {}, {}, {}, {}) }
+        shoot(name, dark) { MainScreen(state, AppActions(), filter, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) }
 
     private fun queue(state: UiState, name: String, dark: Boolean = false) = main(state, name, dark)
 
@@ -109,7 +109,7 @@ class ScreenshotTest {
         assumeTrue(dir != null)
         val current = androidx.compose.runtime.mutableStateOf(state)
         compose.mainClock.autoAdvance = false
-        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, {}, {}, {}, {}, {}) } } }
+        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) } } }
         compose.mainClock.advanceTimeBy(500)
         current.value = state.copy(apps = apps.map { if (it.pkg == "org.schabi.newpipe") it.copy(status = Status.STARRED, starredByMe = true, stars = 36413) else it })
         compose.mainClock.advanceTimeBy(800)
