@@ -122,7 +122,8 @@ object GitHub : ForgeApi {
 /** GitLab's REST API, on any instance. Starring needs a personal access token with the api scope. */
 object GitLab : ForgeApi {
     private fun project(repo: RepoLink) = "https://${repo.host}/api/v4/projects/" + URLEncoder.encode(repo.path, "UTF-8")
-    private fun headers(token: String?) = if (token != null) mapOf("PRIVATE-TOKEN" to token) else emptyMap()
+    // Bearer takes both personal access tokens and OAuth tokens (PRIVATE-TOKEN only the former)
+    private fun headers(token: String?) = if (token != null) mapOf("Authorization" to "Bearer $token") else emptyMap()
 
     override fun info(repo: RepoLink, token: String?): RepoInfo {
         val j = JSONObject(check(Http.request(project(repo), headers = headers(token)), repo.display).body)

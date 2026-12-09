@@ -1,1 +1,1 @@
-Accedi con GitHub: approvi un codice su github.com invece di creare un token. I token GitHub fine-grained possono mettere stelle solo ai tuoi repository, quindi l'app ora lo dice, e incollare un token classico resta l'alternativa.
+Accedi con GitHub o gitlab.com: approvi un codice sul sito invece di creare un token. I token GitHub fine-grained possono mettere stelle solo ai tuoi repository, quindi l'app ora lo dice, e incollare un token classico resta l'alternativa.

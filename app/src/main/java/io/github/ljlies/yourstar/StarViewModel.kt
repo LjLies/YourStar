@@ -16,8 +16,7 @@ import io.github.ljlies.yourstar.data.Forge
 import io.github.ljlies.yourstar.data.ForgeApi
 import io.github.ljlies.yourstar.data.ForgeDetector
 import io.github.ljlies.yourstar.data.ForgeException
-import io.github.ljlies.yourstar.data.GitHub
-import io.github.ljlies.yourstar.data.GitHubSignIn
+import io.github.ljlies.yourstar.data.DeviceSignIn
 import io.github.ljlies.yourstar.data.Installed
 import io.github.ljlies.yourstar.data.Matcher
 import io.github.ljlies.yourstar.data.Obtainium
@@ -118,7 +117,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         tokens.renew = { host, refreshToken ->
-            gitHubSignIn?.takeIf { host == GITHUB }?.let { signIn ->
+            signIns[host]?.let { signIn ->
                 try {
                     signIn.refresh(refreshToken).also { tokens.lastRenewOffline = false }
                 } catch (e: IOException) {
@@ -472,19 +471,26 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     fun tokenUser(host: String): String? = tokens.user(host)
     fun signedIn(host: String): Boolean = tokens.signedIn(host)
 
-    /** null when this build has no GitHub OAuth app (a fork without its own client ID). */
-    private val gitHubSignIn: GitHubSignIn? = BuildConfig.GITHUB_CLIENT_ID.takeIf { it.isNotBlank() }?.let { GitHubSignIn(it) }
-    val canSignInToGitHub: Boolean get() = gitHubSignIn != null
+    /**
+     * The sites where the app can sign in, by host: those whose OAuth app this build has a client
+     * ID for (a fork without its own leaves them empty, and offers only pasted tokens).
+     */
+    private val signIns: Map<String, DeviceSignIn> = buildMap {
+        BuildConfig.GITHUB_CLIENT_ID.takeIf { it.isNotBlank() }?.let { put(GITHUB, DeviceSignIn.gitHub(it)) }
+        BuildConfig.GITLAB_CLIENT_ID.takeIf { it.isNotBlank() }?.let { put(GITLAB, DeviceSignIn.gitLab(GITLAB, it)) }
+    }
 
-    /** Step 1 of signing in to GitHub: the code the user approves on github.com. */
-    suspend fun gitHubSignInCode(): GitHubSignIn.DeviceCode = withContext(Dispatchers.IO) { gitHubSignIn!!.requestCode() }
+    fun canSignIn(host: String): Boolean = host in signIns
+
+    /** Step 1 of signing in: the code the user approves on the site. */
+    suspend fun signInCode(host: String): DeviceSignIn.DeviceCode = withContext(Dispatchers.IO) { signIns.getValue(host).requestCode() }
 
     /**
      * Step 2: waits until the user approved [code] (or refused it, or it expired), then saves the
      * token. Returns an error to show, or null when signed in. Cancelling the coroutine stops it.
      */
-    suspend fun gitHubSignInWait(code: GitHubSignIn.DeviceCode): String? = withContext(Dispatchers.IO) {
-        val signIn = gitHubSignIn!!
+    suspend fun signInWait(host: String, forge: Forge, code: DeviceSignIn.DeviceCode): String? = withContext(Dispatchers.IO) {
+        val signIn = signIns.getValue(host)
         var interval = code.interval.coerceAtLeast(1)
         val deadline = System.currentTimeMillis() + code.expiresIn * 1000L
         while (System.currentTimeMillis() < deadline) {
@@ -495,13 +501,13 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                 continue // a blip: ask again at the next interval
             }
             when (poll) {
-                GitHubSignIn.Poll.Pending -> Unit
-                GitHubSignIn.Poll.SlowDown -> interval += 5
-                is GitHubSignIn.Poll.Failed -> return@withContext str(R.string.sign_in_failed, poll.error)
-                is GitHubSignIn.Poll.Done -> return@withContext try {
-                    val user = GitHub.whoAmI(GITHUB, poll.grant.accessToken)
-                    tokens.saveGrant(GITHUB, poll.grant, user)
-                    tokensChanged(GITHUB)
+                DeviceSignIn.Poll.Pending -> Unit
+                DeviceSignIn.Poll.SlowDown -> interval += 5
+                is DeviceSignIn.Poll.Failed -> return@withContext str(R.string.sign_in_failed, poll.error)
+                is DeviceSignIn.Poll.Done -> return@withContext try {
+                    val user = ForgeApi.of(forge)!!.whoAmI(host, poll.grant.accessToken)
+                    tokens.saveGrant(host, poll.grant, user)
+                    tokensChanged(host)
                     null
                 } catch (e: Exception) {
                     e.message ?: e.toString()
@@ -594,6 +600,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val GITHUB = "github.com"
+        const val GITLAB = "gitlab.com"
         const val DAY = 24 * 60 * 60 * 1000L
     }
 }

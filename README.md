@@ -53,7 +53,7 @@ first, with a button to search GitHub for the package name.
 | Site | API | Token |
 |---|---|---|
 | GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
-| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | Personal access token with `api` (no narrower scope can star) |
+| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`), or a pasted personal access token with `api` (no narrower scope can star; both give full access to the account). Other GitLab servers: pasted tokens |
 | Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | `user`: Read and write |
 | Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
 
@@ -73,7 +73,7 @@ The same APIs give each repository's description, its stars, whether it's archiv
 token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
 per app.
 
-### Signing in to GitHub
+### Signing in to GitHub and gitlab.com
 
 Accounts → github.com → **Sign in with GitHub** uses GitHub's OAuth device flow: YourStar shows a
 code, you approve it at github.com/login/device, and GitHub gives the app a token for your account.
@@ -87,9 +87,17 @@ GitHub asks for `public_repo`, the only OAuth scope that can star. It also allow
 public repositories, which YourStar never does. Anyone can start a sign-in with a public client ID,
 so only ever enter a code YourStar has just shown you.
 
+**gitlab.com** works the same way (`GITLAB_CLIENT_ID`; an application that isn't confidential,
+with *Device authorization grant* and the `api` scope): tokens last 2 hours and are renewed with the
+refresh token, without the application's secret. `api` gives full access to the GitLab account, as
+a token able to star would; YourStar only stars and unstars with it. Other GitLab servers would each
+need their own application, so they take pasted tokens. Forgejo/Gitea (Codeberg) has no device
+flow, and its OAuth tokens have no scopes (full control of the account), so it takes pasted tokens
+too.
+
 A fork can register its own OAuth app (GitHub → Settings → Developer settings → OAuth Apps, with
-*Enable Device Flow*) and put its client ID in `GITHUB_CLIENT_ID`, or leave it empty to offer only
-pasted tokens.
+*Enable Device Flow*) and put its client ID in `GITHUB_CLIENT_ID` (likewise `GITLAB_CLIENT_ID`), or leave it
+empty to offer only pasted tokens.
 
 Tokens are stored encrypted with an AES key in the Android Keystore, and left out of backups.
 

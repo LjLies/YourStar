@@ -61,13 +61,13 @@ class Tokens(context: Context) {
     val lost: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
 
     /** Renews a token from its refresh token (null: refused); set by whoever knows the host's sign-in. */
-    var renew: ((host: String, refreshToken: String) -> GitHubSignIn.Grant?)? = null
+    var renew: ((host: String, refreshToken: String) -> DeviceSignIn.Grant?)? = null
 
     /** The last renewal failed for want of a connection, not because it was refused. */
     @Volatile var lastRenewOffline = false
 
     /** Saves a token from signing in, with its refresh token and expiry. */
-    fun saveGrant(host: String, grant: GitHubSignIn.Grant, user: String?) = prefs.edit {
+    fun saveGrant(host: String, grant: DeviceSignIn.Grant, user: String?) = prefs.edit {
         putString(TOKEN + host, encrypt(grant.accessToken))
         putBoolean(SIGNED_IN + host, true)
         if (user != null) putString(USER + host, user)

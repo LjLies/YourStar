@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Button
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontFamily
-import io.github.ljlies.yourstar.data.GitHubSignIn
+import io.github.ljlies.yourstar.data.DeviceSignIn
 import kotlinx.coroutines.Job
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -142,19 +142,20 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
     var error by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
     val hadToken = remember { host in vm.state.value.tokenHosts }
-    // GitHub: signing in is the way; pasting a token is the fallback, behind a button
-    val signIn = forge == Forge.GITHUB && vm.canSignInToGitHub
+    // Where the app can sign in (GitHub, gitlab.com): that's the way; pasting a token is the fallback
+    val signIn = vm.canSignIn(host)
+    val site = forgeName(forge)
     var pasting by remember { mutableStateOf(!signIn || (hadToken && !vm.signedIn(host))) }
-    var code by remember { mutableStateOf<GitHubSignIn.DeviceCode?>(null) }
+    var code by remember { mutableStateOf<DeviceSignIn.DeviceCode?>(null) }
     var signInJob by remember { mutableStateOf<Job?>(null) }
 
     fun startSignIn() {
         error = null
         signInJob = scope.launch {
             try {
-                val c = vm.gitHubSignInCode()
+                val c = vm.signInCode(host)
                 code = c
-                error = vm.gitHubSignInWait(c)
+                error = vm.signInWait(host, forge, c)
                 if (error == null) onDismiss()
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
@@ -182,7 +183,7 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                     when {
                         c != null -> {
                             // The code to approve on github.com, and a button that copies it and goes there
-                            Text(stringResource(R.string.sign_in_code_help), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.sign_in_code_help, site), style = MaterialTheme.typography.bodyMedium)
                             Text(
                                 c.userCode, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -190,17 +191,17 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                             FilledTonalButton(
                                 onClick = {
                                     val clipboard = context.getSystemService(ClipboardManager::class.java)
-                                    clipboard.setPrimaryClip(ClipData.newPlainText("GitHub code", c.userCode))
-                                    openUrl(context, c.verificationUri)
+                                    clipboard.setPrimaryClip(ClipData.newPlainText("$site code", c.userCode))
+                                    openUrl(context, c.openUri)
                                 },
                                 modifier = Modifier.align(Alignment.CenterHorizontally),
                             ) {
                                 Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
-                                Text(stringResource(R.string.sign_in_copy_open), modifier = Modifier.padding(start = 8.dp))
+                                Text(stringResource(R.string.sign_in_copy_open, site), modifier = Modifier.padding(start = 8.dp))
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                                Text(stringResource(R.string.sign_in_waiting), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 10.dp))
+                                Text(stringResource(R.string.sign_in_waiting, site), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 10.dp))
                             }
                             Text(stringResource(R.string.sign_in_phishing), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -209,9 +210,12 @@ private fun TokenDialog(vm: StarViewModel, host: String, initialForge: Forge, on
                             if (hadToken && vm.signedIn(host)) {
                                 Text(stringResource(R.string.signed_in_explained, vm.tokenUser(host) ?: host), style = MaterialTheme.typography.bodyMedium)
                             } else {
-                                Text(stringResource(R.string.sign_in_help), style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    stringResource(if (forge == Forge.GITLAB) R.string.sign_in_help_gitlab else R.string.sign_in_help),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
                                 Button(onClick = { startSignIn() }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                                    Text(stringResource(R.string.sign_in_github))
+                                    Text(stringResource(R.string.sign_in_with, site))
                                 }
                             }
                             error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

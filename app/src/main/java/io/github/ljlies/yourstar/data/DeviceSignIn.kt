@@ -8,19 +8,27 @@ import java.io.IOException
 import java.net.URLEncoder
 
 /**
- * Signing in to GitHub with the OAuth device flow: the app shows a code, the user approves it at
- * github.com/login/device, and GitHub hands the app a token for that user's account. Only the
- * OAuth app's client ID is needed, which is public; there's no client secret.
+ * Signing in with the OAuth device flow: the app shows a code, the user approves it on the site,
+ * and the site hands the app a token for that user's account. Only the OAuth app's client ID is
+ * needed, which is public; the client secret is never sent. Expiring tokens are renewed with the
+ * refresh token, also without the secret.
  *
- * The scope is public_repo: GitHub's starring endpoints need it from OAuth tokens. Fine-grained
- * permissions (fine-grained tokens, GitHub Apps) would be narrower, but GitHub only lets them star
- * repositories the token or app was given access to, which never includes other people's.
+ * GitHub: scope public_repo, the only OAuth scope that can star. Fine-grained permissions
+ * (fine-grained tokens, GitHub Apps) would be narrower, but GitHub only lets them star repositories
+ * the token or app was given access to, which never includes other people's. Tokens last 8 hours,
+ * the refresh token 6 months without use.
  *
- * Tokens expire after 8 hours and are renewed with the refresh token (valid 6 months without use);
- * tokens from the device flow renew without the client secret.
+ * GitLab (gitlab.com; device flow since GitLab 17.9): scope api, which starring needs. Tokens last
+ * 2 hours.
  */
-class GitHubSignIn(private val clientId: String) {
-    data class DeviceCode(val deviceCode: String, val userCode: String, val verificationUri: String, val expiresIn: Int, val interval: Int)
+class DeviceSignIn(
+    private val clientId: String,
+    private val codeUrl: String,
+    private val tokenUrl: String,
+    private val scope: String,
+) {
+    /** [openUri] is the page to open: with the code already filled in, where the site offers one. */
+    data class DeviceCode(val deviceCode: String, val userCode: String, val verificationUri: String, val expiresIn: Int, val interval: Int, val openUri: String = verificationUri)
 
     /** A token, with what's needed to renew it (absent if the app's tokens don't expire). */
     data class Grant(val accessToken: String, val refreshToken: String?, val expiresAt: Long?, val refreshExpiresAt: Long?)
@@ -35,18 +43,22 @@ class GitHubSignIn(private val clientId: String) {
         data class Failed(val error: String) : Poll()
     }
 
-    fun requestCode(scope: String = SCOPE): DeviceCode {
-        return parseCode(post("https://github.com/login/device/code", "client_id" to clientId, "scope" to scope))
+    fun requestCode(): DeviceCode {
+        return parseCode(post(codeUrl, "client_id" to clientId, "scope" to scope))
     }
 
     internal fun parseCode(j: JSONObject): DeviceCode {
         j.optString("error").takeIf { it.isNotEmpty() }?.let { throw IOException(describe(j)) }
-        return DeviceCode(j.getString("device_code"), j.getString("user_code"), j.getString("verification_uri"), j.optInt("expires_in", 900), j.optInt("interval", 5))
+        val uri = j.getString("verification_uri")
+        return DeviceCode(
+            j.getString("device_code"), j.getString("user_code"), uri, j.optInt("expires_in", 900), j.optInt("interval", 5),
+            j.optString("verification_uri_complete").takeIf { it.startsWith("https://") } ?: uri,
+        )
     }
 
     fun poll(code: DeviceCode): Poll {
         val j = post(
-            TOKEN_URL, "client_id" to clientId, "device_code" to code.deviceCode,
+            tokenUrl, "client_id" to clientId, "device_code" to code.deviceCode,
             "grant_type" to "urn:ietf:params:oauth:grant-type:device_code",
         )
         return parsePoll(j)
@@ -62,7 +74,7 @@ class GitHubSignIn(private val clientId: String) {
 
     /** A new token from a refresh token; throws when GitHub refuses (the user has to sign in again). */
     fun refresh(refreshToken: String): Grant {
-        val j = post(TOKEN_URL, "client_id" to clientId, "grant_type" to "refresh_token", "refresh_token" to refreshToken)
+        val j = post(tokenUrl, "client_id" to clientId, "grant_type" to "refresh_token", "refresh_token" to refreshToken)
         if (j.optString("error").isNotEmpty() || !j.has("access_token")) throw ForgeException(ForgeException.Kind.BAD_TOKEN, describe(j))
         return grant(j)
     }
@@ -86,7 +98,12 @@ class GitHubSignIn(private val clientId: String) {
     }
 
     companion object {
-        const val SCOPE = "public_repo"
-        private const val TOKEN_URL = "https://github.com/login/oauth/access_token"
+        fun gitHub(clientId: String) = DeviceSignIn(
+            clientId, "https://github.com/login/device/code", "https://github.com/login/oauth/access_token", "public_repo",
+        )
+
+        fun gitLab(host: String, clientId: String) = DeviceSignIn(
+            clientId, "https://$host/oauth/authorize_device", "https://$host/oauth/token", "api",
+        )
     }
 }

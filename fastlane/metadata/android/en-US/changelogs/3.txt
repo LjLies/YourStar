@@ -1,1 +1,1 @@
-Sign in with GitHub: approve a code on github.com instead of making a token. Fine-grained GitHub tokens can only star your own repositories, so the app now says so, and pasting a classic token remains the fallback.
+Sign in with GitHub or gitlab.com: approve a code on the site instead of making a token. Fine-grained GitHub tokens can only star your own repositories, so the app now says so, and pasting a classic token remains the fallback.

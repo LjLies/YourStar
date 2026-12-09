@@ -35,6 +35,9 @@ android {
         // A fork can register its own OAuth app and put its client ID here, or leave it empty to
         // offer only pasted tokens.
         buildConfigField("String", "GITHUB_CLIENT_ID", "\"Ov23liHme4z2xZlXptrD\"")
+        // Likewise for gitlab.com (an application that isn't confidential, with the device
+        // authorization grant and the api scope)
+        buildConfigField("String", "GITLAB_CLIENT_ID", "\"cdad22f058467c6c031998cc4ff3e9839f0fa6e77d9d17aee0c77e6c66b58272\"")
     }
 
     androidResources {

@@ -9,7 +9,7 @@
 </ul>
 <p><b>Le stelle</b></p>
 <ul>
-<li>Su GitHub, GitLab (gitlab.com e installazioni proprie, ad es. KDE, GNOME) e Forgejo/Gitea (Codeberg e installazioni proprie) la stella si mette direttamente, accedendo a GitHub, o con un token di accesso del tuo account.</li>
+<li>Su GitHub, GitLab (gitlab.com e installazioni proprie, ad es. KDE, GNOME) e Forgejo/Gitea (Codeberg e installazioni proprie) la stella si mette direttamente, accedendo (GitHub, gitlab.com), o con un token di accesso del tuo account.</li>
 <li>Altrove, o senza token, la stella apre il repository nel browser per metterla lì.</li>
 </ul>
 <p>I token restano sul telefono, cifrati con una chiave nel Keystore di Android. Niente tracciamento, niente pubblicità, niente servizi Google.</p>
