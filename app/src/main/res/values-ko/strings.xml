@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">뒤로</string>
+    <string name="ok">확인</string>
+    <string name="cancel">취소</string>
+    <string name="save">저장</string>
+    <string name="remove">삭제</string>
+    <string name="undo">실행 취소</string>
+    <string name="search">검색</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="other">앱 %d개 남음</item>
+    </plurals>
+    <string name="refresh">앱 다시 찾기</string>
+    <string name="settings">설정</string>
+    <string name="star">스타</string>
+    <string name="star_in_browser">브라우저에서 스타 누르기</string>
+    <string name="star_in_browser_instead">대신 브라우저에서 스타 누르기</string>
+    <string name="skip">건너뛰기</string>
+    <string name="unstar">스타 취소</string>
+    <string name="requeue">대기열로 되돌리기</string>
+    <string name="open_repo">저장소 열기</string>
+    <string name="open_app">앱 열기</string>
+    <string name="donate_no_wallet">%1$s 결제를 지원하는 앱이 없어요. 주소를 복사했어요</string>
+    <string name="donate_from_repo">앱 저장소에 표시된 내용이에요</string>
+    <string name="donate_from_fdroid">F-Droid에 표시된 내용이에요</string>
+    <string name="donate_title">%1$s 후원하기</string>
+    <string name="donate">후원</string>
+    <string name="tag_archived">보관됨</string>
+    <string name="origin_guess">패키지 이름에서</string>
+    <string name="origin_manual">직접 추가함</string>
+    <string name="origin_built_in">기본 제공</string>
+    <string name="token_hint">%1$s 계정을 연결하면 브라우저를 열지 않고 여기서 앱의 저장소에 스타를 누를 수 있어요.</string>
+    <string name="add_token">연결</string>
+    <string name="welcome_title">쓰는 앱에 스타를 눌러 보세요</string>
+    <string name="welcome_body">YourStar는 내 앱 중 어떤 것이 오픈 소스인지, 코드가 어디에 있는지 찾아 줘요. 마음에 드는 앱에는 스타를 누르고, 나머지는 건너뛰세요.</string>
+    <string name="welcome_button">내 앱 살펴보기</string>
+    <string name="done_title">모두 끝났어요!</string>
+    <plurals name="done_starred">
+        <item quantity="other">앱 %d개에 스타를 눌렀고,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="other">%d개는 건너뛰었어요.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">설치된 앱을 살펴보는 중…</string>
+    <string name="scan_repos">F-Droid 저장소를 읽는 중 (%1$d/%2$d)…</string>
+    <string name="scan_hosts">코드 호스팅 사이트를 확인하는 중…</string>
+    <string name="scan_guess">패키지 이름으로 저장소를 찾는 중 (%1$d/%2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="other">저장소가 있는 앱 %d개</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">이미 스타를 누른 저장소를 확인하는 중…</string>
+    <string name="swipe_hint">스타를 누르면 저장소에 스타를 눌러요. 앱을 밀어서 치우면 건너뛰어요.</string>
+    <string name="dismiss">닫기</string>
+    <string name="skipped_msg">%1$s 건너뜀</string>
+    <string name="requeued_msg">%1$s을(를) 대기열로 되돌렸어요</string>
+    <string name="bad_url_msg">웹 주소가 아니에요</string>
+    <string name="error_bad_token">%1$s에서 토큰을 거부했어요. 계정에서 확인해 주세요</string>
+    <string name="error_no_permission_github">GitHub에서 토큰을 거부했어요. 스타를 누르려면 \"public_repo\" 범위가 있는 클래식 토큰이 필요해요. 세분화된(fine-grained) 토큰은 내 저장소에만 스타를 누를 수 있어요.</string>
+    <string name="error_no_permission_gitea">사이트에서 토큰을 거부했어요. 스타를 누르려면 \"user\"와 \"repository\"를 모두 \"Read and write\"로 설정해야 해요.</string>
+    <string name="error_no_permission_gitlab">GitLab에서 토큰을 거부했어요. 스타를 누르려면 \"api\" 범위가 필요해요.</string>
+    <string name="error_not_found">%1$s: 저장소를 찾을 수 없어요</string>
+    <string name="error_rate">%1$s: 요청이 너무 많아요. 나중에 다시 시도해 주세요</string>
+    <string name="error_network">%1$s에 연결할 수 없어요</string>
+    <string name="error_no_api">%1$s은(는) 앱에서 스타를 누를 방법이 없어요</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">대기열</string>
+    <string name="filter_starred">스타 누름</string>
+    <string name="filter_skipped">건너뜀</string>
+    <string name="filter_no_repo">저장소 없음</string>
+    <string name="list_empty">아무것도 없어요.</string>
+    <string name="no_repo_explained">이 앱들의 코드가 어디 있는지 아는 출처가 없어요. 오픈 소스 앱이 있다면 저장소를 직접 추가해 주세요.</string>
+    <string name="not_installed">설치되지 않음</string>
+    <string name="installed_by">설치한 곳: %1$s</string>
+    <string name="no_repo">알려진 저장소가 없어요.</string>
+    <string name="found_in">출처: %1$s</string>
+    <string name="status_queue">대기열에 있음</string>
+    <string name="status_starred">스타 누름</string>
+    <string name="status_starred_by_hand">브라우저에서 스타 누름</string>
+    <string name="status_skipped">건너뜀</string>
+    <string name="no_api_explained">%1$s에는 앱에서 쓸 수 있는 스타 기능이 없어요. 스타를 누르면 브라우저에서 저장소가 열려요.</string>
+    <string name="search_github">GitHub에서 검색</string>
+    <string name="add_repo_address">저장소 추가</string>
+    <string name="edit_repo_address">저장소 변경</string>
+    <string name="repo_address">저장소</string>
+    <string name="repo_address_help">앱 소스 코드의 주소예요. 예: GitHub, GitLab, Codeberg. 비워 두면 삭제돼요.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">스타 누르기</string>
+    <string name="accounts">계정</string>
+    <string name="accounts_none">연결된 계정이 아직 없어요. 스타를 누르면 브라우저가 열려요</string>
+    <string name="settings_finding">저장소 찾기</string>
+    <string name="fdroid_repos">F-Droid 저장소</string>
+    <string name="fdroid_repos_desc">%2$d개 중 %1$d개 사용 중</string>
+    <string name="obtainium_import">Obtainium에서 가져오기</string>
+    <string name="obtainium_import_desc">Obtainium에서: 가져오기/내보내기 → 내보내기를 누른 뒤, 여기서 그 파일을 선택하세요</string>
+    <plurals name="obtainium_imported">
+        <item quantity="other">Obtainium 링크 %d개</item>
+    </plurals>
+    <string name="obtainium_error">Obtainium에서 내보낸 파일이 아닌 것 같아요</string>
+    <string name="guess">패키지 이름으로 추측</string>
+    <string name="guess_desc">io.github.user.app은 대개 github.com/user/app이에요. 해당 저장소가 있을 때 사용해요</string>
+    <string name="settings_metered">모바일 데이터에서 인덱스</string>
+    <string name="metered_ask">먼저 묻기</string>
+    <string name="metered_allow">다운로드하기</string>
+    <string name="metered_wifi_only">Wi-Fi에서만</string>
+    <string name="metered_title">모바일 데이터 사용 중</string>
+    <string name="metered_body">YourStar는 F-Droid 인덱스에서 저장소를 찾아요. 인덱스는 약 25 MB로 크고, 바뀔 때마다(보통 매일) 다시 받아요. 지금 다운로드할까요, 아니면 Wi-Fi를 기다릴까요? YourStar가 가져오는 나머지 데이터는 작아요.</string>
+    <string name="metered_remember">내 선택 기억하기</string>
+    <string name="metered_download">다운로드</string>
+    <string name="metered_wait">Wi-Fi 기다리기</string>
+    <string name="settings_general">일반</string>
+    <string name="settings_language">언어</string>
+    <string name="language_system">시스템</string>
+    <string name="settings_about_desc">버전, 라이선스, 소스 코드</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">사이트의 API로 스타를 누르려면 YourStar가 그곳의 내 계정에 접근할 수 있어야 해요. 로그인(GitHub) 또는 액세스 토큰을 사용해요. 스타 누르기 외에는 쓰지 않아요.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">연결되지 않음</string>
+    <plurals name="apps_count">
+        <item quantity="other">앱 %d개</item>
+    </plurals>
+    <string name="add_server">서버 추가</string>
+    <string name="add_server_help">직접 운영하는 GitLab, Forgejo 또는 Gitea의 주소를 입력하세요.</string>
+    <string name="forge_other">API 없음</string>
+    <string name="which_forge">이 서버는 어떤 소프트웨어로 운영되나요?</string>
+    <string name="token">토큰</string>
+    <string name="create_token">토큰 만들기</string>
+    <string name="token_page_elsewhere">또는 컴퓨터에서: %1$s</string>
+    <string name="token_help_github">\"public_repo\" 범위가 있는 클래식 토큰을 만드세요. 페이지가 이미 체크된 상태로 열려요. 세분화된(fine-grained) 토큰은 이 용도로 쓸 수 없어요. GitHub에서는 접근 권한을 받은 저장소에만 스타를 누를 수 있는데, 그건 내 저장소뿐이고 다른 사람의 저장소는 될 수 없기 때문이에요. \"public_repo\"가 있는 클래식 토큰은 내 공개 저장소를 변경할 수도 있으니, 그 이상의 범위는 주지 마세요.</string>
+    <string name="sign_out">로그아웃</string>
+    <string name="paste_token_instead">대신 토큰 붙여넣기</string>
+    <string name="signed_in_explained">%1$s(으)로 로그인했어요. YourStar가 접근 권한을 자동으로 갱신해요. 사이트에서 승인한 애플리케이션 목록에서 취소할 수 있어요.</string>
+    <string name="sign_in_again">%1$s 로그인이 만료됐어요. 계정에서 다시 로그인해 주세요</string>
+    <string name="sign_in_failed">로그인하지 못했어요: %1$s</string>
+    <string name="sign_in_phishing">YourStar가 방금 여기에 보여 준 코드만 입력하세요. 다른 사람이 알려 준 코드를 입력하면 그 사람이 내 계정에 접근하게 돼요.</string>
+    <string name="sign_in_waiting">%1$s에서 승인하기를 기다리는 중…</string>
+    <string name="sign_in_copy_open">코드를 복사하고 %1$s 열기</string>
+    <string name="sign_in_elsewhere">또는 다른 기기에서 %1$s에 접속해 그곳에 코드를 입력하세요.</string>
+    <string name="sign_in_code_help">YourStar가 저장소에 스타를 누를 수 있도록 %1$s에서 이 코드를 입력하세요:</string>
+    <string name="sign_in_help">GitHub 계정으로 로그인하세요. YourStar가 코드를 보여 주면 github.com에서 승인하면 끝이에요. 스타를 누르는 데 GitHub가 요구하는 \"public_repo\" 범위를 요청해요. 이 범위는 내 공개 저장소를 변경하는 것도 허용하지만, YourStar는 절대 그러지 않아요.</string>
+    <string name="sign_in_help_gitlab">GitLab 계정으로 로그인하세요. YourStar가 코드를 보여 주면 gitlab.com에서 승인하면 끝이에요. GitLab에서는 스타를 누르는 데 \"api\" 범위가 필요하고, 이는 GitLab 계정에 대한 모든 권한을 줘요. YourStar는 스타를 누르고 취소하는 데에만 사용해요.</string>
+    <string name="sign_in_with">%1$s(으)로 로그인</string>
+    <string name="browser_sign_in_done">승인됐어요. YourStar로 돌아가 로그인을 마치세요.</string>
+    <string name="browser_sign_in_back">YourStar로 돌아가기</string>
+    <string name="browser_sign_in_waiting">브라우저에서 YourStar를 승인한 뒤 여기로 돌아오세요…</string>
+    <string name="browser_sign_in_help">또는 로그인하세요. 더 쉽지만 %1$s은(는) 로그인으로 허용되는 범위를 제한할 수 없어서, 스타만 누르는 YourStar도 이론상 내 계정의 전체 권한을 갖게 돼요. 권장하지 않아요. 이 휴대폰의 브라우저에서 진행해요.</string>
+    <string name="browser_sign_in">대신 브라우저로 로그인</string>
+    <string name="token_fine_grained_warning">세분화된(fine-grained) 토큰이에요. 내 저장소에만 스타를 누를 수 있어요. \"public_repo\"가 있는 클래식 토큰을 사용하세요.</string>
+    <string name="token_help_gitlab">\"api\" 범위가 있는 개인 액세스 토큰을 만드세요 (GitLab에는 스타를 누를 수 있는 더 좁은 범위가 없어요). 페이지가 이미 선택된 상태로 열려요.</string>
+    <string name="token_help_gitea">\"Generate new token\"에서 \"user\"와 \"repository\" 권한을 모두 \"Read and write\"로 설정하고, 나머지는 그대로 두세요. YourStar는 저장하기 전에 이 토큰으로 스타를 누를 수 있는지 확인해요.</string>
+    <string name="token_storage">토큰은 이 휴대폰에 Android Keystore의 키로 암호화되어 저장되며 백업되지 않아요.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">인덱스에 각 앱의 소스 코드 위치가 나와 있는 F-Droid 저장소예요. 두 저장소에 같은 앱이 있으면 목록에서 위에 있는 쪽이 우선해요.</string>
+    <string name="repos_add">저장소 추가</string>
+    <string name="repos_address">주소</string>
+    <string name="repos_name">이름 (선택)</string>
+    <string name="repos_error">읽을 수 없어요: %1$s</string>
+    <string name="repos_waiting_wifi">아직 다운로드하지 않음: Wi-Fi를 기다리는 중</string>
+    <string name="repos_remove_confirm">%1$s을(를) 삭제할까요?</string>
+    <string name="repos_reset">기본 목록으로 되돌리기</string>
+    <string name="repos_reset_confirm">목록을 기본 목록으로 바꿀까요?</string>
+
+    <!-- About -->
+    <string name="about_title">정보</string>
+    <string name="about_body">설치된 오픈 소스 앱을 살펴보고, GitHub, GitLab, Codeberg 등에서 그 저장소에 스타를 누를 수 있게 해 줘요. 앱을 만든 분들께 전하는 작은 감사 인사예요.</string>
+    <string name="about_how_title">저장소는 어디서 오나요</string>
+    <string name="about_how">F-Droid 저장소(F-Droid, IzzyOnDroid, 각 프로젝트의 자체 저장소)의 인덱스에는 각 앱의 소스 코드가 나와 있어요. Obtainium에서 내보낸 파일로는 Obtainium이 추적하는 앱이 추가되고, io.github.user.app 같은 패키지 이름은 해당 저장소가 있으면 github.com/user/app을 가리켜요. 어떤 앱의 저장소든 직접 추가하거나 변경할 수도 있어요.</string>
+    <string name="about_privacy_title">휴대폰 밖으로 나가는 정보</string>
+    <string name="about_privacy">F-Droid 인덱스는 통째로 다운로드되므로 저장소 쪽에서는 내가 어떤 앱을 가졌는지 알 수 없어요. 저장소 정보와 스타는 각 저장소가 있는 사이트(GitHub, GitLab, Codeberg…)로 전송되며, 토큰을 추가했다면 토큰도 함께 전송돼요.</string>
+    <string name="about_license">자유 소프트웨어: GPL-3.0-or-later. 추적 없음, 광고 없음, Google 서비스 없음.</string>
+    <string name="about_source">소스 코드</string>
+</resources>

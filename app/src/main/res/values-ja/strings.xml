@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">戻る</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="remove">削除</string>
+    <string name="undo">元に戻す</string>
+    <string name="search">検索</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="other">残り %d 個のアプリ</item>
+    </plurals>
+    <string name="refresh">アプリを再検索</string>
+    <string name="settings">設定</string>
+    <string name="star">スターを付ける</string>
+    <string name="star_in_browser">ブラウザでスターを付ける</string>
+    <string name="star_in_browser_instead">代わりにブラウザでスターを付ける</string>
+    <string name="skip">スキップ</string>
+    <string name="unstar">スターを外す</string>
+    <string name="requeue">キューに戻す</string>
+    <string name="open_repo">リポジトリを開く</string>
+    <string name="open_app">アプリを開く</string>
+    <string name="donate_no_wallet">%1$s での支払いに対応したアプリがありません。アドレスをコピーしました</string>
+    <string name="donate_from_repo">アプリのリポジトリに記載されています</string>
+    <string name="donate_from_fdroid">F-Droid に記載されています</string>
+    <string name="donate_title">%1$s を支援</string>
+    <string name="donate">寄付</string>
+    <string name="tag_archived">アーカイブ済み</string>
+    <string name="origin_guess">パッケージ名から</string>
+    <string name="origin_manual">自分で追加</string>
+    <string name="origin_built_in">内蔵</string>
+    <string name="token_hint">%1$s アカウントを連携すると、ブラウザを開かずにここからアプリのリポジトリにスターを付けられます。</string>
+    <string name="add_token">連携</string>
+    <string name="welcome_title">使っているアプリにスターを</string>
+    <string name="welcome_body">YourStar は、インストール済みのアプリのうちオープンソースのものと、そのコードの置き場所を見つけます。気に入ったアプリにスターを付けるか、スキップしましょう。</string>
+    <string name="welcome_button">アプリを見る</string>
+    <string name="done_title">すべて完了しました！</string>
+    <plurals name="done_starred">
+        <item quantity="other">%d 個のアプリにスターを付け、</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="other">%d 個をスキップしました。</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">インストール済みのアプリを確認しています…</string>
+    <string name="scan_repos">F-Droid リポジトリを読み込んでいます（%1$d / %2$d）…</string>
+    <string name="scan_hosts">コードホスティングサイトを確認しています…</string>
+    <string name="scan_guess">パッケージ名からリポジトリを探しています（%1$d / %2$d）…</string>
+    <plurals name="scan_done">
+        <item quantity="other">リポジトリのあるアプリ: %d 個</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">スター済みのリポジトリを問い合わせています…</string>
+    <string name="swipe_hint">スターをタップすると、そのリポジトリにスターを付けます。アプリをスワイプするとスキップします。</string>
+    <string name="dismiss">閉じる</string>
+    <string name="skipped_msg">%1$s をスキップしました</string>
+    <string name="requeued_msg">%1$s をキューに戻しました</string>
+    <string name="bad_url_msg">これはウェブアドレスではありません</string>
+    <string name="error_bad_token">%1$s がトークンを拒否しました。「アカウント」で確認してください</string>
+    <string name="error_no_permission_github">GitHub がトークンを拒否しました。スターを付けるには、\"public_repo\" スコープのクラシックトークンが必要です。Fine-grained トークンでは自分のリポジトリにしかスターを付けられません。</string>
+    <string name="error_no_permission_gitea">サイトがトークンを拒否しました。スターを付けるには、\"user\" と \"repository\" の両方を \"Read and write\" にする必要があります。</string>
+    <string name="error_no_permission_gitlab">GitLab がトークンを拒否しました。スターを付けるには \"api\" スコープが必要です。</string>
+    <string name="error_not_found">%1$s: リポジトリが見つかりません</string>
+    <string name="error_rate">%1$s: リクエストが多すぎます。しばらくしてからもう一度お試しください</string>
+    <string name="error_network">%1$s に接続できません</string>
+    <string name="error_no_api">%1$s にはアプリからスターを付ける手段がありません</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">キュー</string>
+    <string name="filter_starred">スター済み</string>
+    <string name="filter_skipped">スキップ</string>
+    <string name="filter_no_repo">リポジトリなし</string>
+    <string name="list_empty">何もありません。</string>
+    <string name="no_repo_explained">これらのアプリのコードの場所はどの情報源でも分かりません。オープンソースのアプリがあれば、リポジトリを手動で追加してください。</string>
+    <string name="not_installed">未インストール</string>
+    <string name="installed_by">インストール元: %1$s</string>
+    <string name="no_repo">リポジトリは不明です。</string>
+    <string name="found_in">取得元: %1$s</string>
+    <string name="status_queue">キュー内</string>
+    <string name="status_starred">スター済み</string>
+    <string name="status_starred_by_hand">ブラウザでスター済み</string>
+    <string name="status_skipped">スキップ</string>
+    <string name="no_api_explained">%1$s にはアプリから使えるスター機能がないため、スターをタップするとブラウザでリポジトリが開きます。</string>
+    <string name="search_github">GitHub で検索</string>
+    <string name="add_repo_address">リポジトリを追加</string>
+    <string name="edit_repo_address">リポジトリを変更</string>
+    <string name="repo_address">リポジトリ</string>
+    <string name="repo_address_help">アプリのソースコードのアドレスです（GitHub、GitLab、Codeberg など）。空にすると削除されます。</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">スター</string>
+    <string name="accounts">アカウント</string>
+    <string name="accounts_none">連携済みのアカウントはありません。スターはブラウザで開きます</string>
+    <string name="settings_finding">リポジトリの検出</string>
+    <string name="fdroid_repos">F-Droid リポジトリ</string>
+    <string name="fdroid_repos_desc">%2$d 件中 %1$d 件を使用中</string>
+    <string name="obtainium_import">Obtainium からインポート</string>
+    <string name="obtainium_import_desc">Obtainium で、インポート/エクスポート → エクスポートを実行し、ここでそのファイルを選択します</string>
+    <plurals name="obtainium_imported">
+        <item quantity="other">Obtainium から %d 件のリンク</item>
+    </plurals>
+    <string name="obtainium_error">Obtainium のエクスポートファイルではないようです</string>
+    <string name="guess">パッケージ名から推測</string>
+    <string name="guess_desc">io.github.user.app は多くの場合 github.com/user/app です。そのリポジトリが存在する場合に使われます</string>
+    <string name="settings_metered">モバイルデータ通信時のインデックス</string>
+    <string name="metered_ask">先に確認する</string>
+    <string name="metered_allow">ダウンロードする</string>
+    <string name="metered_wifi_only">Wi-Fi のときのみ</string>
+    <string name="metered_title">モバイルデータ通信時</string>
+    <string name="metered_body">YourStar は F-Droid のインデックスからリポジトリを見つけます。インデックスは約 25 MB と大きく、更新されるたび（たいてい毎日）に再ダウンロードされます。今すぐダウンロードしますか？それとも Wi-Fi を待ちますか？YourStar がそれ以外に取得するデータは小さなものです。</string>
+    <string name="metered_remember">選択を記憶する</string>
+    <string name="metered_download">ダウンロード</string>
+    <string name="metered_wait">Wi-Fi を待つ</string>
+    <string name="settings_general">一般</string>
+    <string name="settings_language">言語</string>
+    <string name="language_system">システム</string>
+    <string name="settings_about_desc">バージョン、ライセンス、ソースコード</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">サイトの API でスターを付けるには、YourStar がそのサイトのアカウントにアクセスできる必要があります。サインイン（GitHub）かアクセストークンを使います。スター以外には使いません。</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">未連携</string>
+    <plurals name="apps_count">
+        <item quantity="other">%d 個のアプリ</item>
+    </plurals>
+    <string name="add_server">サーバーを追加</string>
+    <string name="add_server_help">セルフホストの GitLab、Forgejo、Gitea のアドレスを入力します。</string>
+    <string name="forge_other">API なし</string>
+    <string name="which_forge">このサーバーはどのソフトウェアで動いていますか？</string>
+    <string name="token">トークン</string>
+    <string name="create_token">トークンを作成</string>
+    <string name="token_page_elsewhere">またはパソコンで: %1$s</string>
+    <string name="token_help_github">\"public_repo\" スコープのクラシックトークンを作成してください。ページはあらかじめチェックが入った状態で開きます。Fine-grained トークンはこの用途には使えません。GitHub では、アクセスを許可されたリポジトリにしかスターを付けられず、それは自分のリポジトリに限られ、他人のものにはできないためです。\"public_repo\" のクラシックトークンは自分の公開リポジトリを変更することもできるので、それ以上のスコープは付けないでください。</string>
+    <string name="sign_out">サインアウト</string>
+    <string name="paste_token_instead">代わりにトークンを貼り付ける</string>
+    <string name="signed_in_explained">%1$s としてサインイン中です。YourStar はアクセスを自動で更新します。サイト上の、認可したアプリケーションの一覧から取り消せます。</string>
+    <string name="sign_in_again">%1$s のサインインの有効期限が切れました。「アカウント」でもう一度サインインしてください</string>
+    <string name="sign_in_failed">サインインできませんでした: %1$s</string>
+    <string name="sign_in_phishing">ここに YourStar が今表示したコードだけを入力してください。他人から渡されたコードを入力すると、その人にアクセスを許してしまいます。</string>
+    <string name="sign_in_waiting">%1$s での承認を待っています…</string>
+    <string name="sign_in_copy_open">コードをコピーして %1$s を開く</string>
+    <string name="sign_in_elsewhere">または別のデバイスで %1$s にアクセスし、そこでコードを入力してください。</string>
+    <string name="sign_in_code_help">YourStar がリポジトリにスターを付けられるように、%1$s でこのコードを入力してください:</string>
+    <string name="sign_in_help">GitHub アカウントでサインインします。YourStar がコードを表示するので、github.com で承認すれば完了です。スターを付けるのに GitHub が必要とする \"public_repo\" スコープを要求します。このスコープは自分の公開リポジトリの変更も許可しますが、YourStar がそれを行うことはありません。</string>
+    <string name="sign_in_help_gitlab">GitLab アカウントでサインインします。YourStar がコードを表示するので、gitlab.com で承認すれば完了です。GitLab ではスターを付けるのに \"api\" スコープが必要で、GitLab アカウントへの完全なアクセスが許可されます。YourStar はスターの付け外しにしか使いません。</string>
+    <string name="sign_in_with">%1$s でサインイン</string>
+    <string name="browser_sign_in_done">承認されました。YourStar に戻ってサインインを完了してください。</string>
+    <string name="browser_sign_in_back">YourStar に戻る</string>
+    <string name="browser_sign_in_waiting">ブラウザで YourStar を承認してから、ここに戻ってください…</string>
+    <string name="browser_sign_in_help">またはサインインします。こちらのほうが簡単ですが、%1$s ではサインインで許可する範囲を制限できないため、スターしか付けない YourStar にも、理論上はアカウントの完全な操作権限が与えられます。おすすめしません。この端末のブラウザで行います。</string>
+    <string name="browser_sign_in">代わりにブラウザでサインイン</string>
+    <string name="token_fine_grained_warning">これは Fine-grained トークンです。自分のリポジトリにしかスターを付けられません。\"public_repo\" のクラシックトークンを使ってください。</string>
+    <string name="token_help_gitlab">\"api\" スコープのパーソナルアクセストークンを作成してください（GitLab には、スターを付けられるそれより狭いスコープはありません）。ページはあらかじめ選択された状態で開きます。</string>
+    <string name="token_help_gitea">\"Generate new token\" で、\"user\" と \"repository\" の両方の権限を \"Read and write\" に設定し、他はそのままにします。YourStar は保存する前に、そのトークンでスターを付けられるか確認します。</string>
+    <string name="token_storage">トークンはこの端末内に、Android Keystore のキーで暗号化して保存され、バックアップされません。</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">各アプリのソースコードの場所をインデックスで示す F-Droid リポジトリです。同じアプリが複数にある場合は、リストの上にあるものが優先されます。</string>
+    <string name="repos_add">リポジトリを追加</string>
+    <string name="repos_address">アドレス</string>
+    <string name="repos_name">名前（任意）</string>
+    <string name="repos_error">読み込めませんでした: %1$s</string>
+    <string name="repos_waiting_wifi">未ダウンロード: Wi-Fi を待っています</string>
+    <string name="repos_remove_confirm">%1$s を削除しますか？</string>
+    <string name="repos_reset">初期のリストに戻す</string>
+    <string name="repos_reset_confirm">リストを初期のものに置き換えますか？</string>
+
+    <!-- About -->
+    <string name="about_title">このアプリについて</string>
+    <string name="about_body">インストール済みのオープンソースアプリを調べ、GitHub、GitLab、Codeberg などでそのリポジトリにスターを付けられるようにします。作者の方々へのささやかな感謝の気持ちです。</string>
+    <string name="about_how_title">リポジトリの情報源</string>
+    <string name="about_how">F-Droid リポジトリ（F-Droid、IzzyOnDroid、各プロジェクト独自のもの）のインデックスには、各アプリのソースコードが記載されています。Obtainium のエクスポートからは、Obtainium が追跡しているアプリが追加され、io.github.user.app のようなパッケージ名は、リポジトリが存在すれば github.com/user/app を指します。どのアプリのリポジトリも手動で追加・変更できます。</string>
+    <string name="about_privacy_title">端末の外に送られるもの</string>
+    <string name="about_privacy">F-Droid のインデックスは丸ごとダウンロードされるため、リポジトリ側はあなたがどのアプリを持っているか分かりません。リポジトリの詳細とスターは、各リポジトリのあるサイト（GitHub、GitLab、Codeberg など）に送信され、トークンを追加している場合はそのトークンも付きます。</string>
+    <string name="about_license">フリーソフトウェア: GPL-3.0-or-later。トラッキングなし、広告なし、Google サービスなし。</string>
+    <string name="about_source">ソースコード</string>
+</resources>

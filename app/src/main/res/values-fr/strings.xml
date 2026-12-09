@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Retour</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="remove">Supprimer</string>
+    <string name="undo">Annuler</string>
+    <string name="search">Rechercher</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Encore %d appli</item>
+        <item quantity="many">Encore %d applis</item>
+        <item quantity="other">Encore %d applis</item>
+    </plurals>
+    <string name="refresh">Rechercher à nouveau les applis</string>
+    <string name="settings">Paramètres</string>
+    <string name="star">Mettre une étoile</string>
+    <string name="star_in_browser">Étoile dans le navigateur</string>
+    <string name="star_in_browser_instead">Mettre plutôt l\'étoile dans le navigateur</string>
+    <string name="skip">Ignorer</string>
+    <string name="unstar">Retirer l\'étoile</string>
+    <string name="requeue">Remettre dans la file</string>
+    <string name="open_repo">Ouvrir le dépôt</string>
+    <string name="open_app">Ouvrir l\'appli</string>
+    <string name="donate_no_wallet">Aucune appli ici n\'accepte les paiements %1$s : adresse copiée</string>
+    <string name="donate_from_repo">Comme indiqué dans le dépôt de l\'appli</string>
+    <string name="donate_from_fdroid">Comme indiqué dans F-Droid</string>
+    <string name="donate_title">Soutenir %1$s</string>
+    <string name="donate">Faire un don</string>
+    <string name="tag_archived">Archivé</string>
+    <string name="origin_guess">D\'après le nom du paquet</string>
+    <string name="origin_manual">Ajouté par vous</string>
+    <string name="origin_built_in">Intégré</string>
+    <string name="token_hint">Connectez votre compte %1$s pour mettre une étoile à ses applis depuis ici, sans ouvrir le navigateur.</string>
+    <string name="add_token">Connecter</string>
+    <string name="welcome_title">Mettez une étoile aux applis que vous utilisez</string>
+    <string name="welcome_body">YourStar trouve celles de vos applis qui sont open source, et où se trouve leur code. Donnez ensuite une étoile à celles que vous aimez, ou ignorez-les.</string>
+    <string name="welcome_button">Voir mes applis</string>
+    <string name="done_title">Terminé !</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d appli étoilée,</item>
+        <item quantity="many">%d applis étoilées,</item>
+        <item quantity="other">%d applis étoilées,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d ignorée.</item>
+        <item quantity="many">%d ignorées.</item>
+        <item quantity="other">%d ignorées.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Examen des applis installées…</string>
+    <string name="scan_repos">Lecture des dépôts F-Droid (%1$d sur %2$d)…</string>
+    <string name="scan_hosts">Vérification des sites d\'hébergement de code…</string>
+    <string name="scan_guess">Recherche de dépôts d\'après les noms de paquet (%1$d sur %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d appli avec un dépôt</item>
+        <item quantity="many">%d applis avec un dépôt</item>
+        <item quantity="other">%d applis avec un dépôt</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Recherche des dépôts auxquels vous avez déjà mis une étoile…</string>
+    <string name="swipe_hint">Touchez une étoile pour en mettre une au dépôt. Faites glisser une appli pour l\'ignorer.</string>
+    <string name="dismiss">Fermer</string>
+    <string name="skipped_msg">%1$s ignorée</string>
+    <string name="requeued_msg">%1$s est de retour dans la file</string>
+    <string name="bad_url_msg">Ce n\'est pas une adresse web</string>
+    <string name="error_bad_token">%1$s a refusé le jeton : vérifiez-le dans Comptes</string>
+    <string name="error_no_permission_github">GitHub a refusé le jeton. Pour mettre des étoiles, il faut un jeton classique avec le scope \"public_repo\" : un jeton fine-grained ne peut mettre des étoiles qu\'à vos propres dépôts.</string>
+    <string name="error_no_permission_gitea">Le site a refusé le jeton : pour les étoiles, \"user\" et \"repository\" doivent tous deux être sur \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab a refusé le jeton : pour les étoiles, il faut le scope \"api\".</string>
+    <string name="error_not_found">%1$s : dépôt introuvable</string>
+    <string name="error_rate">%1$s : trop de requêtes, réessayez plus tard</string>
+    <string name="error_network">Impossible de joindre %1$s</string>
+    <string name="error_no_api">%1$s ne permet pas de mettre des étoiles depuis une appli</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">En attente</string>
+    <string name="filter_starred">Étoilées</string>
+    <string name="filter_skipped">Ignorées</string>
+    <string name="filter_no_repo">Sans dépôt</string>
+    <string name="list_empty">Rien ici.</string>
+    <string name="no_repo_explained">Aucune source ne sait où se trouve le code de ces applis. Si l\'une est open source, ajoutez son dépôt à la main.</string>
+    <string name="not_installed">non installée</string>
+    <string name="installed_by">Installée par %1$s</string>
+    <string name="no_repo">Aucun dépôt connu.</string>
+    <string name="found_in">Depuis %1$s</string>
+    <string name="status_queue">En attente</string>
+    <string name="status_starred">Étoilée</string>
+    <string name="status_starred_by_hand">Étoile mise dans le navigateur</string>
+    <string name="status_skipped">Ignorée</string>
+    <string name="no_api_explained">%1$s n\'a pas d\'étoiles que les applis peuvent mettre : l\'étoile ouvre le dépôt dans le navigateur.</string>
+    <string name="search_github">Rechercher sur GitHub</string>
+    <string name="add_repo_address">Ajouter le dépôt</string>
+    <string name="edit_repo_address">Modifier le dépôt</string>
+    <string name="repo_address">Dépôt</string>
+    <string name="repo_address_help">L\'adresse du code source de l\'appli, par exemple sur GitHub, GitLab ou Codeberg. Laissez vide pour la supprimer.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Étoiles</string>
+    <string name="accounts">Comptes</string>
+    <string name="accounts_none">Aucun compte connecté pour l\'instant : les étoiles ouvrent le navigateur</string>
+    <string name="settings_finding">Trouver les dépôts</string>
+    <string name="fdroid_repos">Dépôts F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d sur %2$d utilisés</string>
+    <string name="obtainium_import">Importer depuis Obtainium</string>
+    <string name="obtainium_import_desc">Dans Obtainium : Import/export → Export, puis choisissez le fichier ici</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d lien depuis Obtainium</item>
+        <item quantity="many">%d liens depuis Obtainium</item>
+        <item quantity="other">%d liens depuis Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Cela ne ressemble pas à un export d\'Obtainium</string>
+    <string name="guess">Deviner d\'après les noms de paquet</string>
+    <string name="guess_desc">io.github.user.app correspond souvent à github.com/user/app : utilisé si le dépôt existe</string>
+    <string name="settings_metered">Index en données mobiles</string>
+    <string name="metered_ask">Demander d\'abord</string>
+    <string name="metered_allow">Les télécharger</string>
+    <string name="metered_wifi_only">Uniquement en Wi-Fi</string>
+    <string name="metered_title">En données mobiles</string>
+    <string name="metered_body">YourStar trouve les dépôts dans les index F-Droid, qui sont volumineux : environ 25 Mo, retéléchargés quand ils changent (souvent chaque jour). Les télécharger maintenant, ou attendre le Wi-Fi ? Tout le reste que YourStar récupère est léger.</string>
+    <string name="metered_remember">Mémoriser mon choix</string>
+    <string name="metered_download">Télécharger</string>
+    <string name="metered_wait">Attendre le Wi-Fi</string>
+    <string name="settings_general">Général</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_system">Système</string>
+    <string name="settings_about_desc">Version, licence, code source</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Pour mettre des étoiles via l\'API d\'un site, YourStar a besoin d\'accéder à votre compte là-bas : par connexion (GitHub) ou avec un jeton d\'accès. Il ne l\'utilise que pour les étoiles.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">non connecté</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d appli</item>
+        <item quantity="many">%d applis</item>
+        <item quantity="other">%d applis</item>
+    </plurals>
+    <string name="add_server">Ajouter un serveur</string>
+    <string name="add_server_help">Un GitLab, Forgejo ou Gitea auto-hébergé : son adresse.</string>
+    <string name="forge_other">pas d\'API</string>
+    <string name="which_forge">Quel logiciel ce serveur utilise-t-il ?</string>
+    <string name="token">Jeton</string>
+    <string name="create_token">Créer un jeton</string>
+    <string name="token_page_elsewhere">Ou, depuis un ordinateur : %1$s</string>
+    <string name="token_help_github">Créez un jeton classique avec le scope \"public_repo\" : la page s\'ouvre avec ce scope déjà coché. Les jetons \"fine-grained\" ne conviennent pas : GitHub ne leur permet de mettre des étoiles qu\'aux dépôts auxquels ils ont accès, qui ne peuvent être que les vôtres, jamais ceux des autres. Un jeton classique avec \"public_repo\" peut aussi modifier vos dépôts publics, ne lui donnez donc pas d\'autres scopes.</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="paste_token_instead">Coller plutôt un jeton</string>
+    <string name="signed_in_explained">Connecté en tant que %1$s. YourStar renouvelle l\'accès tout seul ; vous pouvez le révoquer sur le site, parmi les applications autorisées.</string>
+    <string name="sign_in_again">La connexion à %1$s a expiré : reconnectez-vous dans Comptes</string>
+    <string name="sign_in_failed">La connexion a échoué : %1$s</string>
+    <string name="sign_in_phishing">Ne saisissez qu\'un code que YourStar vient de vous afficher ici : le code d\'une autre personne lui donnerait accès à votre place.</string>
+    <string name="sign_in_waiting">En attente de votre approbation sur %1$s…</string>
+    <string name="sign_in_copy_open">Copier le code et ouvrir %1$s</string>
+    <string name="sign_in_elsewhere">Ou, sur un autre appareil, allez sur %1$s et saisissez-y le code.</string>
+    <string name="sign_in_code_help">Saisissez ce code sur %1$s pour permettre à YourStar de mettre des étoiles pour vous :</string>
+    <string name="sign_in_help">Connectez-vous avec votre compte GitHub : YourStar affiche un code, vous l\'approuvez sur github.com, et c\'est tout. Il demande le scope \"public_repo\", que GitHub exige pour les étoiles ; il permet aussi de modifier vos dépôts publics, ce que YourStar ne fait jamais.</string>
+    <string name="sign_in_help_gitlab">Connectez-vous avec votre compte GitLab : YourStar affiche un code, vous l\'approuvez sur gitlab.com, et c\'est tout. GitLab exige le scope \"api\" pour les étoiles, et il donne un accès complet à votre compte GitLab ; YourStar ne l\'utilise que pour mettre et retirer des étoiles.</string>
+    <string name="sign_in_with">Se connecter avec %1$s</string>
+    <string name="browser_sign_in_done">Approuvé. Revenez à YourStar pour terminer la connexion.</string>
+    <string name="browser_sign_in_back">Retour à YourStar</string>
+    <string name="browser_sign_in_waiting">Approuvez YourStar dans le navigateur, puis revenez ici…</string>
+    <string name="browser_sign_in_help">Ou connectez-vous : c\'est plus simple, mais %1$s ne peut pas limiter ce qu\'une connexion autorise, donc YourStar, qui ne fait que mettre des étoiles, aurait en théorie le contrôle complet de votre compte. Déconseillé. Se fait dans le navigateur de ce téléphone.</string>
+    <string name="browser_sign_in">Se connecter plutôt via le navigateur</string>
+    <string name="token_fine_grained_warning">Ceci est un jeton fine-grained : il ne peut mettre des étoiles qu\'à vos propres dépôts. Utilisez-en un classique avec \"public_repo\".</string>
+    <string name="token_help_gitlab">Créez un jeton d\'accès personnel avec le scope \"api\" (GitLab n\'en a pas de plus restreint qui puisse mettre des étoiles). La page s\'ouvre avec ce scope déjà sélectionné.</string>
+    <string name="token_help_gitea">Sous \"Generate new token\", réglez les permissions \"user\" et \"repository\" sur \"Read and write\", et ne touchez pas aux autres. YourStar vérifie que le jeton peut mettre des étoiles avant de l\'enregistrer.</string>
+    <string name="token_storage">Le jeton reste sur ce téléphone, chiffré avec une clé du Keystore Android, et n\'est pas sauvegardé.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Les dépôts F-Droid dont les index indiquent où se trouve le code source de chaque appli. Quand deux dépôts ont la même appli, celui qui est plus haut dans la liste l\'emporte.</string>
+    <string name="repos_add">Ajouter un dépôt</string>
+    <string name="repos_address">Adresse</string>
+    <string name="repos_name">Nom (facultatif)</string>
+    <string name="repos_error">Lecture impossible : %1$s</string>
+    <string name="repos_waiting_wifi">Pas encore téléchargé : en attente du Wi-Fi</string>
+    <string name="repos_remove_confirm">Supprimer %1$s ?</string>
+    <string name="repos_reset">Revenir à la liste par défaut</string>
+    <string name="repos_reset_confirm">Remplacer la liste par celle par défaut ?</string>
+
+    <!-- About -->
+    <string name="about_title">À propos</string>
+    <string name="about_body">Passe en revue vos applis open source installées, pour que vous puissiez mettre une étoile à leurs dépôts sur GitHub, GitLab, Codeberg et autres : un petit merci aux personnes qui les créent.</string>
+    <string name="about_how_title">D\'où viennent les dépôts</string>
+    <string name="about_how">Les index des dépôts F-Droid (F-Droid, IzzyOnDroid et ceux des projets eux-mêmes) indiquent le code source de chaque appli. L\'export d\'Obtainium ajoute les applis qu\'il suit, et les noms de paquet comme io.github.user.app mènent à github.com/user/app quand ce dépôt existe. Vous pouvez aussi ajouter ou modifier à la main le dépôt de n\'importe quelle appli.</string>
+    <string name="about_privacy_title">Ce qui quitte le téléphone</string>
+    <string name="about_privacy">Les index F-Droid sont téléchargés en entier, afin que les dépôts ne sachent pas quelles applis vous avez. Les détails des dépôts et les étoiles vont au site où se trouve chaque dépôt (GitHub, GitLab, Codeberg…), avec votre jeton si vous en avez ajouté un.</string>
+    <string name="about_license">Logiciel libre : GPL-3.0-or-later. Pas de pistage, pas de publicité, pas de services Google.</string>
+    <string name="about_source">Code source</string>
+</resources>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">بازگشت</string>
+    <string name="ok">تأیید</string>
+    <string name="cancel">لغو</string>
+    <string name="save">ذخیره</string>
+    <string name="remove">حذف</string>
+    <string name="undo">واگرد</string>
+    <string name="search">جست‌وجو</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">%d برنامه مانده</item>
+        <item quantity="other">%d برنامه مانده</item>
+    </plurals>
+    <string name="refresh">جست‌وجوی دوباره‌ی برنامه‌ها</string>
+    <string name="settings">تنظیمات</string>
+    <string name="star">ستاره بده</string>
+    <string name="star_in_browser">ستاره در مرورگر</string>
+    <string name="star_in_browser_instead">به‌جایش در مرورگر ستاره بده</string>
+    <string name="skip">رد کن</string>
+    <string name="unstar">برداشتن ستاره</string>
+    <string name="requeue">بازگشت به صف</string>
+    <string name="open_repo">باز کردن مخزن</string>
+    <string name="open_app">باز کردن برنامه</string>
+    <string name="donate_no_wallet">هیچ برنامه‌ای در اینجا پرداخت‌های %1$s را نمی‌پذیرد: نشانی کپی شد</string>
+    <string name="donate_from_repo">طبق اعلام مخزن برنامه</string>
+    <string name="donate_from_fdroid">طبق اعلام F-Droid</string>
+    <string name="donate_title">حمایت از %1$s</string>
+    <string name="donate">کمک مالی</string>
+    <string name="tag_archived">بایگانی‌شده</string>
+    <string name="origin_guess">از نام بسته</string>
+    <string name="origin_manual">افزوده‌ی شما</string>
+    <string name="origin_built_in">داخلی</string>
+    <string name="token_hint">حساب %1$s خود را متصل کنید تا بدون باز کردن مرورگر، از همین‌جا به برنامه‌های آن ستاره بدهید.</string>
+    <string name="add_token">اتصال</string>
+    <string name="welcome_title">به برنامه‌هایی که استفاده می‌کنید ستاره بدهید</string>
+    <string name="welcome_body">YourStar پیدا می‌کند کدام برنامه‌های شما متن‌باز هستند و کدشان کجاست. سپس به آن‌هایی که دوست دارید ستاره بدهید، یا ردشان کنید.</string>
+    <string name="welcome_button">بررسی برنامه‌های من</string>
+    <string name="done_title">همه‌چیز تمام شد!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d برنامه ستاره‌دار،</item>
+        <item quantity="other">%d برنامه ستاره‌دار،</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d ردشده.</item>
+        <item quantity="other">%d ردشده.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">در حال بررسی برنامه‌های نصب‌شده…</string>
+    <string name="scan_repos">در حال خواندن مخزن‌های F-Droid (%1$d از %2$d)…</string>
+    <string name="scan_hosts">در حال بررسی سایت‌های میزبان کد…</string>
+    <string name="scan_guess">در حال جست‌وجوی مخزن‌ها از روی نام بسته‌ها (%1$d از %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d برنامه دارای مخزن</item>
+        <item quantity="other">%d برنامه دارای مخزن</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">در حال پرسیدن اینکه قبلاً به کدام مخزن‌ها ستاره داده‌اید…</string>
+    <string name="swipe_hint">روی ستاره بزنید تا به مخزن ستاره بدهید. برنامه را به کنار بکشید تا ردش کنید.</string>
+    <string name="dismiss">بستن</string>
+    <string name="skipped_msg">%1$s رد شد</string>
+    <string name="requeued_msg">%1$s دوباره در صف است</string>
+    <string name="bad_url_msg">این یک نشانی وب نیست</string>
+    <string name="error_bad_token">%1$s توکن را نپذیرفت: آن را در حساب‌ها بررسی کنید</string>
+    <string name="error_no_permission_github">GitHub توکن را نپذیرفت. ستاره دادن به توکن کلاسیک (classic) با دامنه‌ی \"public_repo\" نیاز دارد: توکن fine-grained فقط می‌تواند به مخزن‌های خودتان ستاره بدهد.</string>
+    <string name="error_no_permission_gitea">سایت توکن را نپذیرفت: ستاره دادن نیاز دارد که هر دو مورد \"user\" و \"repository\" روی \"Read and write\" باشند.</string>
+    <string name="error_no_permission_gitlab">GitLab توکن را نپذیرفت: ستاره دادن به دامنه‌ی \"api\" نیاز دارد.</string>
+    <string name="error_not_found">%1$s: مخزن پیدا نشد</string>
+    <string name="error_rate">%1$s: درخواست‌ها بیش از حد است، بعداً دوباره امتحان کنید</string>
+    <string name="error_network">دسترسی به %1$s ممکن نیست</string>
+    <string name="error_no_api">%1$s راهی برای ستاره دادن از داخل برنامه ندارد</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">صف</string>
+    <string name="filter_starred">ستاره‌دار</string>
+    <string name="filter_skipped">ردشده</string>
+    <string name="filter_no_repo">بدون مخزن</string>
+    <string name="list_empty">اینجا چیزی نیست.</string>
+    <string name="no_repo_explained">هیچ منبعی نمی‌داند کد این برنامه‌ها کجاست. اگر یکی از آن‌ها متن‌باز است، مخزنش را دستی اضافه کنید.</string>
+    <string name="not_installed">نصب نشده</string>
+    <string name="installed_by">نصب‌شده با %1$s</string>
+    <string name="no_repo">مخزنی شناخته نشده است.</string>
+    <string name="found_in">از %1$s</string>
+    <string name="status_queue">در صف</string>
+    <string name="status_starred">ستاره‌دار</string>
+    <string name="status_starred_by_hand">ستاره‌داده‌شده در مرورگر</string>
+    <string name="status_skipped">ردشده</string>
+    <string name="no_api_explained">%1$s ستاره‌ای ندارد که برنامه‌ها بتوانند بدهند: ستاره، مخزن را در مرورگر باز می‌کند.</string>
+    <string name="search_github">جست‌وجو در GitHub</string>
+    <string name="add_repo_address">افزودن مخزن</string>
+    <string name="edit_repo_address">تغییر مخزن</string>
+    <string name="repo_address">مخزن</string>
+    <string name="repo_address_help">نشانی کد منبع برنامه، مثلاً در GitHub، GitLab یا Codeberg. برای حذف آن، خالی بگذارید.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">ستاره‌ها</string>
+    <string name="accounts">حساب‌ها</string>
+    <string name="accounts_none">هنوز حسابی متصل نشده است: ستاره‌ها مرورگر را باز می‌کنند</string>
+    <string name="settings_finding">یافتن مخزن‌ها</string>
+    <string name="fdroid_repos">مخزن‌های F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d از %2$d در حال استفاده</string>
+    <string name="obtainium_import">درون‌ریزی از Obtainium</string>
+    <string name="obtainium_import_desc">در Obtainium: Import/export ← Export، سپس فایل را اینجا انتخاب کنید</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d پیوند از Obtainium</item>
+        <item quantity="other">%d پیوند از Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">این شبیه خروجی Obtainium نیست</string>
+    <string name="guess">حدس از روی نام بسته‌ها</string>
+    <string name="guess_desc">io.github.user.app اغلب همان github.com/user/app است: در صورت وجود مخزن استفاده می‌شود</string>
+    <string name="settings_metered">فهرست‌ها با داده‌ی همراه</string>
+    <string name="metered_ask">اول بپرس</string>
+    <string name="metered_allow">دانلودشان کن</string>
+    <string name="metered_wifi_only">فقط با Wi-Fi</string>
+    <string name="metered_title">با داده‌ی همراه</string>
+    <string name="metered_body">YourStar مخزن‌ها را در فهرست‌های F-Droid پیدا می‌کند که حجیم‌اند: حدود ۲۵ مگابایت، و با هر تغییر (اغلب روزانه) دوباره دانلود می‌شوند. الان دانلودشان کنم یا منتظر Wi-Fi بمانم؟ هر چیز دیگری که YourStar دریافت می‌کند کم‌حجم است.</string>
+    <string name="metered_remember">انتخابم را به خاطر بسپار</string>
+    <string name="metered_download">دانلود</string>
+    <string name="metered_wait">منتظر Wi-Fi بمان</string>
+    <string name="settings_general">عمومی</string>
+    <string name="settings_language">زبان</string>
+    <string name="language_system">سیستم</string>
+    <string name="settings_about_desc">نسخه، مجوز، کد منبع</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">برای ستاره دادن از طریق API یک سایت، YourStar به حساب شما در آنجا دسترسی لازم دارد: با ورود (GitHub) یا یک توکن دسترسی. فقط برای ستاره‌ها از آن استفاده می‌کند.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">متصل نیست</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d برنامه</item>
+        <item quantity="other">%d برنامه</item>
+    </plurals>
+    <string name="add_server">افزودن سرور</string>
+    <string name="add_server_help">یک GitLab، Forgejo یا Gitea خودمیزبان: نشانی آن.</string>
+    <string name="forge_other">بدون API</string>
+    <string name="which_forge">این سرور از چه نرم‌افزاری استفاده می‌کند؟</string>
+    <string name="token">توکن</string>
+    <string name="create_token">ساخت توکن</string>
+    <string name="token_page_elsewhere">یا، روی رایانه: %1$s</string>
+    <string name="token_help_github">یک توکن کلاسیک (classic) با دامنه‌ی \"public_repo\" بسازید: صفحه با انتخاب‌شدنِ آن باز می‌شود. توکن‌های fine-grained برای این کار مناسب نیستند: GitHub به آن‌ها اجازه می‌دهد فقط به مخزن‌هایی ستاره بدهند که به آن‌ها دسترسی داده شده، و این‌ها فقط می‌توانند مخزن‌های خودتان باشند، نه مخزن‌های دیگران. توکن کلاسیک با \"public_repo\" می‌تواند مخزن‌های عمومی خودتان را هم تغییر دهد، پس دامنه‌ای بیش از این به آن ندهید.</string>
+    <string name="sign_out">خروج</string>
+    <string name="paste_token_instead">به‌جایش یک توکن بچسبانید</string>
+    <string name="signed_in_explained">با نام %1$s وارد شده‌اید. YourStar دسترسی را خودش تمدید می‌کند؛ می‌توانید آن را در سایت، میان برنامه‌هایی که مجاز کرده‌اید، لغو کنید.</string>
+    <string name="sign_in_again">ورود به %1$s منقضی شده است: در حساب‌ها دوباره وارد شوید</string>
+    <string name="sign_in_failed">ورود انجام نشد: %1$s</string>
+    <string name="sign_in_phishing">فقط کدی را وارد کنید که YourStar همین حالا همین‌جا به شما نشان داده است: کد شخص دیگر، دسترسی را به خود او می‌دهد.</string>
+    <string name="sign_in_waiting">در انتظار تأیید شما در %1$s…</string>
+    <string name="sign_in_copy_open">کد را کپی کن و %1$s را باز کن</string>
+    <string name="sign_in_elsewhere">یا، روی دستگاه دیگری، به %1$s بروید و کد را آنجا وارد کنید.</string>
+    <string name="sign_in_code_help">این کد را در %1$s وارد کنید تا YourStar بتواند برایتان به مخزن‌ها ستاره بدهد:</string>
+    <string name="sign_in_help">با حساب GitHub خود وارد شوید: YourStar یک کد نشان می‌دهد، شما آن را در github.com تأیید می‌کنید، و تمام. دامنه‌ی \"public_repo\" را می‌خواهد که GitHub برای ستاره دادن الزامی می‌کند؛ این دامنه امکان تغییر مخزن‌های عمومی خودتان را هم می‌دهد، کاری که YourStar هرگز نمی‌کند.</string>
+    <string name="sign_in_help_gitlab">با حساب GitLab خود وارد شوید: YourStar یک کد نشان می‌دهد، شما آن را در gitlab.com تأیید می‌کنید، و تمام. GitLab برای ستاره دادن دامنه‌ی \"api\" را الزامی می‌کند و این دامنه دسترسی کامل به حساب GitLab شما می‌دهد؛ YourStar فقط برای ستاره دادن و برداشتن ستاره از آن استفاده می‌کند.</string>
+    <string name="sign_in_with">ورود با %1$s</string>
+    <string name="browser_sign_in_done">تأیید شد. برای تکمیل ورود به YourStar برگردید.</string>
+    <string name="browser_sign_in_back">بازگشت به YourStar</string>
+    <string name="browser_sign_in_waiting">YourStar را در مرورگر تأیید کنید، سپس به اینجا برگردید…</string>
+    <string name="browser_sign_in_help">یا وارد شوید: آسان‌تر است، اما %1$s نمی‌تواند آنچه را ورود اجازه می‌دهد محدود کند، پس YourStar که فقط ستاره می‌دهد، در نظریه کنترل کامل حساب شما را به دست می‌آورد. توصیه نمی‌شود. در مرورگر همین گوشی انجام می‌شود.</string>
+    <string name="browser_sign_in">به‌جایش از طریق مرورگر وارد شوید</string>
+    <string name="token_fine_grained_warning">این یک توکن fine-grained است: فقط می‌تواند به مخزن‌های خودتان ستاره بدهد. یک توکن کلاسیک با \"public_repo\" استفاده کنید.</string>
+    <string name="token_help_gitlab">یک personal access token با دامنه‌ی \"api\" بسازید (GitLab دامنه‌ی محدودتری که بتواند ستاره بدهد ندارد). صفحه با انتخاب‌شدنِ آن باز می‌شود.</string>
+    <string name="token_help_gitea">در \"Generate new token\"، هر دو مجوز \"user\" و \"repository\" را روی \"Read and write\" بگذارید و بقیه را دست نزنید. YourStar پیش از ذخیره بررسی می‌کند که توکن بتواند ستاره بدهد.</string>
+    <string name="token_storage">توکن روی همین گوشی می‌ماند، با کلیدی در Android Keystore رمزگذاری می‌شود و در پشتیبان‌گیری گنجانده نمی‌شود.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">مخزن‌های F-Droid که فهرست‌هایشان می‌گویند کد منبع هر برنامه کجاست. وقتی دو مخزن یک برنامه را دارند، آن که در فهرست بالاتر است برنده می‌شود.</string>
+    <string name="repos_add">افزودن مخزن</string>
+    <string name="repos_address">نشانی</string>
+    <string name="repos_name">نام (اختیاری)</string>
+    <string name="repos_error">خواندن آن ممکن نشد: %1$s</string>
+    <string name="repos_waiting_wifi">هنوز دانلود نشده: در انتظار Wi-Fi</string>
+    <string name="repos_remove_confirm">%1$s حذف شود؟</string>
+    <string name="repos_reset">بازگشت به فهرست پیش‌فرض</string>
+    <string name="repos_reset_confirm">فهرست با فهرست پیش‌فرض جایگزین شود؟</string>
+
+    <!-- About -->
+    <string name="about_title">درباره</string>
+    <string name="about_body">برنامه‌های متن‌باز نصب‌شده‌ی شما را مرور می‌کند تا بتوانید به مخزن‌هایشان در GitHub، GitLab، Codeberg و مانند آن‌ها ستاره بدهید: تشکری کوچک از سازندگان آن‌ها.</string>
+    <string name="about_how_title">مخزن‌ها از کجا می‌آیند</string>
+    <string name="about_how">فهرست‌های مخزن‌های F-Droid (F-Droid، IzzyOnDroid و مخزن‌های خود پروژه‌ها) کد منبع هر برنامه را مشخص می‌کنند. خروجی Obtainium برنامه‌هایی را که دنبال می‌کند اضافه می‌کند، و نام بسته‌هایی مثل io.github.user.app در صورت وجود آن مخزن به github.com/user/app اشاره می‌کنند. همچنین می‌توانید مخزن هر برنامه را دستی اضافه یا عوض کنید.</string>
+    <string name="about_privacy_title">چه چیزی از گوشی خارج می‌شود</string>
+    <string name="about_privacy">فهرست‌های F-Droid به‌طور کامل دانلود می‌شوند، پس مخزن‌ها نمی‌فهمند چه برنامه‌هایی دارید. جزئیات مخزن‌ها و ستاره‌ها به سایتی می‌روند که هر مخزن در آن است (GitHub، GitLab، Codeberg…)، همراه با توکن شما اگر توکنی اضافه کرده باشید.</string>
+    <string name="about_license">نرم‌افزار آزاد: GPL-3.0-or-later. بدون ردیابی، بدون تبلیغات، بدون سرویس‌های Google.</string>
+    <string name="about_source">کد منبع</string>
+</resources>

@@ -1,0 +1,15 @@
+<p>YourStar 会遍历你手机上已安装的开源应用，让你可以在 GitHub、GitLab、Codeberg 等网站上为它们的仓库标星：这是对开发者们的一点小小感谢。</p>
+<p>尚未标星的应用会在队列中等待。点按应用的星标即可为其仓库标星（网站确认后星标会变为实心；再次点按可取消标星），或将应用滑走以跳过。你已在网站上标星的应用会直接归入“已标星”。每个应用都会留在对应的筛选分类（队列、已标星、已跳过、无仓库）下，你随时可以改变主意。</p>
+<p><b>仓库从哪里来</b></p>
+<ul>
+<li>F-Droid 仓库：F-Droid、IzzyOnDroid 以及约三十个项目自己的仓库，均可编辑。它们的索引会说明各应用的源代码在哪里。</li>
+<li>Obtainium：导入它的导出文件，它所关注的来自 GitHub、GitLab、Codeberg 等的应用也会一并加入。</li>
+<li>包名：io.github.user.app 通常对应 github.com/user/app，仅在该仓库存在时使用。</li>
+<li>手动：添加或更改任何应用的仓库。</li>
+</ul>
+<p><b>标星</b></p>
+<ul>
+<li>GitHub、GitLab（gitlab.com 以及自托管的，如 KDE、GNOME）和 Forgejo/Gitea（Codeberg 以及自托管的）可直接标星：通过登录（GitHub、gitlab.com），或使用你账号的访问令牌。</li>
+<li>其他情况，或没有令牌时，点按星标会在浏览器中打开仓库，由你在那里标星。</li>
+</ul>
+<p>令牌保存在手机上，使用 Android Keystore 中的密钥加密。无跟踪，无广告，不使用 Google 服务。</p>

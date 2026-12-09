@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">رجوع</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="remove">إزالة</string>
+    <string name="undo">تراجع</string>
+    <string name="search">بحث</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="zero">لا تطبيقات متبقية</item>
+        <item quantity="one">تطبيق واحد متبقٍّ</item>
+        <item quantity="two">تطبيقان متبقيان</item>
+        <item quantity="few">متبقٍّ %d تطبيقات</item>
+        <item quantity="many">متبقٍّ %d تطبيقًا</item>
+        <item quantity="other">متبقٍّ %d تطبيق</item>
+    </plurals>
+    <string name="refresh">البحث عن التطبيقات مجددًا</string>
+    <string name="settings">الإعدادات</string>
+    <string name="star">أضف نجمة</string>
+    <string name="star_in_browser">نجمة في المتصفح</string>
+    <string name="star_in_browser_instead">أضف النجمة في المتصفح بدلًا من ذلك</string>
+    <string name="skip">تخطَّ</string>
+    <string name="unstar">أزل النجمة</string>
+    <string name="requeue">أعده إلى الطابور</string>
+    <string name="open_repo">افتح المستودع</string>
+    <string name="open_app">افتح التطبيق</string>
+    <string name="donate_no_wallet">لا يوجد هنا تطبيق يقبل مدفوعات %1$s: تم نسخ العنوان</string>
+    <string name="donate_from_repo">كما هو مذكور في مستودع التطبيق</string>
+    <string name="donate_from_fdroid">كما هو مذكور في F-Droid</string>
+    <string name="donate_title">ادعم %1$s</string>
+    <string name="donate">تبرّع</string>
+    <string name="tag_archived">مؤرشف</string>
+    <string name="origin_guess">من اسم الحزمة</string>
+    <string name="origin_manual">أضفته أنت</string>
+    <string name="origin_built_in">مضمَّن</string>
+    <string name="token_hint">اربط حسابك على %1$s لإضافة نجمة إلى تطبيقاته من هنا، دون فتح المتصفح.</string>
+    <string name="add_token">ربط</string>
+    <string name="welcome_title">امنح نجمة للتطبيقات التي تستخدمها</string>
+    <string name="welcome_body">يكتشف YourStar أيًّا من تطبيقاتك مفتوح المصدر، وأين يوجد شيفرته. ثم امنح نجمة لما يعجبك منها، أو تخطَّها.</string>
+    <string name="welcome_button">اعرض تطبيقاتي</string>
+    <string name="done_title">اكتمل كل شيء!</string>
+    <plurals name="done_starred">
+        <item quantity="zero">لا تطبيقات بنجمة،</item>
+        <item quantity="one">تطبيق واحد بنجمة،</item>
+        <item quantity="two">تطبيقان بنجمة،</item>
+        <item quantity="few">%d تطبيقات بنجمة،</item>
+        <item quantity="many">%d تطبيقًا بنجمة،</item>
+        <item quantity="other">%d تطبيق بنجمة،</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="zero">ولا تطبيقات متخطّاة.</item>
+        <item quantity="one">وتطبيق واحد متخطًّى.</item>
+        <item quantity="two">وتطبيقان متخطّيان.</item>
+        <item quantity="few">و%d تطبيقات متخطّاة.</item>
+        <item quantity="many">و%d تطبيقًا متخطًّى.</item>
+        <item quantity="other">و%d تطبيق متخطًّى.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">جارٍ فحص التطبيقات المثبّتة…</string>
+    <string name="scan_repos">جارٍ قراءة مستودعات F-Droid (%1$d من %2$d)…</string>
+    <string name="scan_hosts">جارٍ فحص مواقع استضافة الشيفرة…</string>
+    <string name="scan_guess">جارٍ البحث عن المستودعات من أسماء الحزم (%1$d من %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="zero">لا تطبيقات لها مستودع</item>
+        <item quantity="one">تطبيق واحد له مستودع</item>
+        <item quantity="two">تطبيقان لهما مستودع</item>
+        <item quantity="few">%d تطبيقات لها مستودع</item>
+        <item quantity="many">%d تطبيقًا له مستودع</item>
+        <item quantity="other">%d تطبيق له مستودع</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">جارٍ السؤال عن المستودعات التي وضعت عليها نجمة سابقًا…</string>
+    <string name="swipe_hint">المس نجمة لإضافة نجمة إلى المستودع. اسحب تطبيقًا جانبًا لتخطّيه.</string>
+    <string name="dismiss">إغلاق</string>
+    <string name="skipped_msg">تم تخطّي %1$s</string>
+    <string name="requeued_msg">عاد %1$s إلى الطابور</string>
+    <string name="bad_url_msg">هذا ليس عنوان ويب</string>
+    <string name="error_bad_token">رفض %1$s الرمز: تحقق منه في الحسابات</string>
+    <string name="error_no_permission_github">رفض GitHub الرمز. تتطلب إضافة النجوم رمزًا كلاسيكيًّا (classic) بنطاق \"public_repo\": الرمز الدقيق (fine-grained) لا يستطيع إضافة نجمة إلا إلى مستودعاتك أنت.</string>
+    <string name="error_no_permission_gitea">رفض الموقع الرمز: تتطلب إضافة النجوم ضبط \"user\" و\"repository\" كليهما على \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">رفض GitLab الرمز: تتطلب إضافة النجوم نطاق \"api\".</string>
+    <string name="error_not_found">%1$s: المستودع غير موجود</string>
+    <string name="error_rate">%1$s: طلبات كثيرة جدًا، حاول مجددًا لاحقًا</string>
+    <string name="error_network">تعذّر الوصول إلى %1$s</string>
+    <string name="error_no_api">لا يوفّر %1$s وسيلة لإضافة النجوم من تطبيق</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">الطابور</string>
+    <string name="filter_starred">بنجمة</string>
+    <string name="filter_skipped">المتخطّاة</string>
+    <string name="filter_no_repo">بلا مستودع</string>
+    <string name="list_empty">لا شيء هنا.</string>
+    <string name="no_repo_explained">لا يعرف أي مصدر أين توجد شيفرة هذه التطبيقات. إن كان أحدها مفتوح المصدر، فأضف مستودعه يدويًّا.</string>
+    <string name="not_installed">غير مثبّت</string>
+    <string name="installed_by">مثبّت بواسطة %1$s</string>
+    <string name="no_repo">لا يوجد مستودع معروف.</string>
+    <string name="found_in">من %1$s</string>
+    <string name="status_queue">في الطابور</string>
+    <string name="status_starred">بنجمة</string>
+    <string name="status_starred_by_hand">نجمة أُضيفت في المتصفح</string>
+    <string name="status_skipped">متخطًّى</string>
+    <string name="no_api_explained">لا يوفّر %1$s نجومًا يمكن للتطبيقات إضافتها: تفتح النجمة المستودع في المتصفح.</string>
+    <string name="search_github">ابحث في GitHub</string>
+    <string name="add_repo_address">أضف المستودع</string>
+    <string name="edit_repo_address">غيّر المستودع</string>
+    <string name="repo_address">المستودع</string>
+    <string name="repo_address_help">عنوان الشيفرة المصدرية للتطبيق، مثلًا على GitHub أو GitLab أو Codeberg. اتركه فارغًا لإزالته.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">النجوم</string>
+    <string name="accounts">الحسابات</string>
+    <string name="accounts_none">لا حسابات مربوطة بعد: تفتح النجوم المتصفح</string>
+    <string name="settings_finding">العثور على المستودعات</string>
+    <string name="fdroid_repos">مستودعات F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d من %2$d قيد الاستخدام</string>
+    <string name="obtainium_import">استيراد من Obtainium</string>
+    <string name="obtainium_import_desc">في Obtainium: Import/export ← Export، ثم اختر الملف هنا</string>
+    <plurals name="obtainium_imported">
+        <item quantity="zero">لا روابط من Obtainium</item>
+        <item quantity="one">رابط واحد من Obtainium</item>
+        <item quantity="two">رابطان من Obtainium</item>
+        <item quantity="few">%d روابط من Obtainium</item>
+        <item quantity="many">%d رابطًا من Obtainium</item>
+        <item quantity="other">%d رابط من Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">لا يبدو هذا ملف تصدير من Obtainium</string>
+    <string name="guess">التخمين من أسماء الحزم</string>
+    <string name="guess_desc">غالبًا ما يكون io.github.user.app هو github.com/user/app: يُستخدم إذا كان المستودع موجودًا</string>
+    <string name="settings_metered">الفهارس عبر بيانات الجوال</string>
+    <string name="metered_ask">اسأل أولًا</string>
+    <string name="metered_allow">نزّلها</string>
+    <string name="metered_wifi_only">عبر Wi-Fi فقط</string>
+    <string name="metered_title">عبر بيانات الجوال</string>
+    <string name="metered_body">يعثر YourStar على المستودعات في فهارس F-Droid، وهي كبيرة: نحو 25 ميغابايت، وتُنزَّل من جديد عند تغيّرها (غالبًا يوميًّا). هل تنزّلها الآن أم تنتظر Wi-Fi؟ كل ما عدا ذلك يجلبه YourStar صغير الحجم.</string>
+    <string name="metered_remember">تذكّر اختياري</string>
+    <string name="metered_download">تنزيل</string>
+    <string name="metered_wait">انتظر Wi-Fi</string>
+    <string name="settings_general">عام</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_system">النظام</string>
+    <string name="settings_about_desc">الإصدار، الترخيص، الشيفرة المصدرية</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">لإضافة النجوم عبر واجهة API الخاصة بموقع ما، يحتاج YourStar إلى الوصول إلى حسابك هناك: بتسجيل الدخول (GitHub) أو برمز وصول. ولا يستخدمه إلا للنجوم.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">غير مربوط</string>
+    <plurals name="apps_count">
+        <item quantity="zero">لا تطبيقات</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%d تطبيقات</item>
+        <item quantity="many">%d تطبيقًا</item>
+        <item quantity="other">%d تطبيق</item>
+    </plurals>
+    <string name="add_server">إضافة خادم</string>
+    <string name="add_server_help">خادم GitLab أو Forgejo أو Gitea مستضاف ذاتيًّا: عنوانه.</string>
+    <string name="forge_other">بلا API</string>
+    <string name="which_forge">أي برنامج يشغّله هذا الخادم؟</string>
+    <string name="token">رمز</string>
+    <string name="create_token">إنشاء رمز</string>
+    <string name="token_page_elsewhere">أو، من حاسوب: %1$s</string>
+    <string name="token_help_github">أنشئ رمزًا كلاسيكيًّا (classic) بنطاق \"public_repo\": تُفتح الصفحة وهو محدد مسبقًا. الرموز الدقيقة (fine-grained) لا تصلح لهذا: يتيح لها GitHub إضافة نجمة إلى المستودعات التي مُنحت حق الوصول إليها فقط، وهذه لا يمكن أن تكون إلا مستودعاتك، لا مستودعات غيرك. والرمز الكلاسيكي بنطاق \"public_repo\" يستطيع أيضًا تعديل مستودعاتك العامة، فلا تمنحه نطاقات أكثر من ذلك.</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="paste_token_instead">الصق رمزًا بدلًا من ذلك</string>
+    <string name="signed_in_explained">سُجّل الدخول باسم %1$s. يجدّد YourStar الوصول تلقائيًّا؛ ويمكنك إلغاؤه من الموقع، ضمن التطبيقات التي صرّحت لها.</string>
+    <string name="sign_in_again">انتهت صلاحية تسجيل الدخول إلى %1$s: سجّل الدخول مجددًا من الحسابات</string>
+    <string name="sign_in_failed">لم ينجح تسجيل الدخول: %1$s</string>
+    <string name="sign_in_phishing">لا تُدخل أبدًا إلا رمزًا عرضه YourStar عليك هنا للتو: فرمز شخص آخر سيمنحه هو حق الوصول.</string>
+    <string name="sign_in_waiting">في انتظار موافقتك عليه في %1$s…</string>
+    <string name="sign_in_copy_open">انسخ الرمز وافتح %1$s</string>
+    <string name="sign_in_elsewhere">أو، على جهاز آخر، افتح %1$s وأدخل الرمز هناك.</string>
+    <string name="sign_in_code_help">أدخل هذا الرمز في %1$s ليتمكّن YourStar من إضافة النجوم إلى المستودعات نيابةً عنك:</string>
+    <string name="sign_in_help">سجّل الدخول بحساب GitHub الخاص بك: يعرض YourStar رمزًا، فتوافق عليه في github.com، وينتهي الأمر. يطلب نطاق \"public_repo\" الذي يشترطه GitHub لإضافة النجوم؛ وهو يتيح أيضًا تعديل مستودعاتك العامة، وهو ما لا يفعله YourStar أبدًا.</string>
+    <string name="sign_in_help_gitlab">سجّل الدخول بحساب GitLab الخاص بك: يعرض YourStar رمزًا، فتوافق عليه في gitlab.com، وينتهي الأمر. يشترط GitLab نطاق \"api\" لإضافة النجوم، وهو يمنح وصولًا كاملًا إلى حسابك على GitLab؛ ولا يستخدمه YourStar إلا لإضافة النجوم وإزالتها.</string>
+    <string name="sign_in_with">تسجيل الدخول عبر %1$s</string>
+    <string name="browser_sign_in_done">تمت الموافقة. عُد إلى YourStar لإكمال تسجيل الدخول.</string>
+    <string name="browser_sign_in_back">العودة إلى YourStar</string>
+    <string name="browser_sign_in_waiting">وافق على YourStar في المتصفح، ثم عُد إلى هنا…</string>
+    <string name="browser_sign_in_help">أو سجّل الدخول: أسهل، لكن %1$s لا يستطيع تقييد ما يتيحه تسجيل الدخول، لذا سيحصل YourStar، الذي لا يضيف إلا النجوم، نظريًّا على تحكم كامل في حسابك. غير موصى به. يتم في متصفح هذا الهاتف.</string>
+    <string name="browser_sign_in">سجّل الدخول عبر المتصفح بدلًا من ذلك</string>
+    <string name="token_fine_grained_warning">هذا رمز دقيق (fine-grained): لا يستطيع إضافة نجمة إلا إلى مستودعاتك أنت. استخدم رمزًا كلاسيكيًّا بنطاق \"public_repo\".</string>
+    <string name="token_help_gitlab">أنشئ رمز وصول شخصيًّا (personal access token) بنطاق \"api\" (ليس في GitLab نطاق أضيق يتيح إضافة النجوم). تُفتح الصفحة وهو محدد مسبقًا.</string>
+    <string name="token_help_gitea">ضمن \"Generate new token\"، اضبط الصلاحيتين \"user\" و\"repository\" كلتيهما على \"Read and write\"، واترك الباقي كما هو. يتحقق YourStar من قدرة الرمز على إضافة النجوم قبل حفظه.</string>
+    <string name="token_storage">يبقى الرمز على هذا الهاتف، مشفّرًا بمفتاح في Android Keystore، ولا يُدرج في النسخ الاحتياطية.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">مستودعات F-Droid التي تذكر فهارسها أين توجد الشيفرة المصدرية لكل تطبيق. عندما يحتوي مستودعان على التطبيق نفسه، يُعتمد الأعلى في القائمة.</string>
+    <string name="repos_add">إضافة مستودع</string>
+    <string name="repos_address">العنوان</string>
+    <string name="repos_name">الاسم (اختياري)</string>
+    <string name="repos_error">تعذّرت قراءته: %1$s</string>
+    <string name="repos_waiting_wifi">لم يُنزَّل بعد: في انتظار Wi-Fi</string>
+    <string name="repos_remove_confirm">إزالة %1$s؟</string>
+    <string name="repos_reset">العودة إلى القائمة الافتراضية</string>
+    <string name="repos_reset_confirm">استبدال القائمة بالقائمة الافتراضية؟</string>
+
+    <!-- About -->
+    <string name="about_title">حول</string>
+    <string name="about_body">يستعرض تطبيقاتك مفتوحة المصدر المثبّتة، لتتمكن من إضافة نجمة إلى مستودعاتها على GitHub وGitLab وCodeberg وما شابهها: شكرٌ صغير لمن يصنعونها.</string>
+    <string name="about_how_title">من أين تأتي المستودعات</string>
+    <string name="about_how">تذكر فهارس مستودعات F-Droid (F-Droid وIzzyOnDroid ومستودعات المشاريع نفسها) الشيفرة المصدرية لكل تطبيق. ويضيف ملف التصدير من Obtainium التطبيقات التي يتابعها، وتشير أسماء الحزم مثل io.github.user.app إلى github.com/user/app إن كان ذلك المستودع موجودًا. ويمكنك أيضًا إضافة مستودع أي تطبيق أو تغييره يدويًّا.</string>
+    <string name="about_privacy_title">ما الذي يغادر الهاتف</string>
+    <string name="about_privacy">تُنزَّل فهارس F-Droid كاملةً، فلا تعرف المستودعات أي التطبيقات لديك. أما تفاصيل المستودعات والنجوم فتذهب إلى الموقع الذي يوجد عليه كل مستودع (GitHub وGitLab وCodeberg…)، مع رمزك إن أضفتَ واحدًا.</string>
+    <string name="about_license">برنامج حر: GPL-3.0-or-later. بلا تتبّع، بلا إعلانات، بلا خدمات Google.</string>
+    <string name="about_source">الشيفرة المصدرية</string>
+</resources>

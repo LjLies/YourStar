@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">返回</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="remove">移除</string>
+    <string name="undo">撤销</string>
+    <string name="search">搜索</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="other">还剩 %d 个应用</item>
+    </plurals>
+    <string name="refresh">重新查找应用</string>
+    <string name="settings">设置</string>
+    <string name="star">标星</string>
+    <string name="star_in_browser">在浏览器中标星</string>
+    <string name="star_in_browser_instead">改在浏览器中标星</string>
+    <string name="skip">跳过</string>
+    <string name="unstar">取消标星</string>
+    <string name="requeue">放回队列</string>
+    <string name="open_repo">打开仓库</string>
+    <string name="open_app">打开应用</string>
+    <string name="donate_no_wallet">这里没有应用支持 %1$s 付款：地址已复制</string>
+    <string name="donate_from_repo">来自应用仓库中的信息</string>
+    <string name="donate_from_fdroid">来自 F-Droid 中的信息</string>
+    <string name="donate_title">支持 %1$s</string>
+    <string name="donate">捐赠</string>
+    <string name="tag_archived">已归档</string>
+    <string name="origin_guess">来自包名</string>
+    <string name="origin_manual">由你添加</string>
+    <string name="origin_built_in">内置</string>
+    <string name="token_hint">连接你的 %1$s 账号，即可直接在这里为其应用标星，无需打开浏览器。</string>
+    <string name="add_token">连接</string>
+    <string name="welcome_title">为你使用的应用标星</string>
+    <string name="welcome_body">YourStar 会找出你的应用中哪些是开源的，以及它们的代码托管在哪里。然后为你喜欢的应用标星，或者跳过它们。</string>
+    <string name="welcome_button">查看我的应用</string>
+    <string name="done_title">全部完成！</string>
+    <plurals name="done_starred">
+        <item quantity="other">已为 %d 个应用标星，</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="other">跳过 %d 个。</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">正在查看已安装的应用…</string>
+    <string name="scan_repos">正在读取 F-Droid 仓库（%1$d/%2$d）…</string>
+    <string name="scan_hosts">正在检查代码托管网站…</string>
+    <string name="scan_guess">正在根据包名查找仓库（%1$d/%2$d）…</string>
+    <plurals name="scan_done">
+        <item quantity="other">%d 个应用有仓库</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">正在查询你已标星的仓库…</string>
+    <string name="swipe_hint">点按星标即可为仓库标星。滑走应用即可跳过。</string>
+    <string name="dismiss">关闭</string>
+    <string name="skipped_msg">已跳过 %1$s</string>
+    <string name="requeued_msg">%1$s 已放回队列</string>
+    <string name="bad_url_msg">这不是网址</string>
+    <string name="error_bad_token">%1$s 拒绝了令牌：请在“账号”中检查</string>
+    <string name="error_no_permission_github">GitHub 拒绝了令牌。标星需要带有 \"public_repo\" 权限范围的经典令牌：细粒度令牌只能为你自己的仓库标星。</string>
+    <string name="error_no_permission_gitea">该网站拒绝了令牌：标星需要将 \"user\" 和 \"repository\" 都设为 \"Read and write\"。</string>
+    <string name="error_no_permission_gitlab">GitLab 拒绝了令牌：标星需要 \"api\" 权限范围。</string>
+    <string name="error_not_found">%1$s：未找到仓库</string>
+    <string name="error_rate">%1$s：请求过多，请稍后再试</string>
+    <string name="error_network">无法连接 %1$s</string>
+    <string name="error_no_api">%1$s 不支持通过应用标星</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">队列</string>
+    <string name="filter_starred">已标星</string>
+    <string name="filter_skipped">已跳过</string>
+    <string name="filter_no_repo">无仓库</string>
+    <string name="list_empty">这里什么都没有。</string>
+    <string name="no_repo_explained">没有任何来源知道这些应用的代码在哪里。如果其中某个是开源的，请手动添加它的仓库。</string>
+    <string name="not_installed">未安装</string>
+    <string name="installed_by">安装来源：%1$s</string>
+    <string name="no_repo">未知仓库。</string>
+    <string name="found_in">来自 %1$s</string>
+    <string name="status_queue">队列中</string>
+    <string name="status_starred">已标星</string>
+    <string name="status_starred_by_hand">已在浏览器中标星</string>
+    <string name="status_skipped">已跳过</string>
+    <string name="no_api_explained">%1$s 没有可供应用使用的标星接口：点按星标将在浏览器中打开仓库。</string>
+    <string name="search_github">在 GitHub 上搜索</string>
+    <string name="add_repo_address">添加仓库</string>
+    <string name="edit_repo_address">更改仓库</string>
+    <string name="repo_address">仓库</string>
+    <string name="repo_address_help">应用源代码的地址，例如在 GitHub、GitLab 或 Codeberg 上。留空则移除。</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">标星</string>
+    <string name="accounts">账号</string>
+    <string name="accounts_none">尚未连接任何账号：标星将打开浏览器</string>
+    <string name="settings_finding">查找仓库</string>
+    <string name="fdroid_repos">F-Droid 仓库</string>
+    <string name="fdroid_repos_desc">已启用 %1$d/%2$d</string>
+    <string name="obtainium_import">从 Obtainium 导入</string>
+    <string name="obtainium_import_desc">在 Obtainium 中：导入/导出 → 导出，然后在此选择该文件</string>
+    <plurals name="obtainium_imported">
+        <item quantity="other">来自 Obtainium 的 %d 个链接</item>
+    </plurals>
+    <string name="obtainium_error">这看起来不是 Obtainium 的导出文件</string>
+    <string name="guess">根据包名推测</string>
+    <string name="guess_desc">io.github.user.app 通常对应 github.com/user/app：仅在该仓库存在时使用</string>
+    <string name="settings_metered">移动数据下的索引</string>
+    <string name="metered_ask">先询问</string>
+    <string name="metered_allow">下载</string>
+    <string name="metered_wifi_only">仅在 Wi-Fi 下</string>
+    <string name="metered_title">使用移动数据时</string>
+    <string name="metered_body">YourStar 通过 F-Droid 索引查找仓库，索引较大：约 25 MB，内容变化时会重新下载（通常每天一次）。现在下载，还是等到有 Wi-Fi 时？YourStar 获取的其他内容都很小。</string>
+    <string name="metered_remember">记住我的选择</string>
+    <string name="metered_download">下载</string>
+    <string name="metered_wait">等待 Wi-Fi</string>
+    <string name="settings_general">通用</string>
+    <string name="settings_language">语言</string>
+    <string name="language_system">系统</string>
+    <string name="settings_about_desc">版本、许可证、源代码</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">要通过网站的 API 标星，YourStar 需要访问你在该网站的账号：登录（GitHub）或使用访问令牌。它只会用于标星。</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">未连接</string>
+    <plurals name="apps_count">
+        <item quantity="other">%d 个应用</item>
+    </plurals>
+    <string name="add_server">添加服务器</string>
+    <string name="add_server_help">自托管的 GitLab、Forgejo 或 Gitea：填写其地址。</string>
+    <string name="forge_other">无 API</string>
+    <string name="which_forge">此服务器运行的是哪种软件？</string>
+    <string name="token">令牌</string>
+    <string name="create_token">创建令牌</string>
+    <string name="token_page_elsewhere">或者，在电脑上：%1$s</string>
+    <string name="token_help_github">创建带有 \"public_repo\" 权限范围的经典令牌：打开的页面已为你勾选好。细粒度令牌在这里无法使用：GitHub 只允许它们为被授予访问权限的仓库标星，而这只能是你自己的仓库，不能是别人的。带有 \"public_repo\" 的经典令牌也可以修改你自己的公开仓库，所以请不要授予它更多权限范围。</string>
+    <string name="sign_out">退出登录</string>
+    <string name="paste_token_instead">改为粘贴令牌</string>
+    <string name="signed_in_explained">已登录为 %1$s。YourStar 会自动续期访问权限；你可以在该网站已授权的应用中撤销它。</string>
+    <string name="sign_in_again">%1$s 的登录已过期：请在“账号”中重新登录</string>
+    <string name="sign_in_failed">登录失败：%1$s</string>
+    <string name="sign_in_phishing">只能输入 YourStar 刚刚在这里显示给你的代码：别人给的代码会让对方获得访问权限。</string>
+    <string name="sign_in_waiting">正在等待你在 %1$s 上批准…</string>
+    <string name="sign_in_copy_open">复制代码并打开 %1$s</string>
+    <string name="sign_in_elsewhere">或者，在另一台设备上访问 %1$s 并在那里输入代码。</string>
+    <string name="sign_in_code_help">在 %1$s 上输入此代码，让 YourStar 为你标星仓库：</string>
+    <string name="sign_in_help">使用你的 GitHub 账号登录：YourStar 会显示一个代码，你在 github.com 上批准即可。它请求 \"public_repo\" 权限范围，这是 GitHub 标星所要求的；该权限也允许修改你自己的公开仓库，但 YourStar 绝不会这样做。</string>
+    <string name="sign_in_help_gitlab">使用你的 GitLab 账号登录：YourStar 会显示一个代码，你在 gitlab.com 上批准即可。GitLab 标星要求 \"api\" 权限范围，它会授予对你 GitLab 账号的完全访问权限；YourStar 只会用它来标星和取消标星。</string>
+    <string name="sign_in_with">使用 %1$s 登录</string>
+    <string name="browser_sign_in_done">已批准。请返回 YourStar 完成登录。</string>
+    <string name="browser_sign_in_back">返回 YourStar</string>
+    <string name="browser_sign_in_waiting">请在浏览器中批准 YourStar，然后回到这里…</string>
+    <string name="browser_sign_in_help">或者直接登录：更简单，但 %1$s 无法限制登录所允许的范围，因此只负责标星的 YourStar 理论上会获得你账号的完全控制权。不推荐。在这部手机的浏览器中完成。</string>
+    <string name="browser_sign_in">改为通过浏览器登录</string>
+    <string name="token_fine_grained_warning">这是细粒度令牌：只能为你自己的仓库标星。请使用带有 \"public_repo\" 的经典令牌。</string>
+    <string name="token_help_gitlab">创建带有 \"api\" 权限范围的个人访问令牌（GitLab 没有范围更窄且能标星的选项）。打开的页面已为你选好。</string>
+    <string name="token_help_gitea">在 \"Generate new token\" 下，将 \"user\" 和 \"repository\" 两项权限都设为 \"Read and write\"，其他保持不变。YourStar 会在保存前检查该令牌能否标星。</string>
+    <string name="token_storage">令牌保存在这部手机上，使用 Android Keystore 中的密钥加密，并且不会被备份。</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">F-Droid 仓库，其索引会说明各应用的源代码在哪里。当两个仓库有同一个应用时，列表中靠前的优先。</string>
+    <string name="repos_add">添加仓库</string>
+    <string name="repos_address">地址</string>
+    <string name="repos_name">名称（可选）</string>
+    <string name="repos_error">无法读取：%1$s</string>
+    <string name="repos_waiting_wifi">尚未下载：等待 Wi-Fi</string>
+    <string name="repos_remove_confirm">移除 %1$s？</string>
+    <string name="repos_reset">恢复默认列表</string>
+    <string name="repos_reset_confirm">用默认列表替换当前列表？</string>
+
+    <!-- About -->
+    <string name="about_title">关于</string>
+    <string name="about_body">遍历你已安装的开源应用，让你可以在 GitHub、GitLab、Codeberg 等网站上为它们的仓库标星：这是对开发者们的一点小小感谢。</string>
+    <string name="about_how_title">仓库从哪里来</string>
+    <string name="about_how">F-Droid 仓库（F-Droid、IzzyOnDroid 以及各项目自己的仓库）的索引列出了每个应用的源代码。Obtainium 的导出文件会加入它所关注的应用，而 io.github.user.app 这样的包名会在该仓库存在时指向 github.com/user/app。你也可以手动添加或更改任何应用的仓库。</string>
+    <string name="about_privacy_title">哪些数据会离开手机</string>
+    <string name="about_privacy">F-Droid 索引是整体下载的，因此各仓库无从得知你装了哪些应用。仓库详情和星标会发送到各仓库所在的网站（GitHub、GitLab、Codeberg…），如果你添加了令牌，也会一并带上。</string>
+    <string name="about_license">自由软件：GPL-3.0-or-later。无跟踪，无广告，不使用 Google 服务。</string>
+    <string name="about_source">源代码</string>
+</resources>

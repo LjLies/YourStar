@@ -1,0 +1,15 @@
+<p>YourStar passe en revue les applis open source installées sur votre téléphone, pour que vous puissiez mettre une étoile à leurs dépôts sur GitHub, GitLab, Codeberg et autres : un petit merci aux personnes qui les créent.</p>
+<p>Les applis pas encore étoilées attendent dans une file. Touchez l'étoile d'une appli pour mettre une étoile à son dépôt (elle se remplit une fois que le site le confirme ; touchez à nouveau pour la retirer), ou faites glisser l'appli pour l'ignorer. Les applis auxquelles vous avez déjà mis une étoile sur leur site vont directement dans Étoilées. Chaque appli reste sous son filtre (En attente, Étoilées, Ignorées, Sans dépôt), où vous pouvez changer d'avis.</p>
+<p><b>D'où viennent les dépôts</b></p>
+<ul>
+<li>Dépôts F-Droid : F-Droid, IzzyOnDroid et une trentaine de dépôts propres à des projets, tous modifiables. Leurs index indiquent où se trouve le code source de chaque appli.</li>
+<li>Obtainium : importez son fichier d'export, et les applis qu'il suit depuis GitHub, GitLab, Codeberg… viennent avec.</li>
+<li>Noms de paquet : io.github.user.app correspond souvent à github.com/user/app, utilisé si ce dépôt existe.</li>
+<li>À la main : ajoutez ou modifiez le dépôt de n'importe quelle appli.</li>
+</ul>
+<p><b>Étoiles</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com et auto-hébergé, p. ex. KDE, GNOME) et Forgejo/Gitea (Codeberg et auto-hébergé) reçoivent les étoiles directement, par connexion (GitHub, gitlab.com) ou avec un jeton d'accès pour votre compte.</li>
+<li>Ailleurs, ou sans jeton, l'étoile ouvre le dépôt dans le navigateur pour y mettre l'étoile.</li>
+</ul>
+<p>Les jetons restent sur le téléphone, chiffrés avec une clé du Keystore Android. Pas de pistage, pas de publicité, pas de services Google.</p>

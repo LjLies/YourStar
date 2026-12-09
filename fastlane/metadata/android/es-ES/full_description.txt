@@ -1,0 +1,15 @@
+<p>YourStar repasa las apps de código abierto instaladas en tu móvil, para que puedas dar estrella a sus repositorios en GitHub, GitLab, Codeberg y similares: un pequeño agradecimiento a las personas que las hacen.</p>
+<p>Las apps sin estrella aún esperan en una cola. Toca la estrella de una app para dar estrella a su repositorio (se rellena cuando el sitio lo confirma; toca de nuevo para quitarla), o desliza la app para omitirla. Las apps a las que ya diste estrella en su sitio pasan directamente a Con estrella. Cada app permanece bajo su filtro (En cola, Con estrella, Omitidas, Sin repositorio), donde puedes cambiar de idea.</p>
+<p><b>De dónde vienen los repositorios</b></p>
+<ul>
+<li>Repositorios de F-Droid: F-Droid, IzzyOnDroid y unos treinta propios de proyectos, todos editables. Sus índices dicen dónde está el código fuente de cada app.</li>
+<li>Obtainium: importa su archivo de exportación, y las apps que sigue desde GitHub, GitLab, Codeberg… vienen con él.</li>
+<li>Nombres de paquete: io.github.user.app suele ser github.com/user/app, se usa si ese repositorio existe.</li>
+<li>A mano: añade o cambia el repositorio de cualquier app.</li>
+</ul>
+<p><b>Estrellas</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com y autoalojado, p. ej. KDE, GNOME) y Forgejo/Gitea (Codeberg y autoalojado) reciben las estrellas directamente, iniciando sesión (GitHub, gitlab.com) o con un token de acceso para tu cuenta.</li>
+<li>En otros sitios, o sin token, la estrella abre el repositorio en el navegador para darla allí.</li>
+</ul>
+<p>Los tokens se quedan en el móvil, cifrados con una clave del Keystore de Android. Sin rastreo, sin publicidad, sin servicios de Google.</p>

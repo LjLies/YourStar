@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Voltar</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Salvar</string>
+    <string name="remove">Remover</string>
+    <string name="undo">Desfazer</string>
+    <string name="search">Pesquisar</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Falta %d app</item>
+        <item quantity="many">Faltam %d apps</item>
+        <item quantity="other">Faltam %d apps</item>
+    </plurals>
+    <string name="refresh">Procurar apps de novo</string>
+    <string name="settings">Configurações</string>
+    <string name="star">Dar estrela</string>
+    <string name="star_in_browser">Estrela no navegador</string>
+    <string name="star_in_browser_instead">Dar a estrela no navegador</string>
+    <string name="skip">Ignorar</string>
+    <string name="unstar">Remover estrela</string>
+    <string name="requeue">Voltar para a fila</string>
+    <string name="open_repo">Abrir o repositório</string>
+    <string name="open_app">Abrir o app</string>
+    <string name="donate_no_wallet">Nenhum app aqui aceita pagamentos em %1$s: endereço copiado</string>
+    <string name="donate_from_repo">Conforme indicado no repositório do app</string>
+    <string name="donate_from_fdroid">Conforme indicado no F-Droid</string>
+    <string name="donate_title">Apoie %1$s</string>
+    <string name="donate">Doar</string>
+    <string name="tag_archived">Arquivado</string>
+    <string name="origin_guess">Do nome do pacote</string>
+    <string name="origin_manual">Adicionado por você</string>
+    <string name="origin_built_in">Incluído</string>
+    <string name="token_hint">Conecte sua conta do %1$s para dar estrela aos apps dele daqui, sem abrir o navegador.</string>
+    <string name="add_token">Conectar</string>
+    <string name="welcome_title">Dê estrela aos apps que você usa</string>
+    <string name="welcome_body">O YourStar descobre quais dos seus apps são de código aberto e onde fica o código deles. Depois dê uma estrela aos que você gosta, ou ignore-os.</string>
+    <string name="welcome_button">Ver meus apps</string>
+    <string name="done_title">Tudo pronto!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app com estrela,</item>
+        <item quantity="many">%d apps com estrela,</item>
+        <item quantity="other">%d apps com estrela,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d ignorado.</item>
+        <item quantity="many">%d ignorados.</item>
+        <item quantity="other">%d ignorados.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Olhando os apps instalados…</string>
+    <string name="scan_repos">Lendo os repositórios do F-Droid (%1$d de %2$d)…</string>
+    <string name="scan_hosts">Verificando os sites que hospedam o código…</string>
+    <string name="scan_guess">Procurando repositórios pelo nome do pacote (%1$d de %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app com um repositório</item>
+        <item quantity="many">%d apps com um repositório</item>
+        <item quantity="other">%d apps com um repositório</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Consultando em quais repositórios você já deu estrela…</string>
+    <string name="swipe_hint">Toque em uma estrela para dá-la ao repositório. Deslize um app para ignorá-lo.</string>
+    <string name="dismiss">Fechar</string>
+    <string name="skipped_msg">%1$s ignorado</string>
+    <string name="requeued_msg">%1$s voltou para a fila</string>
+    <string name="bad_url_msg">Isso não é um endereço da web</string>
+    <string name="error_bad_token">%1$s recusou o token: verifique-o em Contas</string>
+    <string name="error_no_permission_github">O GitHub recusou o token. Para dar estrelas é preciso um token clássico com o escopo \"public_repo\": um token fine-grained só pode dar estrela aos seus próprios repositórios.</string>
+    <string name="error_no_permission_gitea">O site recusou o token: para estrelas, \"user\" e \"repository\" precisam estar ambos em \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">O GitLab recusou o token: para estrelas é preciso o escopo \"api\".</string>
+    <string name="error_not_found">%1$s: repositório não encontrado</string>
+    <string name="error_rate">%1$s: muitas solicitações, tente de novo mais tarde</string>
+    <string name="error_network">Não foi possível acessar %1$s</string>
+    <string name="error_no_api">%1$s não permite dar estrelas por um app</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Na fila</string>
+    <string name="filter_starred">Com estrela</string>
+    <string name="filter_skipped">Ignorados</string>
+    <string name="filter_no_repo">Sem repositório</string>
+    <string name="list_empty">Nada aqui.</string>
+    <string name="no_repo_explained">Nenhuma fonte sabe onde está o código destes apps. Se algum for de código aberto, adicione o repositório dele manualmente.</string>
+    <string name="not_installed">não instalado</string>
+    <string name="installed_by">Instalado por %1$s</string>
+    <string name="no_repo">Nenhum repositório conhecido.</string>
+    <string name="found_in">De %1$s</string>
+    <string name="status_queue">Na fila</string>
+    <string name="status_starred">Com estrela</string>
+    <string name="status_starred_by_hand">Estrela dada no navegador</string>
+    <string name="status_skipped">Ignorado</string>
+    <string name="no_api_explained">%1$s não tem estrelas que os apps possam dar: a estrela abre o repositório no navegador.</string>
+    <string name="search_github">Pesquisar no GitHub</string>
+    <string name="add_repo_address">Adicionar o repositório</string>
+    <string name="edit_repo_address">Alterar o repositório</string>
+    <string name="repo_address">Repositório</string>
+    <string name="repo_address_help">O endereço do código-fonte do app, por exemplo no GitHub, GitLab ou Codeberg. Deixe vazio para removê-lo.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Estrelas</string>
+    <string name="accounts">Contas</string>
+    <string name="accounts_none">Nenhuma conta conectada ainda: as estrelas abrem o navegador</string>
+    <string name="settings_finding">Encontrar repositórios</string>
+    <string name="fdroid_repos">Repositórios do F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d de %2$d em uso</string>
+    <string name="obtainium_import">Importar do Obtainium</string>
+    <string name="obtainium_import_desc">No Obtainium: Importar/exportar → Exportar, depois escolha o arquivo aqui</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d link do Obtainium</item>
+        <item quantity="many">%d links do Obtainium</item>
+        <item quantity="other">%d links do Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Isso não parece uma exportação do Obtainium</string>
+    <string name="guess">Deduzir pelos nomes dos pacotes</string>
+    <string name="guess_desc">io.github.user.app costuma ser github.com/user/app: usado quando o repositório existe</string>
+    <string name="settings_metered">Índices com dados móveis</string>
+    <string name="metered_ask">Perguntar antes</string>
+    <string name="metered_allow">Baixá-los</string>
+    <string name="metered_wifi_only">Somente no Wi-Fi</string>
+    <string name="metered_title">Com dados móveis</string>
+    <string name="metered_body">O YourStar encontra repositórios nos índices do F-Droid, que são grandes: cerca de 25 MB, baixados de novo quando mudam (muitas vezes todo dia). Baixá-los agora ou esperar o Wi-Fi? Tudo o mais que o YourStar baixa é pequeno.</string>
+    <string name="metered_remember">Lembrar minha escolha</string>
+    <string name="metered_download">Baixar</string>
+    <string name="metered_wait">Esperar o Wi-Fi</string>
+    <string name="settings_general">Geral</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="settings_about_desc">Versão, licença, código-fonte</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Para dar estrelas pela API de um site, o YourStar precisa acessar sua conta lá: entrando com login (GitHub) ou com um token de acesso. Ele o usa somente para estrelas.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">não conectado</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="many">%d apps</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="add_server">Adicionar um servidor</string>
+    <string name="add_server_help">Um GitLab, Forgejo ou Gitea auto-hospedado: o endereço dele.</string>
+    <string name="forge_other">sem API</string>
+    <string name="which_forge">Qual software este servidor usa?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Criar um token</string>
+    <string name="token_page_elsewhere">Ou, em um computador: %1$s</string>
+    <string name="token_help_github">Crie um token clássico com o escopo \"public_repo\": a página abre com ele já marcado. Tokens \"fine-grained\" não servem para isso: o GitHub só permite que eles deem estrela aos repositórios a que têm acesso, que só podem ser os seus, nunca os de outras pessoas. Um token clássico com \"public_repo\" também pode alterar seus repositórios públicos, então não dê a ele outros escopos além desse.</string>
+    <string name="sign_out">Sair</string>
+    <string name="paste_token_instead">Colar um token em vez disso</string>
+    <string name="signed_in_explained">Conectado como %1$s. O YourStar renova o acesso sozinho; você pode revogá-lo no site, entre os aplicativos que autorizou.</string>
+    <string name="sign_in_again">O login em %1$s expirou: entre de novo em Contas</string>
+    <string name="sign_in_failed">O login não funcionou: %1$s</string>
+    <string name="sign_in_phishing">Digite somente um código que o YourStar acabou de mostrar aqui: o código de outra pessoa daria o acesso a ela.</string>
+    <string name="sign_in_waiting">Esperando você aprovar em %1$s…</string>
+    <string name="sign_in_copy_open">Copiar o código e abrir %1$s</string>
+    <string name="sign_in_elsewhere">Ou, em outro dispositivo, acesse %1$s e digite o código lá.</string>
+    <string name="sign_in_code_help">Digite este código em %1$s para permitir que o YourStar dê estrelas por você:</string>
+    <string name="sign_in_help">Entre com sua conta do GitHub: o YourStar mostra um código, você o aprova em github.com, e pronto. Ele pede o escopo \"public_repo\", que o GitHub exige para estrelas; ele também permite alterar seus repositórios públicos, o que o YourStar nunca faz.</string>
+    <string name="sign_in_help_gitlab">Entre com sua conta do GitLab: o YourStar mostra um código, você o aprova em gitlab.com, e pronto. O GitLab exige o escopo \"api\" para estrelas, e ele dá acesso total à sua conta do GitLab; o YourStar o usa somente para dar e remover estrelas.</string>
+    <string name="sign_in_with">Entrar com %1$s</string>
+    <string name="browser_sign_in_done">Aprovado. Volte ao YourStar para concluir o login.</string>
+    <string name="browser_sign_in_back">Voltar ao YourStar</string>
+    <string name="browser_sign_in_waiting">Aprove o YourStar no navegador e depois volte aqui…</string>
+    <string name="browser_sign_in_help">Ou entre com login: é mais fácil, mas %1$s não consegue limitar o que um login permite, então o YourStar, que só dá estrelas, teria em teoria controle total da sua conta. Não recomendado. É feito no navegador deste celular.</string>
+    <string name="browser_sign_in">Entrar pelo navegador</string>
+    <string name="token_fine_grained_warning">Este é um token fine-grained: ele só pode dar estrela aos seus próprios repositórios. Use um clássico com \"public_repo\".</string>
+    <string name="token_help_gitlab">Crie um token de acesso pessoal com o escopo \"api\" (o GitLab não tem um mais restrito que possa dar estrelas). A página abre com ele já selecionado.</string>
+    <string name="token_help_gitea">Em \"Generate new token\", defina tanto a permissão \"user\" quanto \"repository\" como \"Read and write\", e deixe as outras como estão. O YourStar verifica se o token consegue dar estrelas antes de salvá-lo.</string>
+    <string name="token_storage">O token fica neste celular, criptografado com uma chave no Android Keystore, e não entra no backup.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Os repositórios do F-Droid cujos índices dizem onde está o código-fonte de cada app. Quando dois têm o mesmo app, vale o que está mais acima na lista.</string>
+    <string name="repos_add">Adicionar um repositório</string>
+    <string name="repos_address">Endereço</string>
+    <string name="repos_name">Nome (opcional)</string>
+    <string name="repos_error">Não foi possível ler: %1$s</string>
+    <string name="repos_waiting_wifi">Ainda não baixado: esperando o Wi-Fi</string>
+    <string name="repos_remove_confirm">Remover %1$s?</string>
+    <string name="repos_reset">Voltar à lista padrão</string>
+    <string name="repos_reset_confirm">Substituir a lista pela padrão?</string>
+
+    <!-- About -->
+    <string name="about_title">Sobre</string>
+    <string name="about_body">Percorre seus apps de código aberto instalados, para você dar estrela aos repositórios deles no GitHub, GitLab, Codeberg e similares: um pequeno agradecimento a quem os faz.</string>
+    <string name="about_how_title">De onde vêm os repositórios</string>
+    <string name="about_how">Os índices dos repositórios do F-Droid (F-Droid, IzzyOnDroid e os dos próprios projetos) indicam o código-fonte de cada app. A exportação do Obtainium adiciona os apps que ele acompanha, e nomes de pacote como io.github.user.app levam a github.com/user/app quando esse repositório existe. Você também pode adicionar ou alterar manualmente o repositório de qualquer app.</string>
+    <string name="about_privacy_title">O que sai do celular</string>
+    <string name="about_privacy">Os índices do F-Droid são baixados por inteiro, para que os repositórios não saibam quais apps você tem. Os detalhes dos repositórios e as estrelas vão para o site onde cada repositório está (GitHub, GitLab, Codeberg…), com seu token se você tiver adicionado um.</string>
+    <string name="about_license">Software livre: GPL-3.0-or-later. Sem rastreamento, sem anúncios, sem serviços do Google.</string>
+    <string name="about_source">Código-fonte</string>
+</resources>

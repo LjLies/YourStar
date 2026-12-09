@@ -1,0 +1,15 @@
+<p>YourStar geht die auf deinem Handy installierten Open-Source-Apps durch, damit du ihren Repositories auf GitHub, GitLab, Codeberg und Ähnlichen einen Stern geben kannst: ein kleines Dankeschön an die Menschen, die sie entwickeln.</p>
+<p>Die Apps ohne Stern warten in einer Warteschlange. Tippe auf den Stern einer App, um ihr Repository mit einem Stern zu markieren (er wird ausgefüllt, sobald die Seite es bestätigt; tippe erneut, um den Stern zu entfernen), oder wische die App weg, um sie zu überspringen. Apps, denen du auf ihrer Seite schon einen Stern gegeben hast, landen direkt bei „Mit Stern“. Jede App bleibt unter ihrem Filter (Warteschlange, Mit Stern, Übersprungen, Ohne Repository), wo du deine Meinung ändern kannst.</p>
+<p><b>Woher die Repositories kommen</b></p>
+<ul>
+<li>F-Droid-Repositories: F-Droid, IzzyOnDroid und etwa dreißig eigene von Projekten, alle editierbar. Ihre Indizes nennen den Quellcode jeder App.</li>
+<li>Obtainium: importiere seine Exportdatei, und die Apps, die es von GitHub, GitLab, Codeberg… verfolgt, kommen mit.</li>
+<li>Paketnamen: io.github.user.app ist oft github.com/user/app, wird verwendet, wenn dieses Repository existiert.</li>
+<li>Von Hand: füge das Repository jeder App hinzu oder ändere es.</li>
+</ul>
+<p><b>Sterne</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com und selbst gehostet, z. B. KDE, GNOME) und Forgejo/Gitea (Codeberg und selbst gehostet) werden direkt mit Sternen versehen, per Anmeldung (GitHub, gitlab.com) oder mit einem Zugriffstoken für dein Konto.</li>
+<li>Anderswo oder ohne Token öffnet der Stern das Repository im Browser, damit du es dort mit einem Stern markierst.</li>
+</ul>
+<p>Tokens bleiben auf dem Handy, verschlüsselt mit einem Schlüssel im Android Keystore. Kein Tracking, keine Werbung, keine Google-Dienste.</p>
