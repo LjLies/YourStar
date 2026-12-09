@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Terug</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="save">Opslaan</string>
+    <string name="remove">Verwijderen</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="search">Zoeken</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Nog %d app te gaan</item>
+        <item quantity="other">Nog %d apps te gaan</item>
+    </plurals>
+    <string name="refresh">Opnieuw naar apps zoeken</string>
+    <string name="settings">Instellingen</string>
+    <string name="star">Ster geven</string>
+    <string name="star_in_browser">Ster in de browser</string>
+    <string name="star_in_browser_instead">Geef de ster liever in de browser</string>
+    <string name="skip">Overslaan</string>
+    <string name="unstar">Ster weghalen</string>
+    <string name="requeue">Terug naar de wachtrij</string>
+    <string name="open_repo">Repository openen</string>
+    <string name="open_app">App openen</string>
+    <string name="donate_no_wallet">Geen enkele app hier accepteert %1$s-betalingen: adres gekopieerd</string>
+    <string name="donate_from_repo">Zoals vermeld in de repository van de app</string>
+    <string name="donate_from_fdroid">Zoals vermeld in F-Droid</string>
+    <string name="donate_title">Steun %1$s</string>
+    <string name="donate">Doneren</string>
+    <string name="tag_archived">Gearchiveerd</string>
+    <string name="origin_guess">Uit de pakketnaam</string>
+    <string name="origin_manual">Door jou toegevoegd</string>
+    <string name="origin_built_in">Ingebouwd</string>
+    <string name="token_hint">Koppel je %1$s-account om sterren aan de apps te geven zonder de browser te openen.</string>
+    <string name="add_token">Koppelen</string>
+    <string name="welcome_title">Geef een ster aan de apps die je gebruikt</string>
+    <string name="welcome_body">YourStar zoekt uit welke van je apps open source zijn en waar hun code staat. Geef daarna een ster aan de apps die je leuk vindt, of sla ze over.</string>
+    <string name="welcome_button">Bekijk mijn apps</string>
+    <string name="done_title">Klaar!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app met ster,</item>
+        <item quantity="other">%d apps met ster,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d overgeslagen.</item>
+        <item quantity="other">%d overgeslagen.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Geïnstalleerde apps bekijken…</string>
+    <string name="scan_repos">F-Droid-repositories lezen (%1$d van %2$d)…</string>
+    <string name="scan_hosts">Sites met code controleren…</string>
+    <string name="scan_guess">Repositories zoeken via pakketnamen (%1$d van %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app met een repository</item>
+        <item quantity="other">%d apps met een repository</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Opvragen aan welke repositories je al een ster gaf…</string>
+    <string name="swipe_hint">Tik op een ster om de repository een ster te geven. Veeg een app weg om hem over te slaan.</string>
+    <string name="dismiss">Sluiten</string>
+    <string name="skipped_msg">%1$s overgeslagen</string>
+    <string name="requeued_msg">%1$s staat weer in de wachtrij</string>
+    <string name="bad_url_msg">Dat is geen webadres</string>
+    <string name="error_bad_token">%1$s weigerde de token: controleer hem bij Accounts</string>
+    <string name="error_no_permission_github">GitHub weigerde de token. Voor sterren is een klassieke token met de scope \"public_repo\" nodig: een \"fine-grained\" token kan alleen je eigen repositories een ster geven.</string>
+    <string name="error_no_permission_gitea">De site weigerde de token: voor sterren moeten \"user\" en \"repository\" allebei op \"Read and write\" staan.</string>
+    <string name="error_no_permission_gitlab">GitLab weigerde de token: voor sterren is de scope \"api\" nodig.</string>
+    <string name="error_not_found">%1$s: repository niet gevonden</string>
+    <string name="error_rate">%1$s: te veel verzoeken, probeer het later opnieuw</string>
+    <string name="error_network">Kan %1$s niet bereiken</string>
+    <string name="error_no_api">Bij %1$s kun je niet vanuit een app een ster geven</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Wachtrij</string>
+    <string name="filter_starred">Met ster</string>
+    <string name="filter_skipped">Overgeslagen</string>
+    <string name="filter_no_repo">Geen repository</string>
+    <string name="list_empty">Hier is niets.</string>
+    <string name="no_repo_explained">Geen enkele bron weet waar de code van deze apps staat. Is er een open source, voeg dan zelf de repository toe.</string>
+    <string name="not_installed">niet geïnstalleerd</string>
+    <string name="installed_by">Geïnstalleerd door %1$s</string>
+    <string name="no_repo">Geen repository bekend.</string>
+    <string name="found_in">Uit %1$s</string>
+    <string name="status_queue">In de wachtrij</string>
+    <string name="status_starred">Met ster</string>
+    <string name="status_starred_by_hand">Ster gegeven in de browser</string>
+    <string name="status_skipped">Overgeslagen</string>
+    <string name="no_api_explained">%1$s heeft geen sterren die apps kunnen geven: de ster opent de repository in de browser.</string>
+    <string name="search_github">Zoeken op GitHub</string>
+    <string name="add_repo_address">Repository toevoegen</string>
+    <string name="edit_repo_address">Repository wijzigen</string>
+    <string name="repo_address">Repository</string>
+    <string name="repo_address_help">Het adres van de broncode van de app, bijvoorbeeld op GitHub, GitLab of Codeberg. Laat leeg om te verwijderen.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Sterren</string>
+    <string name="accounts">Accounts</string>
+    <string name="accounts_none">Nog geen accounts gekoppeld: sterren openen de browser</string>
+    <string name="settings_finding">Repositories zoeken</string>
+    <string name="fdroid_repos">F-Droid-repositories</string>
+    <string name="fdroid_repos_desc">%1$d van %2$d in gebruik</string>
+    <string name="obtainium_import">Importeren uit Obtainium</string>
+    <string name="obtainium_import_desc">In Obtainium: Import/export → Export, kies daarna hier het bestand</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d link uit Obtainium</item>
+        <item quantity="other">%d links uit Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Dit lijkt niet op een Obtainium-export</string>
+    <string name="guess">Raden op basis van pakketnamen</string>
+    <string name="guess_desc">io.github.user.app is vaak github.com/user/app: gebruikt als de repository bestaat</string>
+    <string name="settings_metered">Indexen via mobiele data</string>
+    <string name="metered_ask">Eerst vragen</string>
+    <string name="metered_allow">Downloaden</string>
+    <string name="metered_wifi_only">Alleen via wifi</string>
+    <string name="metered_title">Via mobiele data</string>
+    <string name="metered_body">YourStar vindt repositories in de F-Droid-indexen, die groot zijn: ongeveer 25 MB, opnieuw gedownload als ze veranderen (vaak dagelijks). Nu downloaden, of wachten op wifi? Al het andere dat YourStar ophaalt is klein.</string>
+    <string name="metered_remember">Mijn keuze onthouden</string>
+    <string name="metered_download">Downloaden</string>
+    <string name="metered_wait">Wachten op wifi</string>
+    <string name="settings_general">Algemeen</string>
+    <string name="settings_language">Taal</string>
+    <string name="language_system">Systeem</string>
+    <string name="settings_about_desc">Versie, licentie, broncode</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Om via de API van een site sterren te geven, heeft YourStar toegang nodig tot je account daar: inloggen (GitHub) of een toegangstoken. Het wordt nergens anders voor gebruikt dan voor sterren.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">niet gekoppeld</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="add_server">Server toevoegen</string>
+    <string name="add_server_help">Een zelf gehoste GitLab, Forgejo of Gitea: het adres ervan.</string>
+    <string name="forge_other">geen API</string>
+    <string name="which_forge">Welke software draait op deze server?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Token aanmaken</string>
+    <string name="token_page_elsewhere">Of, op een computer: %1$s</string>
+    <string name="token_help_github">Maak een klassieke token met de scope \"public_repo\": de pagina opent met die scope al aangevinkt. \"Fine-grained\" tokens werken hiervoor niet: GitHub laat ze alleen sterren geven aan repositories waartoe ze toegang hebben, en dat kunnen alleen je eigen repositories zijn, nooit die van anderen. Een klassieke token met \"public_repo\" kan ook je eigen openbare repositories wijzigen, dus geef hem geen andere scopes.</string>
+    <string name="sign_out">Uitloggen</string>
+    <string name="paste_token_instead">Plak in plaats daarvan een token</string>
+    <string name="signed_in_explained">Ingelogd als %1$s. YourStar verlengt de toegang zelf; je kunt hem op de site intrekken, bij de applicaties die je hebt geautoriseerd.</string>
+    <string name="sign_in_again">De login bij %1$s is verlopen: log opnieuw in bij Accounts</string>
+    <string name="sign_in_failed">Inloggen is mislukt: %1$s</string>
+    <string name="sign_in_phishing">Voer alleen een code in die YourStar je hier net heeft getoond: de code van iemand anders zou die persoon toegang geven.</string>
+    <string name="sign_in_waiting">Wachten tot je het goedkeurt op %1$s…</string>
+    <string name="sign_in_copy_open">Kopieer de code en open %1$s</string>
+    <string name="sign_in_elsewhere">Of ga op een ander apparaat naar %1$s en voer daar de code in.</string>
+    <string name="sign_in_code_help">Voer deze code in op %1$s om YourStar sterren aan repositories te laten geven:</string>
+    <string name="sign_in_help">Log in met je GitHub-account: YourStar toont een code, jij keurt die goed op github.com, en klaar. Het vraagt om de scope \"public_repo\", die GitHub voor sterren vereist; die staat ook toe om je eigen openbare repositories te wijzigen, wat YourStar nooit doet.</string>
+    <string name="sign_in_help_gitlab">Log in met je GitLab-account: YourStar toont een code, jij keurt die goed op gitlab.com, en klaar. GitLab vereist voor sterren de scope \"api\", die volledige toegang tot je GitLab-account geeft; YourStar gebruikt hem alleen om sterren te geven en weg te halen.</string>
+    <string name="sign_in_with">Inloggen met %1$s</string>
+    <string name="browser_sign_in_done">Goedgekeurd. Ga terug naar YourStar om het inloggen af te ronden.</string>
+    <string name="browser_sign_in_back">Terug naar YourStar</string>
+    <string name="browser_sign_in_waiting">Keur YourStar goed in de browser en kom dan hier terug…</string>
+    <string name="browser_sign_in_help">Of log zo in: makkelijker, maar %1$s kan niet beperken wat een login toestaat, dus YourStar, dat alleen sterren geeft, zou in theorie volledige controle over je account krijgen. Niet aanbevolen. Gebeurt in de browser van deze telefoon.</string>
+    <string name="browser_sign_in">Log liever in via de browser</string>
+    <string name="token_fine_grained_warning">Dit is een \"fine-grained\" token: hij kan alleen je eigen repositories een ster geven. Gebruik een klassieke met \"public_repo\".</string>
+    <string name="token_help_gitlab">Maak een persoonlijk toegangstoken met de scope \"api\" (GitLab heeft geen smallere scope waarmee je sterren kunt geven). De pagina opent met die scope al geselecteerd.</string>
+    <string name="token_help_gitea">Zet onder \"Generate new token\" zowel \"user\" als \"repository\" op \"Read and write\", en laat de rest met rust. YourStar controleert of de token sterren kan geven voordat hij wordt opgeslagen.</string>
+    <string name="token_storage">De token blijft op deze telefoon, versleuteld met een sleutel in de Android Keystore, en zit niet in back-ups.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">De F-Droid-repositories waarvan de indexen aangeven waar de broncode van elke app staat. Als twee repositories dezelfde app hebben, wint die hoger in de lijst.</string>
+    <string name="repos_add">Repository toevoegen</string>
+    <string name="repos_address">Adres</string>
+    <string name="repos_name">Naam (optioneel)</string>
+    <string name="repos_error">Kon niet worden gelezen: %1$s</string>
+    <string name="repos_waiting_wifi">Nog niet gedownload: wacht op wifi</string>
+    <string name="repos_remove_confirm">%1$s verwijderen?</string>
+    <string name="repos_reset">Terug naar de standaardlijst</string>
+    <string name="repos_reset_confirm">De lijst vervangen door de standaardlijst?</string>
+
+    <!-- About -->
+    <string name="about_title">Over</string>
+    <string name="about_body">Gaat langs je geïnstalleerde open source apps, zodat je hun repositories op GitHub, GitLab, Codeberg en dergelijke een ster kunt geven: een klein bedankje aan de mensen die ze maken.</string>
+    <string name="about_how_title">Waar de repositories vandaan komen</string>
+    <string name="about_how">De indexen van F-Droid-repositories (F-Droid, IzzyOnDroid en die van projecten zelf) vermelden de broncode van elke app. De export van Obtainium voegt de apps toe die het volgt, en pakketnamen als io.github.user.app verwijzen naar github.com/user/app als die repository bestaat. Je kunt ook zelf de repository van elke app toevoegen of wijzigen.</string>
+    <string name="about_privacy_title">Wat de telefoon verlaat</string>
+    <string name="about_privacy">De F-Droid-indexen worden helemaal gedownload, zodat de repositories niet te weten komen welke apps je hebt. Repositorygegevens en sterren gaan naar de site waar elke repository staat (GitHub, GitLab, Codeberg…), met je token als je er een hebt toegevoegd.</string>
+    <string name="about_license">Vrije software: GPL-3.0-or-later. Geen tracking, geen advertenties, geen Google-diensten.</string>
+    <string name="about_source">Broncode</string>
+</resources>

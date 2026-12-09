@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Назад</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Скасувати</string>
+    <string name="save">Зберегти</string>
+    <string name="remove">Видалити</string>
+    <string name="undo">Відмінити</string>
+    <string name="search">Пошук</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Залишився %d застосунок</item>
+        <item quantity="few">Залишилося %d застосунки</item>
+        <item quantity="many">Залишилося %d застосунків</item>
+        <item quantity="other">Залишилося %d застосунку</item>
+    </plurals>
+    <string name="refresh">Знайти застосунки заново</string>
+    <string name="settings">Налаштування</string>
+    <string name="star">Поставити зірку</string>
+    <string name="star_in_browser">Зірка в браузері</string>
+    <string name="star_in_browser_instead">Поставити зірку в браузері</string>
+    <string name="skip">Пропустити</string>
+    <string name="unstar">Прибрати зірку</string>
+    <string name="requeue">Повернути в чергу</string>
+    <string name="open_repo">Відкрити репозиторій</string>
+    <string name="open_app">Відкрити застосунок</string>
+    <string name="donate_no_wallet">Жоден застосунок тут не приймає платежі %1$s: адресу скопійовано</string>
+    <string name="donate_from_repo">Як указано в репозиторії застосунку</string>
+    <string name="donate_from_fdroid">Як указано в F-Droid</string>
+    <string name="donate_title">Підтримати %1$s</string>
+    <string name="donate">Пожертвувати</string>
+    <string name="tag_archived">В архіві</string>
+    <string name="origin_guess">З назви пакета</string>
+    <string name="origin_manual">Додано вами</string>
+    <string name="origin_built_in">Вбудований</string>
+    <string name="token_hint">Підключіть обліковий запис %1$s, щоб ставити зірки його застосункам просто звідси, не відкриваючи браузер.</string>
+    <string name="add_token">Підключити</string>
+    <string name="welcome_title">Ставте зірки застосункам, якими користуєтеся</string>
+    <string name="welcome_body">YourStar знаходить, які з ваших застосунків мають відкритий вихідний код і де він лежить. Потім ставте зірки тим, що вам подобаються, або пропускайте їх.</string>
+    <string name="welcome_button">Переглянути мої застосунки</string>
+    <string name="done_title">Готово!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d застосунок із зіркою,</item>
+        <item quantity="few">%d застосунки із зіркою,</item>
+        <item quantity="many">%d застосунків із зіркою,</item>
+        <item quantity="other">%d застосунку із зіркою,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d пропущено.</item>
+        <item quantity="few">%d пропущено.</item>
+        <item quantity="many">%d пропущено.</item>
+        <item quantity="other">%d пропущено.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Переглядаю встановлені застосунки…</string>
+    <string name="scan_repos">Читаю репозиторії F-Droid (%1$d з %2$d)…</string>
+    <string name="scan_hosts">Перевіряю сайти з вихідним кодом…</string>
+    <string name="scan_guess">Шукаю репозиторії за назвами пакетів (%1$d з %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d застосунок із репозиторієм</item>
+        <item quantity="few">%d застосунки із репозиторієм</item>
+        <item quantity="many">%d застосунків із репозиторієм</item>
+        <item quantity="other">%d застосунку із репозиторієм</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Дізнаюся, яким репозиторіям ви вже поставили зірку…</string>
+    <string name="swipe_hint">Торкніться зірки, щоб відзначити репозиторій. Змахніть застосунок, щоб пропустити його.</string>
+    <string name="dismiss">Закрити</string>
+    <string name="skipped_msg">Пропущено: %1$s</string>
+    <string name="requeued_msg">%1$s знову в черзі</string>
+    <string name="bad_url_msg">Це не вебадреса</string>
+    <string name="error_bad_token">%1$s відхилив токен: перевірте його в розділі «Облікові записи»</string>
+    <string name="error_no_permission_github">GitHub відхилив токен. Для зірок потрібен класичний токен із дозволом \"public_repo\": токен \"fine-grained\" може ставити зірки лише вашим власним репозиторіям.</string>
+    <string name="error_no_permission_gitea">Сайт відхилив токен: для зірок у \"user\" і \"repository\" має бути вибрано \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab відхилив токен: для зірок потрібен дозвіл \"api\".</string>
+    <string name="error_not_found">%1$s: репозиторій не знайдено</string>
+    <string name="error_rate">%1$s: забагато запитів, спробуйте пізніше</string>
+    <string name="error_network">Не вдається зв\'язатися з %1$s</string>
+    <string name="error_no_api">%1$s не дозволяє ставити зірки із застосунку</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">У черзі</string>
+    <string name="filter_starred">Із зіркою</string>
+    <string name="filter_skipped">Пропущені</string>
+    <string name="filter_no_repo">Без репозиторію</string>
+    <string name="list_empty">Тут порожньо.</string>
+    <string name="no_repo_explained">Жодне джерело не знає, де лежить код цих застосунків. Якщо якийсь із них має відкритий код, додайте його репозиторій вручну.</string>
+    <string name="not_installed">не встановлено</string>
+    <string name="installed_by">Встановлено через %1$s</string>
+    <string name="no_repo">Репозиторій невідомий.</string>
+    <string name="found_in">Із %1$s</string>
+    <string name="status_queue">У черзі</string>
+    <string name="status_starred">Із зіркою</string>
+    <string name="status_starred_by_hand">Зірку поставлено в браузері</string>
+    <string name="status_skipped">Пропущено</string>
+    <string name="no_api_explained">У %1$s немає зірок, які можуть ставити застосунки: зірка відкриває репозиторій у браузері.</string>
+    <string name="search_github">Шукати на GitHub</string>
+    <string name="add_repo_address">Додати репозиторій</string>
+    <string name="edit_repo_address">Змінити репозиторій</string>
+    <string name="repo_address">Репозиторій</string>
+    <string name="repo_address_help">Адреса вихідного коду застосунку, наприклад на GitHub, GitLab або Codeberg. Залиште порожнім, щоб видалити.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Зірки</string>
+    <string name="accounts">Облікові записи</string>
+    <string name="accounts_none">Облікові записи ще не підключено: зірки відкривають браузер</string>
+    <string name="settings_finding">Пошук репозиторіїв</string>
+    <string name="fdroid_repos">Репозиторії F-Droid</string>
+    <string name="fdroid_repos_desc">Використовується %1$d з %2$d</string>
+    <string name="obtainium_import">Імпорт з Obtainium</string>
+    <string name="obtainium_import_desc">В Obtainium: Імпорт/експорт → Експорт, потім виберіть файл тут</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d посилання з Obtainium</item>
+        <item quantity="few">%d посилання з Obtainium</item>
+        <item quantity="many">%d посилань з Obtainium</item>
+        <item quantity="other">%d посилання з Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Це не схоже на експорт з Obtainium</string>
+    <string name="guess">Вгадувати за назвами пакетів</string>
+    <string name="guess_desc">io.github.user.app часто відповідає github.com/user/app: використовується, якщо такий репозиторій існує</string>
+    <string name="settings_metered">Індекси через мобільні дані</string>
+    <string name="metered_ask">Питати</string>
+    <string name="metered_allow">Завантажувати</string>
+    <string name="metered_wifi_only">Лише через Wi-Fi</string>
+    <string name="metered_title">Мобільні дані</string>
+    <string name="metered_body">YourStar знаходить репозиторії за індексами F-Droid, а вони великі: близько 25 МБ, і завантажуються знову, коли змінюються (часто щодня). Завантажити їх зараз чи дочекатися Wi-Fi? Усе інше, що завантажує YourStar, невелике.</string>
+    <string name="metered_remember">Запам\'ятати вибір</string>
+    <string name="metered_download">Завантажити</string>
+    <string name="metered_wait">Чекати на Wi-Fi</string>
+    <string name="settings_general">Загальні</string>
+    <string name="settings_language">Мова</string>
+    <string name="language_system">Системна</string>
+    <string name="settings_about_desc">Версія, ліцензія, вихідний код</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Щоб ставити зірки через API сайту, YourStar потрібен доступ до вашого облікового запису на ньому: вхід (GitHub) або токен доступу. Він використовується лише для зірок.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">не підключено</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d застосунок</item>
+        <item quantity="few">%d застосунки</item>
+        <item quantity="many">%d застосунків</item>
+        <item quantity="other">%d застосунку</item>
+    </plurals>
+    <string name="add_server">Додати сервер</string>
+    <string name="add_server_help">Власний сервер GitLab, Forgejo або Gitea: його адреса.</string>
+    <string name="forge_other">без API</string>
+    <string name="which_forge">Яке ПЗ працює на цьому сервері?</string>
+    <string name="token">Токен</string>
+    <string name="create_token">Створити токен</string>
+    <string name="token_page_elsewhere">Або на комп\'ютері: %1$s</string>
+    <string name="token_help_github">Створіть класичний токен із дозволом \"public_repo\": сторінка відкриється з уже позначеним дозволом. Токени \"fine-grained\" для цього не підходять: GitHub дозволяє їм ставити зірки лише тим репозиторіям, до яких їм надано доступ, а це можуть бути тільки ваші власні, ніколи не чужі. Класичний токен із \"public_repo\" може також змінювати ваші публічні репозиторії, тому не надавайте йому інших дозволів.</string>
+    <string name="sign_out">Вийти</string>
+    <string name="paste_token_instead">Вставити токен</string>
+    <string name="signed_in_explained">Ви увійшли як %1$s. YourStar подовжує доступ сам; скасувати його можна на сайті, у списку авторизованих застосунків.</string>
+    <string name="sign_in_again">Вхід до %1$s закінчився: увійдіть знову в розділі «Облікові записи»</string>
+    <string name="sign_in_failed">Не вдалося увійти: %1$s</string>
+    <string name="sign_in_phishing">Вводьте лише код, який YourStar щойно показав вам тут: чужий код дав би доступ іншій людині.</string>
+    <string name="sign_in_waiting">Очікування вашого підтвердження на %1$s…</string>
+    <string name="sign_in_copy_open">Скопіювати код і відкрити %1$s</string>
+    <string name="sign_in_elsewhere">Або на іншому пристрої відкрийте %1$s і введіть там код.</string>
+    <string name="sign_in_code_help">Введіть цей код на %1$s, щоб дозволити YourStar ставити зірки репозиторіям:</string>
+    <string name="sign_in_help">Увійдіть через свій обліковий запис GitHub: YourStar показує код, ви підтверджуєте його на github.com, і все. Запитується дозвіл \"public_repo\", який GitHub вимагає для зірок; він також дозволяє змінювати ваші публічні репозиторії, чого YourStar ніколи не робить.</string>
+    <string name="sign_in_help_gitlab">Увійдіть через свій обліковий запис GitLab: YourStar показує код, ви підтверджуєте його на gitlab.com, і все. Для зірок GitLab вимагає дозвіл \"api\", який дає повний доступ до вашого облікового запису GitLab; YourStar використовує його лише для того, щоб ставити й прибирати зірки.</string>
+    <string name="sign_in_with">Увійти через %1$s</string>
+    <string name="browser_sign_in_done">Підтверджено. Поверніться до YourStar, щоб завершити вхід.</string>
+    <string name="browser_sign_in_back">Назад до YourStar</string>
+    <string name="browser_sign_in_waiting">Підтвердьте YourStar у браузері, потім поверніться сюди…</string>
+    <string name="browser_sign_in_help">Або увійдіть так: простіше, але %1$s не може обмежити, що дозволяє вхід, тож YourStar, який лише ставить зірки, теоретично отримав би повний контроль над вашим обліковим записом. Не рекомендується. Виконується в браузері цього телефона.</string>
+    <string name="browser_sign_in">Увійти через браузер</string>
+    <string name="token_fine_grained_warning">Це токен \"fine-grained\": він може ставити зірки лише вашим власним репозиторіям. Використайте класичний токен із \"public_repo\".</string>
+    <string name="token_help_gitlab">Створіть персональний токен доступу з дозволом \"api\" (вужчого дозволу, що дає змогу ставити зірки, у GitLab немає). Сторінка відкриється з уже вибраним дозволом.</string>
+    <string name="token_help_gitea">У розділі \"Generate new token\" виберіть для \"user\" і для \"repository\" значення \"Read and write\", а решту не чіпайте. YourStar перевіряє, що токен може ставити зірки, перш ніж зберегти його.</string>
+    <string name="token_storage">Токен зберігається на цьому телефоні в зашифрованому вигляді, з ключем в Android Keystore, і не потрапляє до резервних копій.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Репозиторії F-Droid, в індексах яких указано, де лежить вихідний код кожного застосунку. Якщо той самий застосунок є у двох, використовується той, що вище в списку.</string>
+    <string name="repos_add">Додати репозиторій</string>
+    <string name="repos_address">Адреса</string>
+    <string name="repos_name">Назва (необов\'язково)</string>
+    <string name="repos_error">Не вдалося прочитати: %1$s</string>
+    <string name="repos_waiting_wifi">Ще не завантажено: очікування Wi-Fi</string>
+    <string name="repos_remove_confirm">Видалити %1$s?</string>
+    <string name="repos_reset">Повернути список за замовчуванням</string>
+    <string name="repos_reset_confirm">Замінити список списком за замовчуванням?</string>
+
+    <!-- About -->
+    <string name="about_title">Про застосунок</string>
+    <string name="about_body">Переглядає ваші встановлені застосунки з відкритим кодом, щоб ви могли ставити зірки їхнім репозиторіям на GitHub, GitLab, Codeberg та подібних сайтах: маленьке дякую тим, хто їх створює.</string>
+    <string name="about_how_title">Звідки беруться репозиторії</string>
+    <string name="about_how">Індекси репозиторіїв F-Droid (F-Droid, IzzyOnDroid і власні репозиторії проєктів) указують вихідний код кожного застосунку. Експорт Obtainium додає застосунки, за якими він стежить, а назви пакетів на кшталт io.github.user.app вказують на github.com/user/app, якщо такий репозиторій існує. Ви також можете додати або змінити репозиторій будь-якого застосунку вручну.</string>
+    <string name="about_privacy_title">Що залишає телефон</string>
+    <string name="about_privacy">Індекси F-Droid завантажуються повністю, тому репозиторії не дізнаються, які застосунки у вас є. Відомості про репозиторії та зірки надходять на сайт, де розміщено репозиторій (GitHub, GitLab, Codeberg…), разом із вашим токеном, якщо ви його додали.</string>
+    <string name="about_license">Вільне ПЗ: GPL-3.0-or-later. Без стеження, без реклами, без сервісів Google.</string>
+    <string name="about_source">Вихідний код</string>
+</resources>

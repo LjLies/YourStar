@@ -1,0 +1,15 @@
+<p>YourStar gaat langs de open source apps op je telefoon, zodat je hun repositories op GitHub, GitLab, Codeberg en dergelijke een ster kunt geven: een klein bedankje aan de mensen die ze maken.</p>
+<p>De apps zonder ster wachten in een wachtrij. Tik op de ster van een app om zijn repository een ster te geven (hij wordt gevuld zodra de site het bevestigt; tik nogmaals om de ster weg te halen), of veeg de app weg om hem over te slaan. Apps waaraan je op hun site al een ster gaf, gaan meteen naar Met ster. Elke app blijft onder zijn filter (Wachtrij, Met ster, Overgeslagen, Geen repository), waar je van gedachten kunt veranderen.</p>
+<p><b>Waar de repositories vandaan komen</b></p>
+<ul>
+<li>F-Droid-repositories: F-Droid, IzzyOnDroid en zo'n dertig repositories van projecten zelf, allemaal aanpasbaar. Hun indexen vermelden waar de broncode van elke app staat.</li>
+<li>Obtainium: importeer het exportbestand, en de apps die het volgt vanaf GitHub, GitLab, Codeberg… komen mee.</li>
+<li>Pakketnamen: io.github.user.app is vaak github.com/user/app, gebruikt als die repository bestaat.</li>
+<li>Met de hand: voeg de repository van elke app toe of wijzig die.</li>
+</ul>
+<p><b>Sterren geven</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com en zelf gehost, bijv. KDE, GNOME) en Forgejo/Gitea (Codeberg en zelf gehost) krijgen hun ster rechtstreeks, door in te loggen (GitHub, gitlab.com) of met een toegangstoken voor je account.</li>
+<li>Elders, of zonder token, opent de ster de repository in de browser om hem daar te geven.</li>
+</ul>
+<p>Tokens blijven op de telefoon, versleuteld met een sleutel in de Android Keystore. Geen tracking, geen advertenties, geen Google-diensten.</p>

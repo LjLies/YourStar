@@ -1,0 +1,15 @@
+<p>YourStar przegląda aplikacje open source zainstalowane na telefonie, aby można było dodać gwiazdkę ich repozytoriom na GitHub, GitLab, Codeberg i podobnych: małe podziękowanie dla ludzi, którzy je tworzą.</p>
+<p>Aplikacje bez gwiazdki czekają w kolejce. Dotknij gwiazdki aplikacji, aby oznaczyć jej repozytorium (po potwierdzeniu przez serwis stanie się pełna; dotknij ponownie, aby ją usunąć), albo przesuń aplikację w bok, aby ją pominąć. Aplikacje, które mają już Twoją gwiazdkę w serwisie, trafiają od razu do „Z gwiazdką”. Każda aplikacja pozostaje pod swoim filtrem (Kolejka, Z gwiazdką, Pominięte, Bez repozytorium), gdzie możesz zmienić zdanie.</p>
+<p><b>Skąd się biorą repozytoria</b></p>
+<ul>
+<li>Repozytoria F-Droid: F-Droid, IzzyOnDroid i około trzydziestu własnych repozytoriów projektów, wszystkie edytowalne. Ich indeksy podają, gdzie jest kod źródłowy każdej aplikacji.</li>
+<li>Obtainium: zaimportuj jego plik eksportu, a aplikacje, które śledzi na GitHub, GitLab, Codeberg…, zostaną dodane.</li>
+<li>Nazwy pakietów: io.github.user.app to często github.com/user/app, używane, gdy takie repozytorium istnieje.</li>
+<li>Ręcznie: dodaj lub zmień repozytorium dowolnej aplikacji.</li>
+</ul>
+<p><b>Gwiazdki</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com i własne serwery, np. KDE, GNOME) oraz Forgejo/Gitea (Codeberg i własne serwery) dostają gwiazdki bezpośrednio: przez logowanie (GitHub, gitlab.com) lub tokenem dostępu do Twojego konta.</li>
+<li>W innych przypadkach lub bez tokenu gwiazdka otwiera repozytorium w przeglądarce, żebyś dodał ją tam.</li>
+</ul>
+<p>Tokeny pozostają na telefonie, zaszyfrowane kluczem w Android Keystore. Bez śledzenia, bez reklam, bez usług Google.</p>
