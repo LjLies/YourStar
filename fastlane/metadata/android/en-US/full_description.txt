@@ -1,5 +1,5 @@
 <p>YourStar goes through the open-source apps installed on your phone, so you can give a star to their repositories on GitHub, GitLab, Codeberg and the like: a small thank-you to the people who make them.</p>
-<p>The apps wait in a queue. For each one, tap the star (or swipe right) to star its repository, or the crossed-out star (or swipe left) to skip it. Either way it leaves the queue, and every app stays in the full list, where you can change your mind.</p>
+<p>The apps not starred yet wait in a queue. Tap an app's star to star its repository (it turns solid once the site confirms; tap again to unstar), or swipe the app away to skip it. Apps you already starred on their site go straight to Starred. Every app stays under its filter (Queue, Starred, Skipped, No repository), where you can change your mind.</p>
 <p><b>Where the repositories come from</b></p>
 <ul>
 <li>F-Droid repositories: F-Droid, IzzyOnDroid and about thirty projects' own, all editable. Their indexes say where each app's source code is.</li>
@@ -11,6 +11,5 @@
 <ul>
 <li>GitHub, GitLab (gitlab.com and self-hosted, e.g. KDE, GNOME) and Forgejo/Gitea (Codeberg and self-hosted) are starred directly, with an access token for your account. On GitHub a fine-grained token needs only the "Starring" permission.</li>
 <li>Elsewhere, or without a token, the star opens the repository in the browser to star it there.</li>
-<li>The crossed-out star can also unstar what was starred before (in the settings).</li>
 </ul>
 <p>Tokens stay on the phone, encrypted with a key in the Android Keystore. No tracking, no ads, no Google services.</p>

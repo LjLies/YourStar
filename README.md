@@ -4,20 +4,27 @@ Goes through the open-source apps installed on your phone, so you can star their
 GitHub, GitLab, Codeberg and the like (Android, English and Italian).
 
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="The queue by day: each app with its repository, a star and a crossed-out star">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="The queue by day: each app with its repository and its star, one just starred and fading">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="30%" alt="The queue by night">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="30%" alt="The accounts: a token per site">
 </p>
 
 ## How it works
 
-The apps whose repository is known wait in a **queue**. Next to each there's a **star**, which stars
-the repository, and a **crossed-out star**, which skips the app. Either takes it out of the queue
-(swiping right or left does the same, and the snackbar can undo it). **All apps** lists everything,
-by Starred, Skipped, Queue and No repository, and an app's details can star, unstar, skip, put it
-back in the queue, or change its repository.
+The main screen lists the apps under one filter: **Queue** (not starred yet, nor skipped),
+**Starred**, **Skipped** and **No repository**. Next to each app is its repository's **star**:
+outline when it isn't starred, solid when it is. Tapping it stars or unstars the repository, and it
+turns solid only once the site has confirmed it. **Swiping** an app away skips it (in Skipped, puts
+it back in the queue); the snackbar can undo that. Swiping never changes anything on the site.
 
-The crossed-out star only skips the app by default; in the settings it can unstar it first.
+An app that stops belonging under the filter (starred while in the queue, say) doesn't jump away:
+it stays, faded, until another filter is picked or the screen is left.
+
+Apps already starred on their site don't wait in the queue: with a token, every refresh asks each
+site for the list of repositories you starred, and those apps go straight to Starred.
+
+Tapping an app shows its details: open, star or unstar, skip, put back in the queue, or change its
+repository.
 
 ### Where the repositories come from
 
@@ -54,8 +61,16 @@ Hosts that aren't in the built-in lists are recognised by asking their API (`/ap
 for Forgejo/Gitea, `/api/v4/…` for GitLab); a self-hosted server can also be added by hand under
 Accounts. Without a token for a site, the star offers to add one or to star in the browser.
 
+A card suggests adding a token for the site with the most apps in the queue that could be starred
+from here, when they're at least 5 and at least a tenth of the queue: worth it for GitHub, and for
+GitLab or Codeberg when many of your apps live there, but not for a server with an app or two (their
+star asks for a token when tapped). Swiped away or closed, it doesn't come back for that site.
+
+When a site refuses a star, the snackbar says why, with the site's own answer (HTTP status and
+message), and stays until it's dismissed.
+
 The same APIs give each repository's description, its stars, whether it's archived, and (with a
-token) whether you starred it already; they're fetched as the queue is scrolled, at most once a day
+token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
 per app.
 
 Tokens are stored encrypted with an AES key in the Android Keystore, and left out of backups.

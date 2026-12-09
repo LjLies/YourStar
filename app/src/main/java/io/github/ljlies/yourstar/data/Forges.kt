@@ -43,6 +43,9 @@ interface ForgeApi {
     /** The account's user name, to show which account a token belongs to. */
     fun whoAmI(host: String, token: String): String
 
+    /** The paths of every repository the account starred, lowercase. */
+    fun starredRepos(host: String, token: String): Set<String>
+
     companion object {
         fun of(forge: Forge): ForgeApi? = when (forge) {
             Forge.GITHUB -> GitHub
@@ -67,6 +70,17 @@ private fun check(r: Http.Response, what: String): Http.Response {
         else -> ForgeException.Kind.OTHER
     }
     throw ForgeException(kind, "$what: HTTP ${r.code}" + if (message.isNotBlank()) " ($message)" else "")
+}
+
+/** Reads [url] page by page (it ends in "page="), taking [key] from each item, until a page comes back short. */
+private fun pagedNames(url: String, pageSize: Int, headers: Map<String, String>, what: String, key: String): Set<String> {
+    val out = HashSet<String>()
+    for (page in 1..100) {
+        val a = JSONArray(check(Http.request(url + page, headers = headers, timeoutMs = 30_000), what).body)
+        for (i in 0 until a.length()) a.getJSONObject(i).optString(key).takeIf { it.isNotEmpty() }?.let { out += it.lowercase() }
+        if (a.length() < pageSize) break
+    }
+    return out
 }
 
 private fun JSONObject.str(key: String): String? = if (isNull(key)) null else optString(key).takeIf { it.isNotBlank() }
@@ -100,6 +114,9 @@ object GitHub : ForgeApi {
 
     override fun whoAmI(host: String, token: String): String =
         JSONObject(check(Http.request("$API/user", headers = headers(token)), host).body).getString("login")
+
+    override fun starredRepos(host: String, token: String): Set<String> =
+        pagedNames("$API/user/starred?per_page=100&page=", 100, headers(token), host, "full_name")
 }
 
 /** GitLab's REST API, on any instance. Starring needs a personal access token with the api scope. */
@@ -130,6 +147,9 @@ object GitLab : ForgeApi {
 
     override fun whoAmI(host: String, token: String): String =
         JSONObject(check(Http.request("https://$host/api/v4/user", headers = headers(token)), host).body).getString("username")
+
+    override fun starredRepos(host: String, token: String): Set<String> =
+        pagedNames("https://$host/api/v4/projects?starred=true&simple=true&per_page=100&page=", 100, headers(token), host, "path_with_namespace")
 }
 
 /** The Gitea/Forgejo API (Codeberg…). Starring needs a token with the user scope, read and write. */
@@ -159,6 +179,9 @@ object Gitea : ForgeApi {
 
     override fun whoAmI(host: String, token: String): String =
         JSONObject(check(Http.request("${api(host)}/user", headers = headers(token)), host).body).getString("login")
+
+    override fun starredRepos(host: String, token: String): Set<String> =
+        pagedNames("${api(host)}/user/starred?limit=50&page=", 50, headers(token), host, "full_name")
 }
 
 /** Finds out which forge runs on a host that isn't in [RepoLink]'s lists, by asking its API. */

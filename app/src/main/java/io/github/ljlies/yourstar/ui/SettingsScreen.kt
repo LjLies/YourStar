@@ -32,7 +32,6 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
     val s = vm.settings
     val state by vm.state.collectAsState()
     val repos by vm.repos.collectAsState()
-    var skipUnstars by remember { mutableStateOf(s.skipUnstars) }
     var guess by remember { mutableStateOf(s.guessFromPackageNames) }
     var dialog by remember { mutableStateOf<String?>(null) }
     val obtainium = remember(state.lastScan) { vm.obtainiumCount() }
@@ -48,10 +47,6 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
                 if (state.tokenHosts.isEmpty()) stringResource(R.string.accounts_none) else state.tokenHosts.sorted().joinToString(", "),
                 onAccounts,
             )
-            Row2(
-                stringResource(R.string.settings_skip),
-                stringResource(if (skipUnstars) R.string.skip_unstars else R.string.skip_only),
-            ) { dialog = "skip" }
 
             SectionTitle(stringResource(R.string.settings_finding))
             Row2(
@@ -74,9 +69,6 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
     }
 
     when (dialog) {
-        "skip" -> ChoiceDialog(stringResource(R.string.settings_skip), listOf(false, true), skipUnstars, {
-            stringResource(if (it) R.string.skip_unstars else R.string.skip_only)
-        }) { skipUnstars = it; s.skipUnstars = it; dialog = null }
         "language" -> {
             val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
             ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), current, { languageName(it) }) {

@@ -16,7 +16,6 @@
         <item quantity="other">Ancora %d app</item>
     </plurals>
     <string name="refresh">Cerca di nuovo le app</string>
-    <string name="all_apps">Tutte le app</string>
     <string name="settings">Impostazioni</string>
     <string name="star">Metti la stella</string>
     <string name="star_in_browser">Stella nel browser</string>
@@ -24,7 +23,6 @@
     <string name="unstar">Togli la stella</string>
     <string name="requeue">Rimetti in coda</string>
     <string name="open_repo">Apri il repository</string>
-    <string name="tag_already_starred">Già con stella</string>
     <string name="tag_archived">Archiviato</string>
     <string name="origin_guess">Dal nome del pacchetto</string>
     <string name="origin_manual">Aggiunto da te</string>
@@ -59,13 +57,11 @@
     </plurals>
 
     <!-- Messages -->
-    <string name="starred_msg">Stella messa a %1$s</string>
-    <string name="starred_by_hand_msg">%1$s: metti la stella nel browser. Ora è tra quelle con stella</string>
+    <string name="scan_stars">Chiedo a quali repository hai già messo la stella…</string>
+    <string name="swipe_hint">Tocca una stella per metterla al repository. Scorri via un\'app per saltarla.</string>
+    <string name="dismiss">Chiudi</string>
     <string name="skipped_msg">%1$s saltata</string>
-    <string name="unstarred_skipped_msg">Stella tolta a %1$s, saltata</string>
-    <string name="unstarred_msg">Stella tolta a %1$s</string>
     <string name="requeued_msg">%1$s è di nuovo in coda</string>
-    <string name="need_token_msg">Prima aggiungi un token per %1$s</string>
     <string name="bad_url_msg">Non è un indirizzo web</string>
     <string name="error_bad_token">%1$s ha rifiutato il token: controllalo in Account</string>
     <string name="error_no_permission">Il token per %1$s non può mettere stelle: vedi in Account il permesso che gli serve</string>
@@ -100,9 +96,6 @@
     <string name="settings_starring">Stelle</string>
     <string name="accounts">Account</string>
     <string name="accounts_none">Ancora nessun token: le stelle aprono il browser</string>
-    <string name="settings_skip">La stella barrata</string>
-    <string name="skip_only">Salta solo l\'app</string>
-    <string name="skip_unstars">Toglie la stella all\'app, poi la salta</string>
     <string name="settings_finding">Trovare i repository</string>
     <string name="fdroid_repos">Repository F-Droid</string>
     <string name="fdroid_repos_desc">%1$d di %2$d in uso</string>

@@ -17,10 +17,9 @@ import io.github.ljlies.yourstar.data.Origin
 import io.github.ljlies.yourstar.data.Status
 import io.github.ljlies.yourstar.ui.AboutScreen
 import io.github.ljlies.yourstar.ui.AccountsScreen
-import io.github.ljlies.yourstar.ui.AllAppsScreen
 import io.github.ljlies.yourstar.ui.AppActions
 import io.github.ljlies.yourstar.ui.AppFilter
-import io.github.ljlies.yourstar.ui.QueueScreen
+import io.github.ljlies.yourstar.ui.MainScreen
 import io.github.ljlies.yourstar.ui.ReposScreen
 import io.github.ljlies.yourstar.ui.SettingsScreen
 import io.github.ljlies.yourstar.ui.StarrySky
@@ -52,6 +51,7 @@ class ScreenshotTest {
         AppRecord(
             "com.fsck.k9", "K-9 Mail", repoUrl = "https://github.com/thunderbird/thunderbird-android", origin = fdroid,
             description = "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)", stars = 12873, starredByMe = true,
+            status = Status.STARRED,
         ),
         AppRecord(
             "org.fdroid.fdroid", "F-Droid", repoUrl = "https://gitlab.com/fdroid/fdroidclient", origin = fdroid,
@@ -71,7 +71,7 @@ class ScreenshotTest {
         AppRecord("org.example.skipped", "Old Thing", repoUrl = "https://github.com/x/old", origin = fdroid, status = Status.SKIPPED, archived = true),
         AppRecord("com.example.closed", "Some App", installer = "org.fdroid.fdroid"),
     )
-    private val state = UiState(apps = apps, lastScan = 1, tokenHosts = setOf("github.com"))
+    private val state = UiState(apps = apps, lastScan = 1, tokenHosts = setOf("github.com", "gitlab.com", "codeberg.org"))
 
     private fun shoot(name: String, dark: Boolean = false, content: @Composable () -> Unit) {
         val dir = System.getProperty("screenshots")
@@ -85,14 +85,38 @@ class ScreenshotTest {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun queue(state: UiState, name: String, dark: Boolean = false) =
-        shoot(name, dark) { QueueScreen(state, AppActions(), {}, {}, {}, {}) }
+    private fun main(state: UiState, name: String, dark: Boolean = false, filter: AppFilter = AppFilter.QUEUE) =
+        shoot(name, dark) { MainScreen(state, AppActions(), filter, {}, {}, {}, {}, {}) }
+
+    private fun queue(state: UiState, name: String, dark: Boolean = false) = main(state, name, dark)
 
     @Test fun queue() = queue(state, "1_queue")
 
     @Test fun queueDark() = queue(state, "2_queue_dark", dark = true)
 
-    @Test fun noToken() = queue(state.copy(tokenHosts = emptySet(), busy = setOf("com.fsck.k9")), "3_queue_no_token")
+    // Enough GitHub apps in the queue for the token card
+    @Test fun noToken() = queue(
+        state.copy(
+            tokenHosts = emptySet(), busy = setOf("org.fdroid.fdroid"),
+            apps = apps + listOf("a", "b", "c").map { AppRecord("x.$it", "Zz $it", repoUrl = "https://github.com/x/$it") },
+        ),
+        "3_queue_no_token",
+    )
+
+    /** Starred while in the queue: it stays, faded, until the filter changes. */
+    @Test fun justStarred() {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        val current = androidx.compose.runtime.mutableStateOf(state)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, {}, {}, {}, {}, {}) } } }
+        compose.mainClock.advanceTimeBy(500)
+        current.value = state.copy(apps = apps.map { if (it.pkg == "org.schabi.newpipe") it.copy(status = Status.STARRED, starredByMe = true, stars = 36413) else it })
+        compose.mainClock.advanceTimeBy(800)
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        File(dir!!, "13_just_starred.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 
     @Test fun scanning() = queue(UiState(scanning = true, progress = "Reading F-Droid repositories (12 of 29)…"), "4_scanning")
 
@@ -100,9 +124,9 @@ class ScreenshotTest {
 
     @Test fun allDone() = queue(state.copy(apps = apps.map { it.copy(status = Status.STARRED) }), "6_all_done")
 
-    @Test fun allApps() = shoot("7_all_apps") { AllAppsScreen(state, AppActions(), {}, AppFilter.STARRED) }
+    @Test fun starred() = main(state, "7_starred", filter = AppFilter.STARRED)
 
-    @Test fun noRepo() = shoot("8_no_repo", dark = true) { AllAppsScreen(state, AppActions(), {}, AppFilter.NO_REPO) }
+    @Test fun noRepo() = main(state, "8_no_repo", dark = true, filter = AppFilter.NO_REPO)
 
     private fun vm(): StarViewModel {
         Settings(RuntimeEnvironment.getApplication()).lastScan = 1

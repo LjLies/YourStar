@@ -39,35 +39,48 @@ import io.github.ljlies.yourstar.StarViewModel
 import java.net.URLEncoder
 
 enum class Screen(val parent: Screen?) {
-    QUEUE(null), ALL(QUEUE), SETTINGS(QUEUE), ACCOUNTS(SETTINGS), REPOS(SETTINGS), ABOUT(SETTINGS)
+    MAIN(null), SETTINGS(MAIN), ACCOUNTS(SETTINGS), REPOS(SETTINGS), ABOUT(SETTINGS)
 }
 
 @Composable
 fun AppRoot(vm: StarViewModel) {
     val context = LocalContext.current
-    var screen by rememberSaveable { mutableStateOf(Screen.QUEUE) }
+    var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
     // Where Accounts goes back to: Settings, or the queue when it was opened from there
     var accountsFrom by rememberSaveable { mutableStateOf(Screen.SETTINGS) }
     val state by vm.state.collectAsState()
     val snackbar = remember { SnackbarHostState() }
+    var filter by rememberSaveable { mutableStateOf(AppFilter.QUEUE) }
     val undoLabel = stringResource(R.string.undo)
 
-    LaunchedEffect(state.message) {
+    // Cleared only once shown: a newer message replaces it (cancelling this one), nothing else does.
+    // Errors stay until dismissed, so they can be read (and quoted) in full.
+    LaunchedEffect(state.message?.id) {
         val m = state.message ?: return@LaunchedEffect
-        vm.messageShown(m.id)
-        val result = snackbar.showSnackbar(m.text, if (m.undo) undoLabel else null, duration = if (m.undo) SnackbarDuration.Long else SnackbarDuration.Short)
+        val result = snackbar.showSnackbar(
+            m.text, if (m.undo) undoLabel else null, withDismissAction = m.error,
+            duration = when {
+                m.error -> SnackbarDuration.Indefinite
+                m.undo -> SnackbarDuration.Long
+                else -> SnackbarDuration.Short
+            },
+        )
         if (result == SnackbarResult.ActionPerformed) vm.undo()
+        vm.messageShown(m.id)
+    }
+
+    // Starring by hand: the repository opens, to star (or unstar) it there
+    LaunchedEffect(state.openUrl) {
+        state.openUrl?.let { openUrl(context, it); vm.urlOpened() }
     }
 
     val actions = remember(vm) {
         AppActions(
-            star = { vm.star(it.pkg) },
+            toggleStar = { vm.toggleStar(it.pkg) },
             skip = { vm.skip(it.pkg) },
             open = { a -> vm.state.value.link(a)?.let { openUrl(context, it.webUrl) } },
-            starByHand = { a -> vm.state.value.link(a)?.let { openUrl(context, it.webUrl); vm.markStarredByHand(a.pkg) } },
             loadInfo = { vm.loadInfo(it.pkg) },
             requeue = { vm.requeue(it.pkg) },
-            unstar = { vm.unstar(it.pkg) },
             setRepo = { a, url -> vm.setRepo(a.pkg, url) },
             searchRepo = { a ->
                 val q = URLEncoder.encode("\"${a.pkg}\"", "UTF-8")
@@ -77,20 +90,22 @@ fun AppRoot(vm: StarViewModel) {
     }
     val openAccounts = { from: Screen -> accountsFrom = from; screen = Screen.ACCOUNTS }
 
-    BackHandler(enabled = screen != Screen.QUEUE) {
-        screen = if (screen == Screen.ACCOUNTS) accountsFrom else screen.parent ?: Screen.QUEUE
+    // Back from another filter goes to the queue first
+    BackHandler(enabled = screen == Screen.MAIN && filter != AppFilter.QUEUE) { filter = AppFilter.QUEUE }
+    BackHandler(enabled = screen != Screen.MAIN) {
+        screen = if (screen == Screen.ACCOUNTS) accountsFrom else screen.parent ?: Screen.MAIN
     }
 
     StarrySky {
         AnimatedContent(screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { s ->
             when (s) {
-                Screen.QUEUE -> QueueScreen(
-                    state, actions, onRefresh = vm::scan, onAll = { screen = Screen.ALL },
-                    onSettings = { screen = Screen.SETTINGS }, onAccounts = { openAccounts(Screen.QUEUE) },
+                Screen.MAIN -> MainScreen(
+                    state, actions, filter, onFilter = { filter = it }, onRefresh = vm::scan,
+                    onSettings = { screen = Screen.SETTINGS }, onAccounts = { openAccounts(Screen.MAIN) },
+                    onDismissTokenCard = vm::dismissTokenCard,
                 )
-                Screen.ALL -> AllAppsScreen(state, actions, onBack = { screen = Screen.QUEUE })
                 Screen.SETTINGS -> SettingsScreen(
-                    vm, onBack = { screen = Screen.QUEUE }, onAccounts = { openAccounts(Screen.SETTINGS) },
+                    vm, onBack = { screen = Screen.MAIN }, onAccounts = { openAccounts(Screen.SETTINGS) },
                     onRepos = { screen = Screen.REPOS }, onAbout = { screen = Screen.ABOUT },
                 )
                 Screen.ACCOUNTS -> AccountsScreen(vm, onBack = { screen = accountsFrom })
@@ -112,7 +127,7 @@ fun AppRoot(vm: StarViewModel) {
             confirmButton = {
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(0.dp)) {
                     TextButton(onClick = { vm.dismissTokenPrompt(); openAccounts(screen) }) { Text(stringResource(R.string.add_token)) }
-                    TextButton(onClick = { actions.starByHand(app) }) { Text(stringResource(R.string.star_in_browser)) }
+                    TextButton(onClick = { vm.toggleByHand(app.pkg) }) { Text(stringResource(R.string.star_in_browser)) }
                     TextButton(onClick = vm::dismissTokenPrompt) { Text(stringResource(R.string.cancel)) }
                 }
             },

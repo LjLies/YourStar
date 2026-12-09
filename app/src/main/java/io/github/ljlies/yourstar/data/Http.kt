@@ -29,6 +29,8 @@ object Http {
     ): Response {
         val c = open(url, method, headers, timeoutMs)
         try {
+            // A body-less PUT/POST still sends its (empty) body, with Content-Length: 0
+            if (c.doOutput) c.outputStream.close()
             val code = c.responseCode
             val body = (if (code >= 400) c.errorStream else c.inputStream)?.let { decoded(c, it) }
                 ?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""

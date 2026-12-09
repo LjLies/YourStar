@@ -137,4 +137,21 @@ class SourcesTest {
         val bare = AppRecord("q", "Q")
         assertEquals(bare, AppRecord.fromJson(bare.toJson()))
     }
+
+    @Test fun tokenCardCutoff() {
+        fun app(i: Int, host: String) = AppRecord("p$i", "P$i", repoUrl = "https://$host/o/r$i")
+        // 5 GitLab apps out of 20: suggested
+        val apps = (0 until 15).map { app(it, "github.com") } + (15 until 20).map { app(it, "gitlab.com") }
+        val s = io.github.ljlies.yourstar.UiState(apps = apps, tokenHosts = setOf("github.com"))
+        assertEquals("gitlab.com", s.tokenSuggestion(emptySet()))
+        // Closed: never again
+        assertNull(s.tokenSuggestion(setOf("gitlab.com")))
+        // 4 apps: not worth a card
+        assertNull(s.copy(apps = apps.drop(1).take(14) + apps.takeLast(4)).tokenSuggestion(emptySet()))
+        // 5 apps but under a tenth of the queue
+        val big = (0 until 60).map { app(it, "github.com") } + (60 until 65).map { app(it, "gitlab.com") }
+        assertNull(s.copy(apps = big).tokenSuggestion(emptySet()))
+        // Sites with no API never get one
+        assertNull(s.copy(apps = (0 until 10).map { app(it, "git.sr.ht") }).tokenSuggestion(emptySet()))
+    }
 }

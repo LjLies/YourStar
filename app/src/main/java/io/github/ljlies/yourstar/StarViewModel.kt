@@ -54,6 +54,10 @@ data class UiState(
     /** An app the user wanted to star on a forge with no token yet: ask what to do. */
     val tokenPrompt: String? = null,
     val message: UserMessage? = null,
+    /** A page to open in the browser (starring by hand): the screen opens it, then calls urlOpened. */
+    val openUrl: String? = null,
+    /** Sites whose "add a token" card was closed. */
+    val dismissedCards: Set<String> = emptySet(),
 ) {
     fun link(app: AppRecord): RepoLink? = app.repoUrl?.let { url -> RepoLink.parse(url) { hostForges[it] } }
 
@@ -62,12 +66,34 @@ data class UiState(
 
     fun hasToken(app: AppRecord): Boolean = link(app)?.host in tokenHosts
 
+    /** Whether [app]'s star shows solid: starred here, or found starred on its site. */
+    fun isStarred(app: AppRecord): Boolean = app.status == Status.STARRED || app.starredByMe == true
+
     val queue: List<AppRecord>
         get() = apps.filter { it.status == Status.QUEUE && it.repoUrl != null && it.installed }.sortedBy { it.label.lowercase() }
+
+    /**
+     * The site worth suggesting a token for: the one with the most queued apps that could be
+     * starred from here without a token, if they're at least [TOKEN_CARD_MIN] and a tenth of the
+     * queue. Smaller sites aren't worth a card: tapping one of their stars asks for a token then.
+     */
+    fun tokenSuggestion(dismissed: Set<String>): String? {
+        val q = queue
+        val (host, n) = q.mapNotNull { link(it) }.filter { it.forge != Forge.OTHER && it.host !in tokenHosts && it.host !in dismissed }
+            .groupingBy { it.host }.eachCount().maxByOrNull { it.value } ?: return null
+        return host.takeIf { n >= TOKEN_CARD_MIN && n * 10 >= q.size }
+    }
+
+    companion object {
+        const val TOKEN_CARD_MIN = 5
+    }
 }
 
-/** A message for the snackbar; [undo] offers to take back the last action. */
-data class UserMessage(val text: String, val undo: Boolean = false, val id: Long = System.nanoTime())
+/**
+ * A message for the snackbar. [undo] offers to take back the last skip; an [error] stays until
+ * it's dismissed.
+ */
+data class UserMessage(val text: String, val undo: Boolean = false, val error: Boolean = false, val id: Long = System.nanoTime())
 
 class StarViewModel(app: Application) : AndroidViewModel(app) {
     private val ctx get() = getApplication<Application>()
@@ -85,12 +111,13 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private val infoLoading = ConcurrentHashMap.newKeySet<String>()
     private val infoLimit = Semaphore(4)
 
-    /** How to take back the last star/skip: the app as it was, and the star to restore through the API. */
-    private var undo: Pair<AppRecord, Boolean?>? = null
+    /** The app as it was before the last skip or move back to the queue, to undo it. */
+    private var undo: AppRecord? = null
 
     init {
         _state.value = UiState(
             apps = store.load(), lastScan = settings.lastScan, tokenHosts = tokens.hosts(), hostForges = settings.hostForges,
+            dismissedCards = settings.dismissedTokenCards,
         )
         // The first time, look at the phone right away; then once a day, for new apps and new index entries
         if (System.currentTimeMillis() - settings.lastScan > DAY) scan()
@@ -99,6 +126,8 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private fun str(id: Int, vararg args: Any): String = ctx.getString(id, *args)
 
     private fun say(text: String, undo: Boolean = false) = _state.update { it.copy(message = UserMessage(text, undo)) }
+
+    private fun sayError(text: String) = _state.update { it.copy(message = UserMessage(text, error = true)) }
 
     fun messageShown(id: Long) = _state.update { if (it.message?.id == id) it.copy(message = null) else it }
 
@@ -130,7 +159,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                 val withRepo = _state.value.apps.count { it.repoUrl != null && it.installed }
                 say(ctx.resources.getQuantityString(R.plurals.scan_done, withRepo, withRepo))
             } catch (e: Exception) {
-                say(e.message ?: e.toString())
+                sayError(e.message ?: e.toString())
             } finally {
                 settings.lastScan = System.currentTimeMillis()
                 _state.update { it.copy(scanning = false, progress = null, lastScan = settings.lastScan) }
@@ -225,6 +254,34 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             apps = _state.value.apps.map { found[it.pkg] ?: it }
             replaceAll(apps)
         }
+
+        syncStars()
+    }
+
+    /**
+     * Asks each site with a token which repositories the account starred, all at once: apps
+     * starred there leave the queue (nothing to do for them), and every app's star shows right.
+     */
+    private suspend fun syncStars(onlyHost: String? = null) = kotlinx.coroutines.coroutineScope {
+        val s = _state.value
+        val hosts = s.apps.mapNotNull { s.link(it) }.filter { it.forge != Forge.OTHER && (onlyHost == null || it.host == onlyHost) }
+            .associate { it.host to it.forge }.filterKeys { it in s.tokenHosts }
+        if (hosts.isEmpty()) return@coroutineScope
+        progress(str(R.string.scan_stars))
+        val starred: Map<String, Set<String>> = hosts.map { (host, forge) ->
+            async { host to runCatching { ForgeApi.of(forge)!!.starredRepos(host, tokens.get(host)!!) }.getOrNull() }
+        }.awaitAll().mapNotNull { (h, set) -> set?.let { h to it } }.toMap()
+        val apps = _state.value.apps.map { a ->
+            val link = _state.value.link(a) ?: return@map a
+            val set = starred[link.host] ?: return@map a
+            if (link.path.lowercase() in set) {
+                a.copy(starredByMe = true, status = if (a.status == Status.QUEUE) Status.STARRED else a.status)
+            } else {
+                // Not in the list (or listed under a new name after a rename: the app's details sort that out)
+                a.copy(starredByMe = false)
+            }
+        }
+        replaceAll(apps)
     }
 
     // ---- Details from the forges ----
@@ -244,7 +301,9 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                         it.copy(
                             repoUrl = if (info.canonical != link) info.canonical.webUrl else it.repoUrl,
                             description = info.description, stars = info.stars, archived = info.archived,
-                            starredByMe = info.starredByMe, infoAt = System.currentTimeMillis(),
+                            starredByMe = info.starredByMe ?: it.starredByMe, infoAt = System.currentTimeMillis(),
+                            // Starred on the site already: nothing left to do for it
+                            status = if (info.starredByMe == true && it.status == Status.QUEUE) Status.STARRED else it.status,
                         )
                     }
                 }
@@ -261,135 +320,80 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     // ---- Starring and skipping ----
 
     /**
-     * The star: stars the app's repository through its forge's API. For a forge without one, the
-     * screen opens the repository in the browser and calls [markStarredByHand].
+     * The star: stars the app's repository, or unstars it when its star is solid. Through the
+     * site's API when it has one and there's a token; otherwise in the browser (see [toggleByHand]).
      */
-    fun star(pkg: String) {
+    fun toggleStar(pkg: String) {
         val a = record(pkg) ?: return
         val link = _state.value.link(a) ?: return
-        val api = ForgeApi.of(link.forge) ?: return markStarredByHand(pkg)
-        val token = tokens.get(link.host) ?: run { _state.update { it.copy(tokenPrompt = pkg) }; return }
+        val starring = !_state.value.isStarred(a)
+        val api = ForgeApi.of(link.forge) ?: return toggleByHand(pkg)
+        val token = tokens.get(link.host) ?: run {
+            if (starring) _state.update { it.copy(tokenPrompt = pkg) } else toggleByHand(pkg)
+            return
+        }
         busy(pkg, true)
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) { api.setStarred(link, token, true) }
-                undo = a to (a.starredByMe == true)
+                withContext(Dispatchers.IO) { api.setStarred(link, token, starring) }
                 change(pkg) {
+                    val was = it.starredByMe == true
                     it.copy(
-                        status = Status.STARRED, byHand = false, decidedAt = System.currentTimeMillis(), starredByMe = true,
-                        stars = it.stars?.let { n -> if (a.starredByMe == true) n else n + 1 },
+                        status = if (starring) Status.STARRED else if (it.status == Status.STARRED) Status.QUEUE else it.status,
+                        starredByMe = starring, byHand = false, decidedAt = System.currentTimeMillis(),
+                        stars = it.stars?.let { n -> n + (if (starring && !was) 1 else if (!starring && was) -1 else 0) },
                     )
                 }
-                say(str(R.string.starred_msg, a.label), undo = true)
             } catch (e: Exception) {
-                say(errorText(e, link))
+                sayError(errorText(e, link))
             } finally {
                 busy(pkg, false)
             }
         }
     }
 
-    /** Starred in the browser: the app only notes it. */
-    fun markStarredByHand(pkg: String) {
+    /**
+     * Starring where the app can't: opens the repository in the browser (the screen does) and
+     * notes the app as starred there, or no longer starred.
+     */
+    fun toggleByHand(pkg: String) {
         val a = record(pkg) ?: return
-        undo = a to null
-        change(pkg) { it.copy(status = Status.STARRED, byHand = true, decidedAt = System.currentTimeMillis()) }
+        val starring = !_state.value.isStarred(a)
         _state.update { it.copy(tokenPrompt = null) }
-        say(str(R.string.starred_by_hand_msg, a.label), undo = true)
+        change(pkg) {
+            if (starring) it.copy(status = Status.STARRED, byHand = true, decidedAt = System.currentTimeMillis())
+            else it.copy(status = if (it.status == Status.STARRED) Status.QUEUE else it.status, byHand = false, starredByMe = false)
+        }
+        _state.update { it.copy(openUrl = _state.value.link(a)?.webUrl) }
+    }
+
+    fun urlOpened() = _state.update { it.copy(openUrl = null) }
+
+    fun dismissTokenCard(host: String) {
+        settings.dismissedTokenCards = settings.dismissedTokenCards + host
+        _state.update { it.copy(dismissedCards = settings.dismissedTokenCards) }
     }
 
     fun dismissTokenPrompt() = _state.update { it.copy(tokenPrompt = null) }
 
-    /**
-     * The crossed-out star: skips the app, after unstarring it first if the settings say so (and
-     * it's starred, or might be).
-     */
-    fun skip(pkg: String) {
+    /** Swiped away in the queue: skipped, and nothing changes on its site. */
+    fun skip(pkg: String) = move(pkg, Status.SKIPPED, R.string.skipped_msg)
+
+    /** Swiped away in Skipped: back in the queue. */
+    fun requeue(pkg: String) = move(pkg, Status.QUEUE, R.string.requeued_msg)
+
+    private fun move(pkg: String, status: Status, message: Int) {
         val a = record(pkg) ?: return
-        val link = _state.value.link(a)
-        val api = link?.let { ForgeApi.of(it.forge) }
-        val token = link?.let { tokens.get(it.host) }
-        if (!settings.skipUnstars || api == null || token == null || a.starredByMe == false) {
-            undo = a to null
-            change(pkg) { it.copy(status = Status.SKIPPED, decidedAt = System.currentTimeMillis()) }
-            say(str(R.string.skipped_msg, a.label), undo = true)
-            return
-        }
-        busy(pkg, true)
-        viewModelScope.launch {
-            try {
-                withContext(Dispatchers.IO) { api.setStarred(link, token, false) }
-                undo = a to (a.starredByMe != false)
-                change(pkg) {
-                    it.copy(
-                        status = Status.SKIPPED, decidedAt = System.currentTimeMillis(), starredByMe = false, byHand = false,
-                        stars = it.stars?.let { n -> if (a.starredByMe == true) n - 1 else n },
-                    )
-                }
-                say(str(R.string.unstarred_skipped_msg, a.label), undo = true)
-            } catch (e: Exception) {
-                say(errorText(e, link))
-            } finally {
-                busy(pkg, false)
-            }
-        }
+        undo = a
+        change(pkg) { it.copy(status = status, decidedAt = System.currentTimeMillis()) }
+        say(str(message, a.label), undo = true)
     }
 
-    /** Unstars without changing where the app is (from the app's details). */
-    fun unstar(pkg: String) {
-        val a = record(pkg) ?: return
-        val link = _state.value.link(a) ?: return
-        val api = ForgeApi.of(link.forge) ?: return
-        val token = tokens.get(link.host) ?: run { say(str(R.string.need_token_msg, link.host)); return }
-        busy(pkg, true)
-        viewModelScope.launch {
-            try {
-                withContext(Dispatchers.IO) { api.setStarred(link, token, false) }
-                undo = a to true
-                change(pkg) {
-                    it.copy(
-                        status = if (it.status == Status.STARRED) Status.SKIPPED else it.status, starredByMe = false, byHand = false,
-                        stars = it.stars?.let { n -> if (a.starredByMe == true) n - 1 else n },
-                    )
-                }
-                say(str(R.string.unstarred_msg, a.label), undo = true)
-            } catch (e: Exception) {
-                say(errorText(e, link))
-            } finally {
-                busy(pkg, false)
-            }
-        }
-    }
-
-    fun requeue(pkg: String) {
-        val a = record(pkg) ?: return
-        undo = a to null
-        change(pkg) { it.copy(status = Status.QUEUE, byHand = false) }
-        say(str(R.string.requeued_msg, a.label), undo = true)
-    }
-
-    /** Takes back the last star, skip or move: the app goes back where it was, and so does its star. */
+    /** Takes back the last skip or move to the queue. */
     fun undo() {
-        val (before, star) = undo ?: return
+        val before = undo ?: return
         undo = null
-        val link = _state.value.link(before)
-        val api = link?.let { ForgeApi.of(it.forge) }
-        val token = link?.let { tokens.get(it.host) }
-        if (star == null || api == null || token == null) {
-            change(before.pkg) { before }
-            return
-        }
-        busy(before.pkg, true)
-        viewModelScope.launch {
-            try {
-                withContext(Dispatchers.IO) { api.setStarred(link, token, star) }
-                change(before.pkg) { before }
-            } catch (e: Exception) {
-                say(errorText(e, link))
-            } finally {
-                busy(before.pkg, false)
-            }
-        }
+        change(before.pkg) { it.copy(status = before.status, decidedAt = before.decidedAt) }
     }
 
     /** Sets the repository address by hand; empty clears it (the next refresh may find one again). */
@@ -419,14 +423,15 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** What went wrong, and below it the site's own answer (status and message), to know exactly why. */
     private fun errorText(e: Exception, link: RepoLink): String = when {
         e is ForgeException && e.kind == ForgeException.Kind.BAD_TOKEN -> str(R.string.error_bad_token, link.host)
         e is ForgeException && e.kind == ForgeException.Kind.NO_PERMISSION -> str(R.string.error_no_permission, link.host)
         e is ForgeException && e.kind == ForgeException.Kind.NOT_FOUND -> str(R.string.error_not_found, link.display)
         e is ForgeException && e.kind == ForgeException.Kind.RATE_LIMITED -> str(R.string.error_rate, link.host)
         e is IOException -> str(R.string.error_network, link.host)
-        else -> e.message ?: e.toString()
-    }
+        else -> null
+    }.let { summary -> listOfNotNull(summary, e.message ?: e.toString()).joinToString("\n") }
 
     // ---- Accounts ----
 
@@ -451,6 +456,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(tokenHosts = tokens.hosts()) }
             // Whether each app is starred: worth asking again now that it can be asked
             _state.value.apps.filter { _state.value.link(it)?.host == host }.forEach { a -> change(a.pkg) { it.copy(infoAt = 0) } }
+            withContext(Dispatchers.IO) { syncStars(host) }
             null
         } catch (e: ForgeException) {
             if (e.kind == ForgeException.Kind.BAD_TOKEN) str(R.string.error_bad_token, host) else e.message

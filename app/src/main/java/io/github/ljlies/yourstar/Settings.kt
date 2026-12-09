@@ -14,10 +14,10 @@ class Settings(context: Context) {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    /** What the crossed-out star does to an app that's starred: true unstars it before skipping it. */
-    var skipUnstars: Boolean
-        get() = prefs.getBoolean("skip_unstars", false)
-        set(v) = prefs.edit { putBoolean("skip_unstars", v) }
+    /** Sites whose "add a token" card was dismissed. */
+    var dismissedTokenCards: Set<String>
+        get() = prefs.getStringSet("dismissed_token_cards", emptySet())!!.toSet()
+        set(v) = prefs.edit { putStringSet("dismissed_token_cards", v) }
 
     /** Whether to look for repositories that package names point to (io.github.user.app…). */
     var guessFromPackageNames: Boolean

@@ -17,7 +17,6 @@
         <item quantity="other">%d apps to go</item>
     </plurals>
     <string name="refresh">Look for apps again</string>
-    <string name="all_apps">All apps</string>
     <string name="settings">Settings</string>
     <string name="star">Star</string>
     <string name="star_in_browser">Star in the browser</string>
@@ -25,7 +24,6 @@
     <string name="unstar">Unstar</string>
     <string name="requeue">Back to the queue</string>
     <string name="open_repo">Open the repository</string>
-    <string name="tag_already_starred">Already starred</string>
     <string name="tag_archived">Archived</string>
     <string name="origin_guess">From the package name</string>
     <string name="origin_manual">Added by you</string>
@@ -57,13 +55,11 @@
     </plurals>
 
     <!-- Messages -->
-    <string name="starred_msg">Starred %1$s</string>
-    <string name="starred_by_hand_msg">%1$s: star it in the browser. It\'s now in Starred</string>
+    <string name="scan_stars">Asking which repositories you starred already…</string>
+    <string name="swipe_hint">Tap a star to star the repository. Swipe an app away to skip it.</string>
+    <string name="dismiss">Close</string>
     <string name="skipped_msg">Skipped %1$s</string>
-    <string name="unstarred_skipped_msg">Unstarred and skipped %1$s</string>
-    <string name="unstarred_msg">Unstarred %1$s</string>
     <string name="requeued_msg">%1$s is back in the queue</string>
-    <string name="need_token_msg">Add a token for %1$s first</string>
     <string name="bad_url_msg">That isn\'t a web address</string>
     <string name="error_bad_token">%1$s refused the token: check it in Accounts</string>
     <string name="error_no_permission">The token for %1$s isn\'t allowed to star: see Accounts for the permission it needs</string>
@@ -98,9 +94,6 @@
     <string name="settings_starring">Starring</string>
     <string name="accounts">Accounts</string>
     <string name="accounts_none">No tokens yet: stars open the browser</string>
-    <string name="settings_skip">The crossed-out star</string>
-    <string name="skip_only">Only skips the app</string>
-    <string name="skip_unstars">Unstars the app, then skips it</string>
     <string name="settings_finding">Finding repositories</string>
     <string name="fdroid_repos">F-Droid repositories</string>
     <string name="fdroid_repos_desc">%1$d of %2$d in use</string>
