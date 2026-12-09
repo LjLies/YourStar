@@ -10,7 +10,8 @@ import java.io.File
 
 /** Where an app's repository address came from. */
 data class Origin(val kind: Kind, val detail: String? = null) {
-    enum class Kind { FDROID, OBTAINIUM, GUESS, MANUAL }
+    /** BUILT_IN: known to the app itself (its own repository). */
+    enum class Kind { FDROID, OBTAINIUM, GUESS, MANUAL, BUILT_IN }
 
     fun encode(): String = kind.name + (detail?.let { "|$it" } ?: "")
 
@@ -144,6 +145,7 @@ object Matcher {
         obtainium: Map<String, String>,
         unavailable: Set<String> = emptySet(),
         donations: Map<String, List<DonationLink>> = emptyMap(),
+        builtIn: Map<String, String> = emptyMap(),
     ): List<AppRecord> {
         val old = existing.associateBy { it.pkg }
         val out = LinkedHashMap<String, AppRecord>()
@@ -153,6 +155,7 @@ object Matcher {
                 rec?.origin?.kind == Origin.Kind.MANUAL -> null
                 else -> indexes.firstNotNullOfOrNull { (name, map) -> map[app.pkg]?.let { it to Origin(Origin.Kind.FDROID, name) } }
                     ?: obtainium[app.pkg]?.let { it to Origin(Origin.Kind.OBTAINIUM) }
+                    ?: builtIn[app.pkg]?.let { it to Origin(Origin.Kind.BUILT_IN) }
             }
             val base = rec ?: AppRecord(app.pkg, app.label)
             val updated = when {

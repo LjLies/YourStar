@@ -56,6 +56,8 @@ data class UiState(
     /** An app the user wanted to star on a forge with no token yet: ask what to do. */
     val tokenPrompt: String? = null,
     val message: UserMessage? = null,
+    /** On mobile data, with indexes to download: ask first (true while the question is shown). */
+    val meteredPrompt: Boolean = false,
     /** A page to open in the browser (starring by hand): the screen opens it, then calls urlOpened. */
     val openUrl: String? = null,
     /** Sites whose "add a token" card was closed. */
@@ -142,7 +144,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             dismissedCards = settings.dismissedTokenCards,
         )
         // The first time, look at the phone right away; then once a day, for new apps and new index entries
-        if (System.currentTimeMillis() - settings.lastScan > DAY) scan()
+        if (System.currentTimeMillis() - settings.lastScan > DAY) scan(userAsked = false)
     }
 
     private fun str(id: Int, vararg args: Any): String = ctx.getString(id, *args)
@@ -172,12 +174,43 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Finding the apps and their repositories ----
 
-    fun scan() {
+    private fun metered(): Boolean =
+        ctx.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered ?: false
+
+    /**
+     * Looks at the phone and the indexes again. On mobile data, the F-Droid indexes (tens of MB,
+     * new ones several times a day) are only downloaded as the settings say: when they say to ask,
+     * the user is asked if they started this (or it's the very first look, with nothing cached);
+     * a daily refresh uses the copies it has.
+     */
+    fun scan(userAsked: Boolean = true) {
+        if (_state.value.scanning) return
+        val download = when {
+            !metered() -> true
+            settings.meteredIndexes == Settings.METERED_ALLOW -> true
+            settings.meteredIndexes == Settings.METERED_WIFI_ONLY -> false
+            userAsked || settings.lastScan == 0L -> {
+                _state.update { it.copy(meteredPrompt = true) }
+                return
+            }
+            else -> false
+        }
+        startScan(download)
+    }
+
+    /** The answer to the mobile data question; [remember] makes it the setting. */
+    fun answerMetered(download: Boolean, remember: Boolean) {
+        _state.update { it.copy(meteredPrompt = false) }
+        if (remember) settings.meteredIndexes = if (download) Settings.METERED_ALLOW else Settings.METERED_WIFI_ONLY
+        startScan(download)
+    }
+
+    private fun startScan(download: Boolean) {
         if (_state.value.scanning) return
         _state.update { it.copy(scanning = true, progress = str(R.string.scan_installed)) }
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) { doScan() }
+                withContext(Dispatchers.IO) { doScan(download) }
                 val withRepo = _state.value.apps.count { it.repoUrl != null && it.installed }
                 say(ctx.resources.getQuantityString(R.plurals.scan_done, withRepo, withRepo))
             } catch (e: Exception) {
@@ -191,7 +224,8 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun progress(text: String) = _state.update { it.copy(progress = text) }
 
-    private suspend fun doScan() = kotlinx.coroutines.coroutineScope {
+    /** [download]: false uses the indexes already downloaded (mobile data), without asking the repositories. */
+    private suspend fun doScan(download: Boolean) = kotlinx.coroutines.coroutineScope {
         val installed = Installed.list(ctx)
 
         // The F-Droid indexes, a few at a time; a repository that can't be read now uses its last copy
@@ -204,7 +238,9 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             async {
                 limit.withPermit {
                     val cached = repoStore.cached(r.address)
-                    val result = try {
+                    val result = if (!download) {
+                        r.copy(error = if (cached == null) str(R.string.repos_waiting_wifi) else r.error) to cached
+                    } else try {
                         val idx = FdroidIndex.fetch(r.address, cached)
                         if (idx !== cached) repoStore.cache(r.address, idx)
                         r.copy(apps = idx.sources.size, error = null) to idx
@@ -226,6 +262,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             store.obtainium(),
             unavailable = results.filter { it.second == null }.map { it.first.name }.toSet(),
             // Earlier repositories in the list win, as for source code
+            builtIn = mapOf(ctx.packageName to BuildConfig.SOURCE_URL),
             donations = buildMap {
                 for ((_, idx) in results.reversed()) idx?.donations?.let { putAll(it) }
             },

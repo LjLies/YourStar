@@ -21,6 +21,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -120,6 +123,8 @@ fun AppRoot(vm: StarViewModel) {
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(8.dp))
     }
 
+    if (state.meteredPrompt) MeteredDialog(vm::answerMetered)
+
     donateFor?.let { pkg ->
         state.apps.firstOrNull { it.pkg == pkg }?.takeIf { it.donations.isNotEmpty() }
             ?.let { DonateSheet(it) { donateFor = null } }
@@ -137,4 +142,28 @@ fun AppRoot(vm: StarViewModel) {
             onBrowserInstead = { vm.toggleByHand(pkg) },
         )
     }
+}
+
+/** On mobile data, before the first (or a requested) download of the F-Droid indexes. */
+@Composable
+private fun MeteredDialog(onAnswer: (download: Boolean, remember: Boolean) -> Unit) {
+    var remember by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = { onAnswer(false, false) },
+        title = { Text(stringResource(R.string.metered_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.metered_body))
+                Row(
+                    Modifier.padding(top = 8.dp).toggleable(value = remember, onValueChange = { remember = it }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = remember, onCheckedChange = null)
+                    Text(stringResource(R.string.metered_remember), modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onAnswer(true, remember) }) { Text(stringResource(R.string.metered_download)) } },
+        dismissButton = { TextButton(onClick = { onAnswer(false, remember) }) { Text(stringResource(R.string.metered_wait)) } },
+    )
 }

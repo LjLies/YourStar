@@ -169,4 +169,17 @@ class ScreenshotTest {
             ),
         ) {}
     }
+
+    /** YourStar's own entry in its details sheet: what the store listing shows. */
+    @Test fun details() {
+        val self = AppRecord(
+            "io.github.ljlies.yourstar", "YourStar", repoUrl = "https://github.com/LjLies/YourStar",
+            origin = Origin(Origin.Kind.BUILT_IN), status = Status.STARRED, starredByMe = true,
+            description = "Star the repositories of the open-source apps on your phone",
+        )
+        shoot("16_details") {
+            MainScreen(state.copy(apps = apps + self), AppActions(), AppFilter.STARRED, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {})
+            io.github.ljlies.yourstar.ui.AppDetailsSheet(self, state.copy(apps = apps + self), AppActions()) {}
+        }
+    }
 }

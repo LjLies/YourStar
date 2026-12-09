@@ -1,0 +1,1 @@
+YourStar elenca anche se stessa. I dettagli di un'app permettono di aprirla, per ricordare cos'è. Con i dati mobili, YourStar chiede prima di scaricare gli indici F-Droid (un'impostazione sceglie: chiedi, sempre, o solo in Wi-Fi).

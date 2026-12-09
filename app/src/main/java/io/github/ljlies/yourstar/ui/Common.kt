@@ -212,6 +212,7 @@ fun originLabel(origin: Origin?): String? = when (origin?.kind) {
     Origin.Kind.OBTAINIUM -> "Obtainium"
     Origin.Kind.GUESS -> stringResource(R.string.origin_guess)
     Origin.Kind.MANUAL -> stringResource(R.string.origin_manual)
+    Origin.Kind.BUILT_IN -> stringResource(R.string.origin_built_in)
     null -> null
 }
 

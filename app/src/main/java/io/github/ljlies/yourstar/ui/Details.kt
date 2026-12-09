@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
@@ -51,6 +52,7 @@ import io.github.ljlies.yourstar.data.Status
 @Composable
 fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismiss: () -> Unit) {
     var editing by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val link = state.link(app)
     val sky = LocalSky.current
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
@@ -71,7 +73,7 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
                         app.description?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             app.stars?.let { Tag(formatCount(it), icon = { Icon(Icons.Rounded.Star, null, tint = sky.star, modifier = Modifier.size(13.dp)) }) }
-                            originLabel(app.origin)?.let { Tag(stringResource(R.string.found_in, it)) }
+                            originLabel(app.origin)?.let { Tag(if (app.origin?.kind == io.github.ljlies.yourstar.data.Origin.Kind.BUILT_IN) it else stringResource(R.string.found_in, it)) }
                             Tag(stringResource(statusLabel(app)), highlight = state.isStarred(app))
                             if (app.archived) Tag(stringResource(R.string.tag_archived))
                         }
@@ -83,6 +85,13 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // To remember what an app is: open it
+                val launch = remember(app.pkg) { context.packageManager.getLaunchIntentForPackage(app.pkg) }
+                if (launch != null) AssistChip(
+                    onClick = { runCatching { context.startActivity(launch) } },
+                    label = { Text(stringResource(R.string.open_app)) },
+                    leadingIcon = { Icon(Icons.Rounded.PlayArrow, null) },
+                )
                 if (link != null) {
                     val starred = state.isStarred(app)
                     AssistChip(

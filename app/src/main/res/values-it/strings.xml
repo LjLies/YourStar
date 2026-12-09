@@ -24,6 +24,7 @@
     <string name="unstar">Togli la stella</string>
     <string name="requeue">Rimetti in coda</string>
     <string name="open_repo">Apri il repository</string>
+    <string name="open_app">Apri l\'app</string>
     <string name="donate_no_wallet">Nessuna app qui accetta pagamenti %1$s: indirizzo copiato</string>
     <string name="donate_from_repo">Come indicato nel repository dell\'app</string>
     <string name="donate_from_fdroid">Come indicato in F-Droid</string>
@@ -32,6 +33,7 @@
     <string name="tag_archived">Archiviato</string>
     <string name="origin_guess">Dal nome del pacchetto</string>
     <string name="origin_manual">Aggiunto da te</string>
+    <string name="origin_built_in">Incluso</string>
     <string name="token_hint">Collega il tuo account %1$s per mettere la stella alle sue app da qui, senza aprire il browser.</string>
     <string name="add_token">Collega</string>
     <string name="welcome_title">Metti una stella alle app che usi</string>
@@ -115,6 +117,15 @@
     <string name="obtainium_error">Non sembra un\'esportazione di Obtainium</string>
     <string name="guess">Indovina dai nomi dei pacchetti</string>
     <string name="guess_desc">io.github.utente.app è spesso github.com/utente/app: usato se il repository esiste</string>
+    <string name="settings_metered">Indici con i dati mobili</string>
+    <string name="metered_ask">Chiedi prima</string>
+    <string name="metered_allow">Scaricali</string>
+    <string name="metered_wifi_only">Solo in Wi-Fi</string>
+    <string name="metered_title">Con i dati mobili</string>
+    <string name="metered_body">YourStar trova i repository negli indici F-Droid, che sono grandi: circa 25 MB, riscaricati quando cambiano (spesso ogni giorno). Scaricarli ora, o aspettare il Wi-Fi? Tutto il resto che YourStar scarica è piccolo.</string>
+    <string name="metered_remember">Ricorda la scelta</string>
+    <string name="metered_download">Scarica</string>
+    <string name="metered_wait">Aspetta il Wi-Fi</string>
     <string name="settings_general">Generali</string>
     <string name="settings_language">Lingua</string>
     <string name="language_system">Sistema</string>
@@ -153,7 +164,7 @@
     <string name="browser_sign_in_done">Approvato. Torna a YourStar per completare l\'accesso.</string>
     <string name="browser_sign_in_back">Torna a YourStar</string>
     <string name="browser_sign_in_waiting">Approva YourStar nel browser, poi torna qui…</string>
-    <string name="browser_sign_in_help">Oppure accedi: è più facile, ma l\'accesso di %1$s non ha permessi più ristretti di \"tutto\", quindi YourStar avrebbe il controllo completo del tuo account (lo usa solo per le stelle). Va fatto nel browser di questo telefono.</string>
+    <string name="browser_sign_in_help">Oppure accedi: è più facile, ma %1$s non può limitare cosa permette un accesso, quindi YourStar, che mette solo stelle, avrebbe in teoria il controllo completo del tuo account. Sconsigliato. Si fa nel browser di questo telefono.</string>
     <string name="browser_sign_in">Accedi invece dal browser</string>
     <string name="token_fine_grained_warning">Questo è un token fine-grained: può mettere stelle solo ai tuoi repository. Usane uno classico con \"public_repo\".</string>
     <string name="token_help_gitlab">Crea un personal access token con lo scope \"api\" (GitLab non ne ha uno più ristretto che possa mettere stelle). La pagina si apre con lo scope già selezionato.</string>
@@ -166,6 +177,7 @@
     <string name="repos_address">Indirizzo</string>
     <string name="repos_name">Nome (facoltativo)</string>
     <string name="repos_error">Impossibile leggerlo: %1$s</string>
+    <string name="repos_waiting_wifi">Non ancora scaricato: aspetto il Wi-Fi</string>
     <string name="repos_remove_confirm">Rimuovere %1$s?</string>
     <string name="repos_reset">Torna alla lista predefinita</string>
     <string name="repos_reset_confirm">Sostituire la lista con quella predefinita?</string>

@@ -1,0 +1,1 @@
+YourStar lists itself too. An app's details can open the app, to remember what it is. On mobile data, YourStar asks before downloading the F-Droid indexes (a setting chooses: ask, always, or only on Wi-Fi).

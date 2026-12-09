@@ -34,6 +34,7 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
     val repos by vm.repos.collectAsState()
     var guess by remember { mutableStateOf(s.guessFromPackageNames) }
     var dialog by remember { mutableStateOf<String?>(null) }
+    var metered by remember { mutableStateOf(s.meteredIndexes) }
     val obtainium = remember(state.lastScan) { vm.obtainiumCount() }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.importObtainium(uri)
@@ -58,6 +59,7 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
                 stringResource(R.string.obtainium_import),
                 stringResource(R.string.obtainium_import_desc) + if (obtainium > 0) "\n" + pluralStringResource(R.plurals.obtainium_imported, obtainium, obtainium) else "",
             ) { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) }
+            Row2(stringResource(R.string.settings_metered), stringResource(meteredLabel(metered))) { dialog = "metered" }
             SwitchRow(stringResource(R.string.guess), stringResource(R.string.guess_desc), guess) {
                 guess = it; s.guessFromPackageNames = it
             }
@@ -69,6 +71,11 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
     }
 
     when (dialog) {
+        "metered" -> ChoiceDialog(
+            stringResource(R.string.settings_metered),
+            listOf(io.github.ljlies.yourstar.Settings.METERED_ASK, io.github.ljlies.yourstar.Settings.METERED_ALLOW, io.github.ljlies.yourstar.Settings.METERED_WIFI_ONLY),
+            metered, { stringResource(meteredLabel(it)) },
+        ) { metered = it; s.meteredIndexes = it; dialog = null }
         "language" -> {
             val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
             ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), current, { languageName(it) }) {
@@ -86,4 +93,10 @@ private fun languageName(tag: String): String = when (tag) {
     "en" -> "English"
     "it" -> "Italiano"
     else -> stringResource(R.string.language_system)
+}
+
+private fun meteredLabel(v: Int): Int = when (v) {
+    io.github.ljlies.yourstar.Settings.METERED_ALLOW -> R.string.metered_allow
+    io.github.ljlies.yourstar.Settings.METERED_WIFI_ONLY -> R.string.metered_wifi_only
+    else -> R.string.metered_ask
 }

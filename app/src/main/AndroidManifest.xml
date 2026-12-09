@@ -4,6 +4,8 @@
 
     <!-- F-Droid indexes and the forges' APIs -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Whether the connection is mobile data, before downloading the big indexes -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Seeing every installed app is the whole point: without it Android hides most of them -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"

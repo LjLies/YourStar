@@ -25,6 +25,7 @@
     <string name="unstar">Unstar</string>
     <string name="requeue">Back to the queue</string>
     <string name="open_repo">Open the repository</string>
+    <string name="open_app">Open the app</string>
     <string name="donate_no_wallet">No app here takes %1$s payments: address copied</string>
     <string name="donate_from_repo">As listed in the app\'s repository</string>
     <string name="donate_from_fdroid">As listed in F-Droid</string>
@@ -33,6 +34,7 @@
     <string name="tag_archived">Archived</string>
     <string name="origin_guess">From the package name</string>
     <string name="origin_manual">Added by you</string>
+    <string name="origin_built_in">Built in</string>
     <string name="token_hint">Connect your %1$s account to star its apps from here, without opening the browser.</string>
     <string name="add_token">Connect</string>
     <string name="welcome_title">Star the apps you use</string>
@@ -112,6 +114,15 @@
     <string name="obtainium_error">That doesn\'t look like an Obtainium export</string>
     <string name="guess">Guess from package names</string>
     <string name="guess_desc">io.github.user.app is often github.com/user/app: used when the repository exists</string>
+    <string name="settings_metered">Indexes on mobile data</string>
+    <string name="metered_ask">Ask first</string>
+    <string name="metered_allow">Download them</string>
+    <string name="metered_wifi_only">Only on Wi-Fi</string>
+    <string name="metered_title">On mobile data</string>
+    <string name="metered_body">YourStar finds repositories in the F-Droid indexes, which are large: about 25 MB, downloaded again when they change (often daily). Download them now, or wait for Wi-Fi? Everything else YourStar fetches is small.</string>
+    <string name="metered_remember">Remember my choice</string>
+    <string name="metered_download">Download</string>
+    <string name="metered_wait">Wait for Wi-Fi</string>
     <string name="settings_general">General</string>
     <string name="settings_language">Language</string>
     <string name="language_system">System</string>
@@ -149,7 +160,7 @@
     <string name="browser_sign_in_done">Approved. Go back to YourStar to finish signing in.</string>
     <string name="browser_sign_in_back">Back to YourStar</string>
     <string name="browser_sign_in_waiting">Approve YourStar in the browser, then come back here…</string>
-    <string name="browser_sign_in_help">Or sign in: easier, but %1$s\'s sign-in has no permissions narrower than everything, so YourStar would get full control of your account (it only ever stars). It has to be done in this phone\'s browser.</string>
+    <string name="browser_sign_in_help">Or sign in: easier, but %1$s can\'t limit what a sign-in allows, so YourStar, which only stars, would in theory get full control of your account. Not recommended. Done in this phone\'s browser.</string>
     <string name="browser_sign_in">Sign in through the browser instead</string>
     <string name="token_fine_grained_warning">This is a fine-grained token: it can only star your own repositories. Use a classic one with \"public_repo\".</string>
     <string name="token_help_gitlab">Create a personal access token with the \"api\" scope (GitLab has no narrower one that can star). The page opens with it already selected.</string>
@@ -162,6 +173,7 @@
     <string name="repos_address">Address</string>
     <string name="repos_name">Name (optional)</string>
     <string name="repos_error">Couldn\'t read it: %1$s</string>
+    <string name="repos_waiting_wifi">Not downloaded yet: waiting for Wi-Fi</string>
     <string name="repos_remove_confirm">Remove %1$s?</string>
     <string name="repos_reset">Back to the default list</string>
     <string name="repos_reset_confirm">Replace the list with the default one?</string>

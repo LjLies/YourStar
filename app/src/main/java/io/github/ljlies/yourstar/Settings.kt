@@ -24,6 +24,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("guess", true)
         set(v) = prefs.edit { putBoolean("guess", v) }
 
+    /** F-Droid indexes on mobile data (they're large, and change often): ask, always, or only on Wi-Fi. */
+    var meteredIndexes: Int
+        get() = prefs.getInt("metered_indexes", METERED_ASK)
+        set(v) = prefs.edit { putInt("metered_indexes", v) }
+
     var lastScan: Long
         get() = prefs.getLong("last_scan", 0)
         set(v) = prefs.edit { putLong("last_scan", v) }
@@ -35,4 +40,10 @@ class Settings(context: Context) {
             j.keys().asSequence().associateWith { Forge.valueOf(j.getString(it)) }
         }.getOrDefault(emptyMap())
         set(v) = prefs.edit { putString("host_forges", JSONObject(v.mapValues { it.value.name }).toString()) }
+
+    companion object {
+        const val METERED_ASK = 0
+        const val METERED_ALLOW = 1
+        const val METERED_WIFI_ONLY = 2
+    }
 }

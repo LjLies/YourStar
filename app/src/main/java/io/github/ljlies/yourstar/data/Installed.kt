@@ -12,7 +12,8 @@ import android.os.Build
 object Installed {
     fun list(context: Context): List<InstalledApp> {
         val pm = context.packageManager
-        return pm.getInstalledApplications(0).filter { it.packageName != context.packageName }.map { ai ->
+        // YourStar itself included: it's an installed open-source app like the others
+        return pm.getInstalledApplications(0).map { ai ->
             InstalledApp(
                 pkg = ai.packageName,
                 label = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(ai.packageName),
