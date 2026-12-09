@@ -1,0 +1,15 @@
+<p>YourStar går igenom apparna med öppen källkod som är installerade på din telefon, så att du kan stjärnmärka deras kodförråd på GitHub, GitLab, Codeberg och liknande: ett litet tack till dem som gör dem.</p>
+<p>Apparna som ännu inte är stjärnmärkta väntar i en kö. Tryck på en apps stjärna för att stjärnmärka dess kodförråd (den blir fylld när webbplatsen bekräftar; tryck igen för att ta bort), eller svep bort appen för att hoppa över den. Appar du redan har stjärnmärkt på deras webbplats hamnar direkt bland Stjärnmärkta. Varje app finns kvar under sitt filter (Kö, Stjärnmärkta, Överhoppade, Inget kodförråd), där du kan ändra dig.</p>
+<p><b>Var kodförråden kommer ifrån</b></p>
+<ul>
+<li>F-Droid-kodförråd: F-Droid, IzzyOnDroid och ett trettiotal av projektens egna, alla redigerbara. Deras index anger var varje apps källkod finns.</li>
+<li>Obtainium: importera dess exportfil, så följer apparna den bevakar från GitHub, GitLab, Codeberg… med.</li>
+<li>Paketnamn: io.github.anvandare.app är ofta github.com/anvandare/app, används om kodförrådet finns.</li>
+<li>Manuellt: lägg till eller ändra vilken apps kodförråd som helst.</li>
+</ul>
+<p><b>Stjärnmärkning</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com och egna installationer, t.ex. KDE, GNOME) och Forgejo/Gitea (Codeberg och egna installationer) stjärnmärks direkt, genom inloggning (GitHub, gitlab.com) eller med en åtkomsttoken för ditt konto.</li>
+<li>På andra ställen, eller utan token, öppnar stjärnan kodförrådet i webbläsaren så att du stjärnmärker det där.</li>
+</ul>
+<p>Tokens stannar på telefonen, krypterade med en nyckel i Android Keystore. Ingen spårning, inga annonser, inga Google-tjänster.</p>

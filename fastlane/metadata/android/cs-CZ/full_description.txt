@@ -1,0 +1,15 @@
+<p>YourStar projde open-source aplikace nainstalované ve vašem telefonu, takže můžete dát hvězdičku jejich repozitářům na GitHubu, GitLabu, Codebergu a podobně: malé poděkování těm, kdo je tvoří.</p>
+<p>Aplikace bez hvězdičky čekají ve frontě. Klepnutím na hvězdičku aplikace dáte hvězdičku jejímu repozitáři (po potvrzení webem se vyplní; dalším klepnutím ji odeberete), nebo aplikaci odsunutím stranou přeskočíte. Aplikace, kterým jste už dali hvězdičku na jejich webu, rovnou přejdou mezi S hvězdičkou. Každá aplikace zůstává pod svým filtrem (Fronta, S hvězdičkou, Přeskočené, Bez repozitáře), kde můžete změnit názor.</p>
+<p><b>Odkud repozitáře pocházejí</b></p>
+<ul>
+<li>Repozitáře F-Droid: F-Droid, IzzyOnDroid a asi třicet vlastních repozitářů projektů, všechny upravitelné. Jejich indexy říkají, kde je zdrojový kód každé aplikace.</li>
+<li>Obtainium: importujte jeho exportní soubor a přibudou aplikace, které sleduje z GitHubu, GitLabu, Codebergu…</li>
+<li>Názvy balíčků: io.github.uzivatel.app bývá github.com/uzivatel/app, použije se, pokud ten repozitář existuje.</li>
+<li>Ručně: přidejte nebo změňte repozitář kterékoli aplikace.</li>
+</ul>
+<p><b>Hvězdičky</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com i vlastní instalace, např. KDE, GNOME) a Forgejo/Gitea (Codeberg i vlastní instalace) dostanou hvězdičku přímo, přihlášením (GitHub, gitlab.com) nebo přístupovým tokenem k vašemu účtu.</li>
+<li>Jinde, nebo bez tokenu, hvězdička otevře repozitář v prohlížeči, kde ji dáte.</li>
+</ul>
+<p>Tokeny zůstávají v telefonu, zašifrované klíčem v Android Keystore. Žádné sledování, žádné reklamy, žádné služby Google.</p>

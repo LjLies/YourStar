@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Zpět</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Zrušit</string>
+    <string name="save">Uložit</string>
+    <string name="remove">Odebrat</string>
+    <string name="undo">Vrátit zpět</string>
+    <string name="search">Hledat</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Zbývá %d aplikace</item>
+        <item quantity="few">Zbývají %d aplikace</item>
+        <item quantity="many">Zbývá %d aplikace</item>
+        <item quantity="other">Zbývá %d aplikací</item>
+    </plurals>
+    <string name="refresh">Znovu vyhledat aplikace</string>
+    <string name="settings">Nastavení</string>
+    <string name="star">Dát hvězdičku</string>
+    <string name="star_in_browser">Hvězdička v prohlížeči</string>
+    <string name="star_in_browser_instead">Místo toho dát hvězdičku v prohlížeči</string>
+    <string name="skip">Přeskočit</string>
+    <string name="unstar">Odebrat hvězdičku</string>
+    <string name="requeue">Zpět do fronty</string>
+    <string name="open_repo">Otevřít repozitář</string>
+    <string name="open_app">Otevřít aplikaci</string>
+    <string name="donate_no_wallet">Žádná zdejší aplikace nepřijímá platby (%1$s): adresa zkopírována</string>
+    <string name="donate_from_repo">Podle repozitáře aplikace</string>
+    <string name="donate_from_fdroid">Podle F-Droid</string>
+    <string name="donate_title">Podpořte %1$s</string>
+    <string name="donate">Přispět</string>
+    <string name="tag_archived">Archivováno</string>
+    <string name="origin_guess">Z názvu balíčku</string>
+    <string name="origin_manual">Přidáno vámi</string>
+    <string name="origin_built_in">Vestavěné</string>
+    <string name="token_hint">Propojte svůj účet %1$s a dávejte hvězdičky jeho aplikacím přímo odsud, bez otevírání prohlížeče.</string>
+    <string name="add_token">Propojit</string>
+    <string name="welcome_title">Dejte hvězdičku aplikacím, které používáte</string>
+    <string name="welcome_body">YourStar zjistí, které z vašich aplikací jsou open source a kde leží jejich kód. Pak dejte hvězdičku těm, které se vám líbí, nebo je přeskočte.</string>
+    <string name="welcome_button">Zobrazit moje aplikace</string>
+    <string name="done_title">Hotovo!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d aplikace s hvězdičkou,</item>
+        <item quantity="few">%d aplikace s hvězdičkou,</item>
+        <item quantity="many">%d aplikace s hvězdičkou,</item>
+        <item quantity="other">%d aplikací s hvězdičkou,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d přeskočená.</item>
+        <item quantity="few">%d přeskočené.</item>
+        <item quantity="many">%d přeskočené.</item>
+        <item quantity="other">%d přeskočených.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Prohlížím nainstalované aplikace…</string>
+    <string name="scan_repos">Čtu repozitáře F-Droid (%1$d z %2$d)…</string>
+    <string name="scan_hosts">Kontroluji weby, na kterých leží kód…</string>
+    <string name="scan_guess">Hledám repozitáře podle názvů balíčků (%1$d z %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d aplikace s repozitářem</item>
+        <item quantity="few">%d aplikace s repozitářem</item>
+        <item quantity="many">%d aplikace s repozitářem</item>
+        <item quantity="other">%d aplikací s repozitářem</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Zjišťuji, kterým repozitářům jste už dali hvězdičku…</string>
+    <string name="swipe_hint">Klepnutím na hvězdičku ji dáte repozitáři. Odsunutím aplikace stranou ji přeskočíte.</string>
+    <string name="dismiss">Zavřít</string>
+    <string name="skipped_msg">Přeskočeno: %1$s</string>
+    <string name="requeued_msg">%1$s je zpět ve frontě</string>
+    <string name="bad_url_msg">To není webová adresa</string>
+    <string name="error_bad_token">Token byl odmítnut (%1$s): zkontrolujte ho v Účtech</string>
+    <string name="error_no_permission_github">GitHub odmítl token. Pro dávání hvězdiček je potřeba klasický token s oprávněním (scope) \"public_repo\": token typu fine-grained může dávat hvězdičky jen vašim vlastním repozitářům.</string>
+    <string name="error_no_permission_gitea">Web odmítl token: pro hvězdičky musí mít \"user\" i \"repository\" nastaveno na \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab odmítl token: pro hvězdičky je potřeba scope \"api\".</string>
+    <string name="error_not_found">%1$s: repozitář nenalezen</string>
+    <string name="error_rate">%1$s: příliš mnoho požadavků, zkuste to později</string>
+    <string name="error_network">Nelze se spojit s %1$s</string>
+    <string name="error_no_api">%1$s neumožňuje dávat hvězdičky z aplikace</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Fronta</string>
+    <string name="filter_starred">S hvězdičkou</string>
+    <string name="filter_skipped">Přeskočené</string>
+    <string name="filter_no_repo">Bez repozitáře</string>
+    <string name="list_empty">Nic tu není.</string>
+    <string name="no_repo_explained">Žádný zdroj neví, kde je kód těchto aplikací. Pokud je některá open source, přidejte její repozitář ručně.</string>
+    <string name="not_installed">nenainstalováno</string>
+    <string name="installed_by">Nainstalováno přes %1$s</string>
+    <string name="no_repo">Žádný známý repozitář.</string>
+    <string name="found_in">Z %1$s</string>
+    <string name="status_queue">Ve frontě</string>
+    <string name="status_starred">S hvězdičkou</string>
+    <string name="status_starred_by_hand">Hvězdička dána v prohlížeči</string>
+    <string name="status_skipped">Přeskočeno</string>
+    <string name="no_api_explained">%1$s nemá hvězdičky, které by aplikace mohly používat: hvězdička otevře repozitář v prohlížeči.</string>
+    <string name="search_github">Hledat na GitHubu</string>
+    <string name="add_repo_address">Přidat repozitář</string>
+    <string name="edit_repo_address">Změnit repozitář</string>
+    <string name="repo_address">Repozitář</string>
+    <string name="repo_address_help">Adresa zdrojového kódu aplikace, např. na GitHubu, GitLabu nebo Codebergu. Pokud pole necháte prázdné, repozitář se odstraní.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Hvězdičky</string>
+    <string name="accounts">Účty</string>
+    <string name="accounts_none">Zatím nejsou propojeny žádné účty: hvězdičky otevřou prohlížeč</string>
+    <string name="settings_finding">Hledání repozitářů</string>
+    <string name="fdroid_repos">Repozitáře F-Droid</string>
+    <string name="fdroid_repos_desc">používáno %1$d z %2$d</string>
+    <string name="obtainium_import">Import z Obtainium</string>
+    <string name="obtainium_import_desc">V Obtainium: Import/export → Export, pak zde vyberte soubor</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d odkaz z Obtainium</item>
+        <item quantity="few">%d odkazy z Obtainium</item>
+        <item quantity="many">%d odkazu z Obtainium</item>
+        <item quantity="other">%d odkazů z Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Nevypadá to jako export z Obtainium</string>
+    <string name="guess">Odhadovat z názvů balíčků</string>
+    <string name="guess_desc">io.github.uzivatel.app bývá github.com/uzivatel/app: použije se, pokud repozitář existuje</string>
+    <string name="settings_metered">Indexy na mobilních datech</string>
+    <string name="metered_ask">Nejdřív se zeptat</string>
+    <string name="metered_allow">Stahovat je</string>
+    <string name="metered_wifi_only">Jen přes Wi-Fi</string>
+    <string name="metered_title">Na mobilních datech</string>
+    <string name="metered_body">YourStar hledá repozitáře v indexech F-Droid, které jsou velké: asi 25 MB, a stahují se znovu při každé změně (často denně). Stáhnout je hned, nebo počkat na Wi-Fi? Vše ostatní, co YourStar stahuje, je malé.</string>
+    <string name="metered_remember">Zapamatovat si volbu</string>
+    <string name="metered_download">Stáhnout</string>
+    <string name="metered_wait">Počkat na Wi-Fi</string>
+    <string name="settings_general">Obecné</string>
+    <string name="settings_language">Jazyk</string>
+    <string name="language_system">Systém</string>
+    <string name="settings_about_desc">Verze, licence, zdrojový kód</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Aby mohl YourStar dávat hvězdičky přes API webu, potřebuje přístup k vašemu tamnímu účtu: přihlášení (GitHub) nebo přístupový token. Používá ho jen pro hvězdičky.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">nepropojeno</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d aplikace</item>
+        <item quantity="few">%d aplikace</item>
+        <item quantity="many">%d aplikace</item>
+        <item quantity="other">%d aplikací</item>
+    </plurals>
+    <string name="add_server">Přidat server</string>
+    <string name="add_server_help">Vlastní GitLab, Forgejo nebo Gitea: jeho adresa.</string>
+    <string name="forge_other">bez API</string>
+    <string name="which_forge">Jaký software tento server používá?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Vytvořit token</string>
+    <string name="token_page_elsewhere">Nebo na počítači: %1$s</string>
+    <string name="token_help_github">Vytvořte klasický token s oprávněním (scope) \"public_repo\": stránka se otevře s již zaškrtnutým oprávněním. Tokeny typu fine-grained k tomu nejde použít: GitHub jim dovolí dávat hvězdičky jen repozitářům, ke kterým mají přístup, což mohou být jen vaše vlastní, nikdy cizí. Klasický token s \"public_repo\" může také měnit vaše vlastní veřejné repozitáře, takže mu nedávejte další oprávnění.</string>
+    <string name="sign_out">Odhlásit se</string>
+    <string name="paste_token_instead">Místo toho vložit token</string>
+    <string name="signed_in_explained">Přihlášeno jako %1$s. YourStar přístup obnovuje sám; můžete ho zrušit na webu mezi aplikacemi, kterým jste dali oprávnění.</string>
+    <string name="sign_in_again">Přihlášení k %1$s vypršelo: přihlaste se znovu v Účtech</string>
+    <string name="sign_in_failed">Přihlášení se nezdařilo: %1$s</string>
+    <string name="sign_in_phishing">Zadávejte jen kód, který vám YourStar právě zobrazil tady: cizí kód by dal přístup někomu jinému.</string>
+    <string name="sign_in_waiting">Čekám, až to schválíte na %1$s…</string>
+    <string name="sign_in_copy_open">Zkopírovat kód a otevřít %1$s</string>
+    <string name="sign_in_elsewhere">Nebo na jiném zařízení přejděte na %1$s a zadejte tam kód.</string>
+    <string name="sign_in_code_help">Zadejte tento kód na %1$s, aby YourStar mohl dávat hvězdičky za vás:</string>
+    <string name="sign_in_help">Přihlaste se svým účtem GitHub: YourStar zobrazí kód, vy ho schválíte na github.com a je hotovo. Žádá o oprávnění \"public_repo\", které GitHub pro hvězdičky vyžaduje; umožňuje také měnit vaše vlastní veřejné repozitáře, což YourStar nikdy nedělá.</string>
+    <string name="sign_in_help_gitlab">Přihlaste se svým účtem GitLab: YourStar zobrazí kód, vy ho schválíte na gitlab.com a je hotovo. GitLab pro hvězdičky vyžaduje oprávnění \"api\", které dává plný přístup k vašemu účtu GitLab; YourStar ho používá jen k dávání a odebírání hvězdiček.</string>
+    <string name="sign_in_with">Přihlásit se přes %1$s</string>
+    <string name="browser_sign_in_done">Schváleno. Vraťte se do YourStar a dokončete přihlášení.</string>
+    <string name="browser_sign_in_back">Zpět do YourStar</string>
+    <string name="browser_sign_in_waiting">Schvalte YourStar v prohlížeči a pak se sem vraťte…</string>
+    <string name="browser_sign_in_help">Nebo se přihlaste: je to snazší, ale %1$s neumí omezit, co přihlášení povoluje, takže YourStar, který jen dává hvězdičky, by teoreticky získal plnou kontrolu nad vaším účtem. Nedoporučuje se. Probíhá v prohlížeči tohoto telefonu.</string>
+    <string name="browser_sign_in">Místo toho se přihlásit přes prohlížeč</string>
+    <string name="token_fine_grained_warning">Toto je token typu fine-grained: může dávat hvězdičky jen vašim vlastním repozitářům. Použijte klasický token s \"public_repo\".</string>
+    <string name="token_help_gitlab">Vytvořte personal access token s oprávněním \"api\" (GitLab nemá užší, které by mohlo dávat hvězdičky). Stránka se otevře s již vybraným oprávněním.</string>
+    <string name="token_help_gitea">V části \"Generate new token\" nastavte oprávnění \"user\" i \"repository\" na \"Read and write\" a ostatní nechte být. YourStar před uložením ověří, že token může dávat hvězdičky.</string>
+    <string name="token_storage">Token zůstává v tomto telefonu, zašifrovaný klíčem v Android Keystore, a nezálohuje se.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Repozitáře F-Droid, jejichž indexy říkají, kde je zdrojový kód každé aplikace. Když mají dva stejnou aplikaci, vyhrává ten výše v seznamu.</string>
+    <string name="repos_add">Přidat repozitář</string>
+    <string name="repos_address">Adresa</string>
+    <string name="repos_name">Název (nepovinné)</string>
+    <string name="repos_error">Nepodařilo se přečíst: %1$s</string>
+    <string name="repos_waiting_wifi">Ještě nestaženo: čeká se na Wi-Fi</string>
+    <string name="repos_remove_confirm">Odebrat %1$s?</string>
+    <string name="repos_reset">Zpět na výchozí seznam</string>
+    <string name="repos_reset_confirm">Nahradit seznam výchozím?</string>
+
+    <!-- About -->
+    <string name="about_title">O aplikaci</string>
+    <string name="about_body">Projde vaše nainstalované open-source aplikace, takže můžete dát hvězdičku jejich repozitářům na GitHubu, GitLabu, Codebergu a podobně: malé poděkování těm, kdo je tvoří.</string>
+    <string name="about_how_title">Odkud repozitáře pocházejí</string>
+    <string name="about_how">Indexy repozitářů F-Droid (F-Droid, IzzyOnDroid a vlastní repozitáře projektů) uvádějí zdrojový kód každé aplikace. Export z Obtainium přidá aplikace, které sleduje, a názvy balíčků jako io.github.uzivatel.app odkazují na github.com/uzivatel/app, pokud tento repozitář existuje. Repozitář kterékoli aplikace také můžete přidat nebo změnit ručně.</string>
+    <string name="about_privacy_title">Co opouští telefon</string>
+    <string name="about_privacy">Indexy F-Droid se stahují celé, takže se repozitáře nedozvědí, jaké aplikace máte. Údaje o repozitářích a hvězdičky putují na web, kde každý repozitář leží (GitHub, GitLab, Codeberg…), s vaším tokenem, pokud jste ho přidali.</string>
+    <string name="about_license">Svobodný software: GPL-3.0-or-later. Žádné sledování, žádné reklamy, žádné služby Google.</string>
+    <string name="about_source">Zdrojový kód</string>
+</resources>

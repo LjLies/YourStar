@@ -182,4 +182,11 @@ class ScreenshotTest {
             io.github.ljlies.yourstar.ui.AppDetailsSheet(self, state.copy(apps = apps + self), AppActions()) {}
         }
     }
+
+    /** Right to left: the layout mirrors. */
+    @Test @Config(qualifiers = "ar-w411dp-h891dp-xhdpi")
+    fun arabic() = queue(state, "17_arabic", dark = true)
+
+    @Test @Config(qualifiers = "ja-w411dp-h891dp-xhdpi")
+    fun japanese() = queue(state, "18_japanese")
 }

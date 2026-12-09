@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Enrere</string>
+    <string name="ok">D\'acord</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="save">Desa</string>
+    <string name="remove">Elimina</string>
+    <string name="undo">Desfés</string>
+    <string name="search">Cerca</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">Queda %d app</item>
+        <item quantity="many">Queden %d apps</item>
+        <item quantity="other">Queden %d apps</item>
+    </plurals>
+    <string name="refresh">Torna a cercar apps</string>
+    <string name="settings">Configuració</string>
+    <string name="star">Posa una estrella</string>
+    <string name="star_in_browser">Posa una estrella al navegador</string>
+    <string name="star_in_browser_instead">Posa-hi una estrella al navegador</string>
+    <string name="skip">Omet</string>
+    <string name="unstar">Treu l\'estrella</string>
+    <string name="requeue">Torna a la cua</string>
+    <string name="open_repo">Obre el repositori</string>
+    <string name="open_app">Obre l\'app</string>
+    <string name="donate_no_wallet">Cap app d\'aquí accepta pagaments amb %1$s: adreça copiada</string>
+    <string name="donate_from_repo">Segons el repositori de l\'app</string>
+    <string name="donate_from_fdroid">Segons F-Droid</string>
+    <string name="donate_title">Dona suport a %1$s</string>
+    <string name="donate">Dona</string>
+    <string name="tag_archived">Arxivat</string>
+    <string name="origin_guess">Pel nom del paquet</string>
+    <string name="origin_manual">Afegit per tu</string>
+    <string name="origin_built_in">Inclòs</string>
+    <string name="token_hint">Connecta el teu compte de %1$s per posar estrelles a les seves apps des d\'aquí, sense obrir el navegador.</string>
+    <string name="add_token">Connecta</string>
+    <string name="welcome_title">Posa estrelles a les apps que fas servir</string>
+    <string name="welcome_body">YourStar descobreix quines de les teves apps són de codi obert i on és el seu codi. Després posa una estrella a les que t\'agradin, o omet-les.</string>
+    <string name="welcome_button">Mira les meves apps</string>
+    <string name="done_title">Tot fet!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app amb estrella,</item>
+        <item quantity="many">%d apps amb estrella,</item>
+        <item quantity="other">%d apps amb estrella,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d omesa.</item>
+        <item quantity="many">%d omeses.</item>
+        <item quantity="other">%d omeses.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Mirant les apps instal·lades…</string>
+    <string name="scan_repos">Llegint repositoris de F-Droid (%1$d de %2$d)…</string>
+    <string name="scan_hosts">Comprovant els llocs que allotgen codi…</string>
+    <string name="scan_guess">Cercant repositoris pels noms dels paquets (%1$d de %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app amb repositori</item>
+        <item quantity="many">%d apps amb repositori</item>
+        <item quantity="other">%d apps amb repositori</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Preguntant a quins repositoris ja has posat estrella…</string>
+    <string name="swipe_hint">Toca una estrella per posar-la al repositori. Llisca una app cap a un costat per ometre-la.</string>
+    <string name="dismiss">Tanca</string>
+    <string name="skipped_msg">%1$s omesa</string>
+    <string name="requeued_msg">%1$s torna a ser a la cua</string>
+    <string name="bad_url_msg">Això no és una adreça web</string>
+    <string name="error_bad_token">%1$s ha rebutjat el token: comprova\'l a Comptes</string>
+    <string name="error_no_permission_github">GitHub ha rebutjat el token. Per posar estrelles cal un token clàssic amb l\'abast \"public_repo\": un token fine-grained només pot posar estrelles als teus propis repositoris.</string>
+    <string name="error_no_permission_gitea">El lloc ha rebutjat el token: per posar estrelles calen \"user\" i \"repository\" tots dos en \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab ha rebutjat el token: per posar estrelles cal l\'abast \"api\".</string>
+    <string name="error_not_found">%1$s: repositori no trobat</string>
+    <string name="error_rate">%1$s: massa sol·licituds, torna-ho a provar més tard</string>
+    <string name="error_network">No es pot arribar a %1$s</string>
+    <string name="error_no_api">%1$s no permet posar estrelles des d\'una app</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">A la cua</string>
+    <string name="filter_starred">Amb estrella</string>
+    <string name="filter_skipped">Omeses</string>
+    <string name="filter_no_repo">Sense repositori</string>
+    <string name="list_empty">Aquí no hi ha res.</string>
+    <string name="no_repo_explained">Cap font sap on és el codi d\'aquestes apps. Si alguna és de codi obert, afegeix-ne el repositori a mà.</string>
+    <string name="not_installed">no instal·lada</string>
+    <string name="installed_by">Instal·lada per %1$s</string>
+    <string name="no_repo">Cap repositori conegut.</string>
+    <string name="found_in">De %1$s</string>
+    <string name="status_queue">A la cua</string>
+    <string name="status_starred">Amb estrella</string>
+    <string name="status_starred_by_hand">Estrella posada al navegador</string>
+    <string name="status_skipped">Omesa</string>
+    <string name="no_api_explained">%1$s no té estrelles que les apps puguin fer servir: l\'estrella obre el repositori al navegador.</string>
+    <string name="search_github">Cerca a GitHub</string>
+    <string name="add_repo_address">Afegeix el repositori</string>
+    <string name="edit_repo_address">Canvia el repositori</string>
+    <string name="repo_address">Repositori</string>
+    <string name="repo_address_help">L\'adreça del codi font de l\'app, p. ex. a GitHub, GitLab o Codeberg. Deixa-ho buit per eliminar-la.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Estrelles</string>
+    <string name="accounts">Comptes</string>
+    <string name="accounts_none">Encara no hi ha cap compte connectat: les estrelles obren el navegador</string>
+    <string name="settings_finding">Trobar repositoris</string>
+    <string name="fdroid_repos">Repositoris de F-Droid</string>
+    <string name="fdroid_repos_desc">%1$d de %2$d en ús</string>
+    <string name="obtainium_import">Importa des d\'Obtainium</string>
+    <string name="obtainium_import_desc">A Obtainium: Importa/exporta → Exporta, i tria aquí el fitxer</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d enllaç d\'Obtainium</item>
+        <item quantity="many">%d enllaços d\'Obtainium</item>
+        <item quantity="other">%d enllaços d\'Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">No sembla una exportació d\'Obtainium</string>
+    <string name="guess">Endevina pels noms dels paquets</string>
+    <string name="guess_desc">io.github.usuari.app sovint és github.com/usuari/app: s\'usa si el repositori existeix</string>
+    <string name="settings_metered">Índexs amb dades mòbils</string>
+    <string name="metered_ask">Pregunta-m primer</string>
+    <string name="metered_allow">Descarrega\'ls</string>
+    <string name="metered_wifi_only">Només amb Wi-Fi</string>
+    <string name="metered_title">Amb dades mòbils</string>
+    <string name="metered_body">YourStar troba els repositoris als índexs de F-Droid, que són grans: uns 25 MB, que es tornen a baixar quan canvien (sovint cada dia). Descarregar-los ara, o esperar el Wi-Fi? Tota la resta que baixa YourStar és petita.</string>
+    <string name="metered_remember">Recorda la meva elecció</string>
+    <string name="metered_download">Descarrega</string>
+    <string name="metered_wait">Espera el Wi-Fi</string>
+    <string name="settings_general">General</string>
+    <string name="settings_language">Llengua</string>
+    <string name="language_system">Sistema</string>
+    <string name="settings_about_desc">Versió, llicència, codi font</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Per posar estrelles a través de l\'API d\'un lloc, YourStar necessita accedir al teu compte allà: amb l\'inici de sessió (GitHub) o un token d\'accés. Només l\'usa per a les estrelles.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">no connectat</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="many">%d apps</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="add_server">Afegeix un servidor</string>
+    <string name="add_server_help">Un GitLab, Forgejo o Gitea autoallotjat: la seva adreça.</string>
+    <string name="forge_other">sense API</string>
+    <string name="which_forge">Quin programari fa servir aquest servidor?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Crea un token</string>
+    <string name="token_page_elsewhere">O, des d\'un ordinador: %1$s</string>
+    <string name="token_help_github">Crea un token clàssic amb l\'abast \"public_repo\": la pàgina s\'obre amb l\'abast ja marcat. Els tokens fine-grained no serveixen per a això: GitHub només els deixa posar estrelles als repositoris als quals tenen accés, que només poden ser els teus, mai els d\'altres. Un token clàssic amb \"public_repo\" també pot modificar els teus repositoris públics, així que no li donis més abasts que aquest.</string>
+    <string name="sign_out">Tanca la sessió</string>
+    <string name="paste_token_instead">Enganxa un token en lloc d\'això</string>
+    <string name="signed_in_explained">Sessió iniciada com a %1$s. YourStar renova l\'accés per si sol; el pots revocar al lloc, entre les aplicacions que has autoritzat.</string>
+    <string name="sign_in_again">La sessió a %1$s ha caducat: torna a iniciar-la a Comptes</string>
+    <string name="sign_in_failed">No s\'ha pogut iniciar la sessió: %1$s</string>
+    <string name="sign_in_phishing">Introdueix només un codi que YourStar t\'acabi de mostrar aquí: el codi d\'una altra persona li donaria accés a ella.</string>
+    <string name="sign_in_waiting">Esperant que ho aprovis a %1$s…</string>
+    <string name="sign_in_copy_open">Copia el codi i obre %1$s</string>
+    <string name="sign_in_elsewhere">O, en un altre dispositiu, ves a %1$s i introdueix-hi el codi.</string>
+    <string name="sign_in_code_help">Introdueix aquest codi a %1$s perquè YourStar pugui posar estrelles per tu:</string>
+    <string name="sign_in_help">Inicia la sessió amb el teu compte de GitHub: YourStar mostra un codi, tu l\'aprovues a github.com, i ja està. Demana l\'abast \"public_repo\", que GitHub exigeix per a les estrelles; també permet modificar els teus repositoris públics, cosa que YourStar mai no fa.</string>
+    <string name="sign_in_help_gitlab">Inicia la sessió amb el teu compte de GitLab: YourStar mostra un codi, tu l\'aprovues a gitlab.com, i ja està. GitLab exigeix l\'abast \"api\" per a les estrelles, i dona accés complet al teu compte de GitLab; YourStar només l\'usa per posar i treure estrelles.</string>
+    <string name="sign_in_with">Inicia la sessió amb %1$s</string>
+    <string name="browser_sign_in_done">Aprovat. Torna a YourStar per acabar d\'iniciar la sessió.</string>
+    <string name="browser_sign_in_back">Torna a YourStar</string>
+    <string name="browser_sign_in_waiting">Aprova YourStar al navegador i torna aquí…</string>
+    <string name="browser_sign_in_help">O inicia la sessió: és més fàcil, però %1$s no pot limitar què permet un inici de sessió, així que YourStar, que només posa estrelles, tindria en teoria el control total del teu compte. No es recomana. Es fa al navegador d\'aquest telèfon.</string>
+    <string name="browser_sign_in">Inicia la sessió pel navegador</string>
+    <string name="token_fine_grained_warning">Aquest és un token fine-grained: només pot posar estrelles als teus propis repositoris. Fes servir un de clàssic amb \"public_repo\".</string>
+    <string name="token_help_gitlab">Crea un personal access token amb l\'abast \"api\" (GitLab no en té cap de més restringit que pugui posar estrelles). La pàgina s\'obre amb l\'abast ja seleccionat.</string>
+    <string name="token_help_gitea">A \"Generate new token\", posa tant el permís \"user\" com el \"repository\" en \"Read and write\", i deixa els altres tal com són. YourStar comprova que el token pugui posar estrelles abans de desar-lo.</string>
+    <string name="token_storage">El token es queda en aquest telèfon, xifrat amb una clau a l\'Android Keystore, i no s\'inclou a les còpies de seguretat.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Els repositoris de F-Droid els índexs dels quals diuen on és el codi font de cada app. Quan dos tenen la mateixa app, guanya el que és més amunt a la llista.</string>
+    <string name="repos_add">Afegeix un repositori</string>
+    <string name="repos_address">Adreça</string>
+    <string name="repos_name">Nom (opcional)</string>
+    <string name="repos_error">No s\'ha pogut llegir: %1$s</string>
+    <string name="repos_waiting_wifi">Encara no descarregat: esperant el Wi-Fi</string>
+    <string name="repos_remove_confirm">Eliminar %1$s?</string>
+    <string name="repos_reset">Torna a la llista per defecte</string>
+    <string name="repos_reset_confirm">Substituir la llista per la per defecte?</string>
+
+    <!-- About -->
+    <string name="about_title">Quant a</string>
+    <string name="about_body">Repassa les teves apps de codi obert instal·lades, perquè puguis posar una estrella als seus repositoris a GitHub, GitLab, Codeberg i similars: un petit agraïment a qui les fa.</string>
+    <string name="about_how_title">D\'on surten els repositoris</string>
+    <string name="about_how">Els índexs dels repositoris de F-Droid (F-Droid, IzzyOnDroid i els dels mateixos projectes) indiquen el codi font de cada app. L\'exportació d\'Obtainium afegeix les apps que segueix, i noms de paquet com io.github.usuari.app porten a github.com/usuari/app quan aquest repositori existeix. També pots afegir o canviar a mà el repositori de qualsevol app.</string>
+    <string name="about_privacy_title">Què surt del telèfon</string>
+    <string name="about_privacy">Els índexs de F-Droid es baixen sencers, així que els repositoris no saben quines apps tens. Els detalls dels repositoris i les estrelles van al lloc on és cada repositori (GitHub, GitLab, Codeberg…), amb el teu token si n\'has afegit un.</string>
+    <string name="about_license">Programari lliure: GPL-3.0-or-later. Sense seguiment, sense publicitat, sense serveis de Google.</string>
+    <string name="about_source">Codi font</string>
+</resources>

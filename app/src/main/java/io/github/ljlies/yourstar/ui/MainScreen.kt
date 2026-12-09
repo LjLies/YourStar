@@ -86,7 +86,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.yourstar.R
 import io.github.ljlies.yourstar.UiState
@@ -197,7 +200,11 @@ fun MainScreen(
         Column(Modifier.padding(padding).fillMaxSize()) {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (f in AppFilter.entries) {
-                    FilterChip(selected = f == filter, onClick = { onFilter(f) }, label = { Text(stringResource(f.label) + " · " + state.filtered(f).size) })
+                    FilterChip(selected = f == filter, onClick = { onFilter(f) }, label = {
+                            // A middle dot reads as the Arabic zero (٠): in right-to-left languages, brackets
+                            val n = "%d".format(state.filtered(f).size)
+                            Text(stringResource(f.label) + if (LocalLayoutDirection.current == LayoutDirection.Rtl) " ($n)" else " · $n")
+                        })
                 }
             }
             if (searching) OutlinedTextField(
@@ -319,10 +326,10 @@ fun AppCard(app: AppRecord, state: UiState, actions: AppActions, faded: Boolean 
         Row(Modifier.padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.alpha(alpha)) { AppIcon(app.pkg, app.label) }
             Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp).alpha(alpha), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(app.label, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(app.label, style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (link != null) {
                     Text(
-                        link.display, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
+                        link.display, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content), color = MaterialTheme.colorScheme.primary,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { actions.open(app) },
                     )
@@ -335,7 +342,7 @@ fun AppCard(app: AppRecord, state: UiState, actions: AppActions, faded: Boolean 
                     )
                 }
                 app.description?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(it, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
                 if (link != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 2.dp)) {
                     app.stars?.let { Tag(formatCount(it), icon = { Icon(Icons.Rounded.Star, null, tint = sky.star, modifier = Modifier.size(13.dp)) }) }

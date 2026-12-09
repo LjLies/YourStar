@@ -220,7 +220,8 @@ fun originLabel(origin: Origin?): String? = when (origin?.kind) {
 /** 1234 → "1.2k". */
 fun formatCount(n: Int): String = when {
     n >= 1_000_000 -> "%.1fM".format(n / 1_000_000.0)
-    n >= 10_000 -> "${n / 1000}k"
+    n >= 10_000 -> "%dk".format(n / 1000)
     n >= 1_000 -> "%.1fk".format(n / 1000.0)
-    else -> n.toString()
+    // In the language's own digits, like every other number on screen
+    else -> "%d".format(n)
 }.replace(Regex("[.,]0(?=[kM])"), "")

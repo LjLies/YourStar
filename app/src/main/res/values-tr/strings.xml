@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Geri</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="remove">Kaldır</string>
+    <string name="undo">Geri al</string>
+    <string name="search">Ara</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">%d uygulama kaldı</item>
+        <item quantity="other">%d uygulama kaldı</item>
+    </plurals>
+    <string name="refresh">Uygulamaları yeniden ara</string>
+    <string name="settings">Ayarlar</string>
+    <string name="star">Yıldızla</string>
+    <string name="star_in_browser">Tarayıcıda yıldızla</string>
+    <string name="star_in_browser_instead">Bunun yerine tarayıcıda yıldızla</string>
+    <string name="skip">Atla</string>
+    <string name="unstar">Yıldızı kaldır</string>
+    <string name="requeue">Sıraya geri al</string>
+    <string name="open_repo">Deposunu aç</string>
+    <string name="open_app">Uygulamayı aç</string>
+    <string name="donate_no_wallet">Burada hiçbir uygulama %1$s ödemesi kabul etmiyor: adres kopyalandı</string>
+    <string name="donate_from_repo">Uygulamanın deposunda belirtildiği gibi</string>
+    <string name="donate_from_fdroid">F-Droid\'de belirtildiği gibi</string>
+    <string name="donate_title">%1$s uygulamasını destekleyin</string>
+    <string name="donate">Bağış yap</string>
+    <string name="tag_archived">Arşivlendi</string>
+    <string name="origin_guess">Paket adından</string>
+    <string name="origin_manual">Siz eklediniz</string>
+    <string name="origin_built_in">Yerleşik</string>
+    <string name="token_hint">%1$s hesabınızı bağlayın, tarayıcıyı açmadan uygulamalarını buradan yıldızlayın.</string>
+    <string name="add_token">Bağla</string>
+    <string name="welcome_title">Kullandığınız uygulamaları yıldızlayın</string>
+    <string name="welcome_body">YourStar uygulamalarınızdan hangilerinin açık kaynak olduğunu ve kodlarının nerede durduğunu bulur. Sonra beğendiklerinizi yıldızlayın ya da atlayın.</string>
+    <string name="welcome_button">Uygulamalarıma bak</string>
+    <string name="done_title">Hepsi bitti!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d uygulama yıldızlandı,</item>
+        <item quantity="other">%d uygulama yıldızlandı,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d atlandı.</item>
+        <item quantity="other">%d atlandı.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Yüklü uygulamalara bakılıyor…</string>
+    <string name="scan_repos">F-Droid depoları okunuyor (%1$d / %2$d)…</string>
+    <string name="scan_hosts">Kod barındıran siteler denetleniyor…</string>
+    <string name="scan_guess">Paket adlarından depolar aranıyor (%1$d / %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">Deposu olan %d uygulama</item>
+        <item quantity="other">Deposu olan %d uygulama</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Hangi depoları zaten yıldızladığınız soruluyor…</string>
+    <string name="swipe_hint">Deposunu yıldızlamak için yıldıza dokunun. Atlamak için uygulamayı kaydırıp kaldırın.</string>
+    <string name="dismiss">Kapat</string>
+    <string name="skipped_msg">%1$s atlandı</string>
+    <string name="requeued_msg">%1$s yeniden sırada</string>
+    <string name="bad_url_msg">Bu bir web adresi değil</string>
+    <string name="error_bad_token">%1$s belirteci reddetti: Hesaplar bölümünden kontrol edin</string>
+    <string name="error_no_permission_github">GitHub belirteci reddetti. Yıldızlamak için \"public_repo\" kapsamlı klasik bir belirteç gerekir: fine-grained belirteç yalnızca kendi depolarınızı yıldızlayabilir.</string>
+    <string name="error_no_permission_gitea">Site belirteci reddetti: yıldızlamak için \"user\" ve \"repository\" izinlerinin ikisi de \"Read and write\" olmalı.</string>
+    <string name="error_no_permission_gitlab">GitLab belirteci reddetti: yıldızlamak için \"api\" kapsamı gerekir.</string>
+    <string name="error_not_found">%1$s: depo bulunamadı</string>
+    <string name="error_rate">%1$s: çok fazla istek, daha sonra yeniden deneyin</string>
+    <string name="error_network">%1$s adresine ulaşılamıyor</string>
+    <string name="error_no_api">%1$s, bir uygulamadan yıldızlamaya izin vermiyor</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Sırada</string>
+    <string name="filter_starred">Yıldızlı</string>
+    <string name="filter_skipped">Atlananlar</string>
+    <string name="filter_no_repo">Deposuz</string>
+    <string name="list_empty">Burada bir şey yok.</string>
+    <string name="no_repo_explained">Hiçbir kaynak bu uygulamaların kodunun nerede olduğunu bilmiyor. Biri açık kaynaksa deposunu elle ekleyin.</string>
+    <string name="not_installed">yüklü değil</string>
+    <string name="installed_by">%1$s tarafından yüklendi</string>
+    <string name="no_repo">Bilinen depo yok.</string>
+    <string name="found_in">Kaynak: %1$s</string>
+    <string name="status_queue">Sırada</string>
+    <string name="status_starred">Yıldızlı</string>
+    <string name="status_starred_by_hand">Tarayıcıda yıldızlandı</string>
+    <string name="status_skipped">Atlandı</string>
+    <string name="no_api_explained">%1$s, uygulamaların kullanabileceği bir yıldızlama sunmuyor: yıldız, depoyu tarayıcıda açar.</string>
+    <string name="search_github">GitHub\'da ara</string>
+    <string name="add_repo_address">Depoyu ekle</string>
+    <string name="edit_repo_address">Depoyu değiştir</string>
+    <string name="repo_address">Depo</string>
+    <string name="repo_address_help">Uygulamanın kaynak kodunun adresi, örneğin GitHub, GitLab veya Codeberg\'da. Kaldırmak için boş bırakın.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Yıldızlama</string>
+    <string name="accounts">Hesaplar</string>
+    <string name="accounts_none">Henüz bağlı hesap yok: yıldızlar tarayıcıyı açar</string>
+    <string name="settings_finding">Depoları bulma</string>
+    <string name="fdroid_repos">F-Droid depoları</string>
+    <string name="fdroid_repos_desc">%2$d depodan %1$d tanesi kullanımda</string>
+    <string name="obtainium_import">Obtainium\'dan içe aktar</string>
+    <string name="obtainium_import_desc">Obtainium\'da: İçe/dışa aktar → Dışa aktar, sonra dosyayı buradan seçin</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">Obtainium\'dan %d bağlantı</item>
+        <item quantity="other">Obtainium\'dan %d bağlantı</item>
+    </plurals>
+    <string name="obtainium_error">Bu bir Obtainium dışa aktarımına benzemiyor</string>
+    <string name="guess">Paket adlarından tahmin et</string>
+    <string name="guess_desc">io.github.kullanici.uygulama çoğu zaman github.com/kullanici/uygulama olur: depo varsa kullanılır</string>
+    <string name="settings_metered">Mobil veride dizinler</string>
+    <string name="metered_ask">Önce sor</string>
+    <string name="metered_allow">İndir</string>
+    <string name="metered_wifi_only">Yalnızca Wi-Fi\'da</string>
+    <string name="metered_title">Mobil veride</string>
+    <string name="metered_body">YourStar depoları F-Droid dizinlerinde bulur; bunlar büyüktür: yaklaşık 25 MB, değiştikçe yeniden indirilir (çoğu zaman günlük). Şimdi indirilsin mi, yoksa Wi-Fi beklensin mi? YourStar\'ın indirdiği diğer her şey küçüktür.</string>
+    <string name="metered_remember">Seçimimi hatırla</string>
+    <string name="metered_download">İndir</string>
+    <string name="metered_wait">Wi-Fi\'ı bekle</string>
+    <string name="settings_general">Genel</string>
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Sistem</string>
+    <string name="settings_about_desc">Sürüm, lisans, kaynak kodu</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">Bir sitenin API\'si üzerinden yıldızlamak için YourStar\'ın oradaki hesabınıza erişmesi gerekir: oturum açma (GitHub) veya bir erişim belirteci. Yalnızca yıldızlar için kullanılır.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">bağlı değil</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d uygulama</item>
+        <item quantity="other">%d uygulama</item>
+    </plurals>
+    <string name="add_server">Sunucu ekle</string>
+    <string name="add_server_help">Kendi kurduğunuz bir GitLab, Forgejo veya Gitea: adresi.</string>
+    <string name="forge_other">API yok</string>
+    <string name="which_forge">Bu sunucu hangi yazılımı çalıştırıyor?</string>
+    <string name="token">Belirteç</string>
+    <string name="create_token">Belirteç oluştur</string>
+    <string name="token_page_elsewhere">Ya da bir bilgisayarda: %1$s</string>
+    <string name="token_help_github">\"public_repo\" kapsamlı klasik bir belirteç oluşturun: sayfa, kapsam önceden işaretli olarak açılır. Fine-grained belirteçler bunun için uygun değildir: GitHub onların yalnızca erişim verilen depoları yıldızlamasına izin verir; bunlar da yalnızca sizin depolarınız olabilir, başkalarının asla. \"public_repo\" kapsamlı klasik bir belirteç kendi herkese açık depolarınızı da değiştirebilir, bu yüzden ona bundan fazla kapsam vermeyin.</string>
+    <string name="sign_out">Oturumu kapat</string>
+    <string name="paste_token_instead">Bunun yerine belirteç yapıştır</string>
+    <string name="signed_in_explained">%1$s olarak oturum açıldı. YourStar erişimi kendisi yeniler; siteden, yetkilendirdiğiniz uygulamalar arasından iptal edebilirsiniz.</string>
+    <string name="sign_in_again">%1$s oturumunun süresi doldu: Hesaplar bölümünden yeniden oturum açın</string>
+    <string name="sign_in_failed">Oturum açılamadı: %1$s</string>
+    <string name="sign_in_phishing">Yalnızca YourStar\'ın az önce burada size gösterdiği kodu girin: başkasının kodu ona erişim verir.</string>
+    <string name="sign_in_waiting">%1$s üzerinde onaylamanız bekleniyor…</string>
+    <string name="sign_in_copy_open">Kodu kopyala ve %1$s sitesini aç</string>
+    <string name="sign_in_elsewhere">Ya da başka bir cihazda %1$s adresine gidip kodu orada girin.</string>
+    <string name="sign_in_code_help">YourStar\'ın sizin için yıldızlamasına izin vermek üzere bu kodu %1$s üzerinde girin:</string>
+    <string name="sign_in_help">GitHub hesabınızla oturum açın: YourStar bir kod gösterir, siz github.com üzerinde onaylarsınız, bu kadar. GitHub\'ın yıldızlama için istediği \"public_repo\" kapsamını ister; bu kapsam kendi herkese açık depolarınızın değiştirilmesine de izin verir, ancak YourStar bunu asla yapmaz.</string>
+    <string name="sign_in_help_gitlab">GitLab hesabınızla oturum açın: YourStar bir kod gösterir, siz gitlab.com üzerinde onaylarsınız, bu kadar. GitLab yıldızlama için \"api\" kapsamını ister ve bu, GitLab hesabınıza tam erişim verir; YourStar onu yalnızca yıldız eklemek ve kaldırmak için kullanır.</string>
+    <string name="sign_in_with">%1$s ile oturum aç</string>
+    <string name="browser_sign_in_done">Onaylandı. Oturum açmayı tamamlamak için YourStar\'a dönün.</string>
+    <string name="browser_sign_in_back">YourStar\'a dön</string>
+    <string name="browser_sign_in_waiting">YourStar\'ı tarayıcıda onaylayın, sonra buraya dönün…</string>
+    <string name="browser_sign_in_help">Ya da oturum açın: daha kolaydır, ama %1$s bir oturumun neye izin verdiğini sınırlayamaz; bu yüzden yalnızca yıldızlayan YourStar kuramsal olarak hesabınızın tam denetimini alırdı. Önerilmez. Bu telefonun tarayıcısında yapılır.</string>
+    <string name="browser_sign_in">Bunun yerine tarayıcıdan oturum aç</string>
+    <string name="token_fine_grained_warning">Bu bir fine-grained belirteç: yalnızca kendi depolarınızı yıldızlayabilir. \"public_repo\" kapsamlı klasik bir belirteç kullanın.</string>
+    <string name="token_help_gitlab">\"api\" kapsamlı bir personal access token oluşturun (GitLab\'ın yıldızlayabilen daha dar bir kapsamı yok). Sayfa, kapsam önceden seçili olarak açılır.</string>
+    <string name="token_help_gitea">\"Generate new token\" altında hem \"user\" hem de \"repository\" izinlerini \"Read and write\" yapın, diğerlerine dokunmayın. YourStar kaydetmeden önce belirtecin yıldızlayabildiğini denetler.</string>
+    <string name="token_storage">Belirteç bu telefonda kalır, Android Keystore\'daki bir anahtarla şifrelenir ve yedeklenmez.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">Dizinleri her uygulamanın kaynak kodunun nerede olduğunu söyleyen F-Droid depoları. İkisinde aynı uygulama varsa listede daha üstte olan geçerli olur.</string>
+    <string name="repos_add">Depo ekle</string>
+    <string name="repos_address">Adres</string>
+    <string name="repos_name">Ad (isteğe bağlı)</string>
+    <string name="repos_error">Okunamadı: %1$s</string>
+    <string name="repos_waiting_wifi">Henüz indirilmedi: Wi-Fi bekleniyor</string>
+    <string name="repos_remove_confirm">%1$s kaldırılsın mı?</string>
+    <string name="repos_reset">Varsayılan listeye dön</string>
+    <string name="repos_reset_confirm">Liste varsayılanıyla değiştirilsin mi?</string>
+
+    <!-- About -->
+    <string name="about_title">Hakkında</string>
+    <string name="about_body">Yüklü açık kaynaklı uygulamalarınızı gözden geçirir; böylece depolarını GitHub, GitLab, Codeberg ve benzerlerinde yıldızlayabilirsiniz: onları yapanlara küçük bir teşekkür.</string>
+    <string name="about_how_title">Depolar nereden geliyor</string>
+    <string name="about_how">F-Droid depolarının dizinleri (F-Droid, IzzyOnDroid ve projelerin kendi depoları) her uygulamanın kaynak kodunu listeler. Obtainium dışa aktarımı takip ettiği uygulamaları ekler ve io.github.kullanici.uygulama gibi paket adları, depo varsa github.com/kullanici/uygulama adresine işaret eder. Herhangi bir uygulamanın deposunu elle de ekleyebilir veya değiştirebilirsiniz.</string>
+    <string name="about_privacy_title">Telefondan neler çıkıyor</string>
+    <string name="about_privacy">F-Droid dizinleri bütün olarak indirilir, böylece depolar hangi uygulamalara sahip olduğunuzu öğrenmez. Depo ayrıntıları ve yıldızlar, her deponun bulunduğu siteye (GitHub, GitLab, Codeberg…) gider; eklediyseniz belirteciniz de onunla gider.</string>
+    <string name="about_license">Özgür yazılım: GPL-3.0-or-later. İzleme yok, reklam yok, Google hizmeti yok.</string>
+    <string name="about_source">Kaynak kodu</string>
+</resources>

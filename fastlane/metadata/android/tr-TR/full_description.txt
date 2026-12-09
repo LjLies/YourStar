@@ -1,0 +1,15 @@
+<p>YourStar telefonunuzda yüklü açık kaynaklı uygulamaları gözden geçirir; böylece depolarını GitHub, GitLab, Codeberg ve benzerlerinde yıldızlayabilirsiniz: onları yapanlara küçük bir teşekkür.</p>
+<p>Henüz yıldızlanmamış uygulamalar bir sırada bekler. Bir uygulamanın deposunu yıldızlamak için yıldızına dokunun (site onaylayınca dolu olur; kaldırmak için yeniden dokunun) ya da atlamak için uygulamayı kaydırıp kaldırın. Sitesinde zaten yıldızladığınız uygulamalar doğrudan Yıldızlı bölümüne gider. Her uygulama kendi filtresinde (Sırada, Yıldızlı, Atlananlar, Deposuz) kalır ve orada fikrinizi değiştirebilirsiniz.</p>
+<p><b>Depolar nereden geliyor</b></p>
+<ul>
+<li>F-Droid depoları: F-Droid, IzzyOnDroid ve projelerin kendi depolarından yaklaşık otuz tanesi; hepsi düzenlenebilir. Dizinleri her uygulamanın kaynak kodunun nerede olduğunu söyler.</li>
+<li>Obtainium: dışa aktarım dosyasını içe aktarın, GitHub, GitLab, Codeberg… üzerinden takip ettiği uygulamalar da gelsin.</li>
+<li>Paket adları: io.github.kullanici.uygulama çoğu zaman github.com/kullanici/uygulama olur, o depo varsa kullanılır.</li>
+<li>Elle: herhangi bir uygulamanın deposunu ekleyin veya değiştirin.</li>
+</ul>
+<p><b>Yıldızlama</b></p>
+<ul>
+<li>GitHub, GitLab (gitlab.com ve kendi kurulumlar, örn. KDE, GNOME) ve Forgejo/Gitea (Codeberg ve kendi kurulumlar) doğrudan yıldızlanır: oturum açarak (GitHub, gitlab.com) veya hesabınızın erişim belirteciyle.</li>
+<li>Başka yerlerde ya da belirteç olmadan yıldız, depoyu tarayıcıda açar; orada yıldızlarsınız.</li>
+</ul>
+<p>Belirteçler telefonda kalır, Android Keystore'daki bir anahtarla şifrelenir. İzleme yok, reklam yok, Google hizmeti yok.</p>

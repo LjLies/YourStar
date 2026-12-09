@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="back">Tillbaka</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Avbryt</string>
+    <string name="save">Spara</string>
+    <string name="remove">Ta bort</string>
+    <string name="undo">Ångra</string>
+    <string name="search">Sök</string>
+
+    <!-- Queue -->
+    <plurals name="queue_count">
+        <item quantity="one">%d app kvar</item>
+        <item quantity="other">%d appar kvar</item>
+    </plurals>
+    <string name="refresh">Leta efter appar igen</string>
+    <string name="settings">Inställningar</string>
+    <string name="star">Stjärnmärk</string>
+    <string name="star_in_browser">Stjärnmärk i webbläsaren</string>
+    <string name="star_in_browser_instead">Stjärnmärk i webbläsaren i stället</string>
+    <string name="skip">Hoppa över</string>
+    <string name="unstar">Ta bort stjärnmärkning</string>
+    <string name="requeue">Tillbaka till kön</string>
+    <string name="open_repo">Öppna kodförrådet</string>
+    <string name="open_app">Öppna appen</string>
+    <string name="donate_no_wallet">Ingen app här tar emot %1$s-betalningar: adressen har kopierats</string>
+    <string name="donate_from_repo">Enligt appens kodförråd</string>
+    <string name="donate_from_fdroid">Enligt F-Droid</string>
+    <string name="donate_title">Stöd %1$s</string>
+    <string name="donate">Donera</string>
+    <string name="tag_archived">Arkiverad</string>
+    <string name="origin_guess">Från paketnamnet</string>
+    <string name="origin_manual">Tillagd av dig</string>
+    <string name="origin_built_in">Inbyggd</string>
+    <string name="token_hint">Anslut ditt %1$s-konto för att stjärnmärka appar härifrån, utan att öppna webbläsaren.</string>
+    <string name="add_token">Anslut</string>
+    <string name="welcome_title">Stjärnmärk apparna du använder</string>
+    <string name="welcome_body">YourStar tar reda på vilka av dina appar som har öppen källkod och var koden finns. Sedan stjärnmärker du de du gillar, eller hoppar över dem.</string>
+    <string name="welcome_button">Visa mina appar</string>
+    <string name="done_title">Klart!</string>
+    <plurals name="done_starred">
+        <item quantity="one">%d app stjärnmärkt,</item>
+        <item quantity="other">%d appar stjärnmärkta,</item>
+    </plurals>
+    <plurals name="done_skipped">
+        <item quantity="one">%d överhoppad.</item>
+        <item quantity="other">%d överhoppade.</item>
+    </plurals>
+
+    <!-- Scanning -->
+    <string name="scan_installed">Tittar på de installerade apparna…</string>
+    <string name="scan_repos">Läser F-Droid-kodförråd (%1$d av %2$d)…</string>
+    <string name="scan_hosts">Kontrollerar webbplatser som lagrar kod…</string>
+    <string name="scan_guess">Letar efter kodförråd utifrån paketnamn (%1$d av %2$d)…</string>
+    <plurals name="scan_done">
+        <item quantity="one">%d app med ett kodförråd</item>
+        <item quantity="other">%d appar med kodförråd</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="scan_stars">Frågar vilka kodförråd du redan har stjärnmärkt…</string>
+    <string name="swipe_hint">Tryck på en stjärna för att stjärnmärka kodförrådet. Svep bort en app för att hoppa över den.</string>
+    <string name="dismiss">Stäng</string>
+    <string name="skipped_msg">%1$s hoppades över</string>
+    <string name="requeued_msg">%1$s är tillbaka i kön</string>
+    <string name="bad_url_msg">Det är ingen webbadress</string>
+    <string name="error_bad_token">%1$s avvisade token: kontrollera den under Konton</string>
+    <string name="error_no_permission_github">GitHub avvisade token. Stjärnmärkning kräver en klassisk token med behörigheten \"public_repo\": en fine-grained token kan bara stjärnmärka dina egna kodförråd.</string>
+    <string name="error_no_permission_gitea">Webbplatsen avvisade token: stjärnmärkning kräver att både \"user\" och \"repository\" är satta till \"Read and write\".</string>
+    <string name="error_no_permission_gitlab">GitLab avvisade token: stjärnmärkning kräver behörigheten \"api\".</string>
+    <string name="error_not_found">%1$s: kodförrådet hittades inte</string>
+    <string name="error_rate">%1$s: för många förfrågningar, försök igen senare</string>
+    <string name="error_network">Kan inte nå %1$s</string>
+    <string name="error_no_api">%1$s har inget sätt att stjärnmärka från en app</string>
+
+    <!-- All apps -->
+    <string name="filter_queue">Kö</string>
+    <string name="filter_starred">Stjärnmärkta</string>
+    <string name="filter_skipped">Överhoppade</string>
+    <string name="filter_no_repo">Inget kodförråd</string>
+    <string name="list_empty">Inget här.</string>
+    <string name="no_repo_explained">Ingen källa vet var de här appernas kod finns. Om någon har öppen källkod, lägg till dess kodförråd manuellt.</string>
+    <string name="not_installed">inte installerad</string>
+    <string name="installed_by">Installerad av %1$s</string>
+    <string name="no_repo">Inget känt kodförråd.</string>
+    <string name="found_in">Från %1$s</string>
+    <string name="status_queue">I kön</string>
+    <string name="status_starred">Stjärnmärkt</string>
+    <string name="status_starred_by_hand">Stjärnmärkt i webbläsaren</string>
+    <string name="status_skipped">Överhoppad</string>
+    <string name="no_api_explained">%1$s har ingen stjärnmärkning som appar kan använda: stjärnan öppnar kodförrådet i webbläsaren.</string>
+    <string name="search_github">Sök på GitHub</string>
+    <string name="add_repo_address">Lägg till kodförrådet</string>
+    <string name="edit_repo_address">Ändra kodförrådet</string>
+    <string name="repo_address">Kodförråd</string>
+    <string name="repo_address_help">Adressen till appens källkod, t.ex. på GitHub, GitLab eller Codeberg. Lämna tomt för att ta bort den.</string>
+
+    <!-- Settings -->
+    <string name="settings_starring">Stjärnmärkning</string>
+    <string name="accounts">Konton</string>
+    <string name="accounts_none">Inga konton anslutna ännu: stjärnor öppnar webbläsaren</string>
+    <string name="settings_finding">Hitta kodförråd</string>
+    <string name="fdroid_repos">F-Droid-kodförråd</string>
+    <string name="fdroid_repos_desc">%1$d av %2$d används</string>
+    <string name="obtainium_import">Importera från Obtainium</string>
+    <string name="obtainium_import_desc">I Obtainium: Importera/exportera → Exportera, välj sedan filen här</string>
+    <plurals name="obtainium_imported">
+        <item quantity="one">%d länk från Obtainium</item>
+        <item quantity="other">%d länkar från Obtainium</item>
+    </plurals>
+    <string name="obtainium_error">Det ser inte ut som en Obtainium-export</string>
+    <string name="guess">Gissa utifrån paketnamn</string>
+    <string name="guess_desc">io.github.anvandare.app är ofta github.com/anvandare/app: används om kodförrådet finns</string>
+    <string name="settings_metered">Index över mobildata</string>
+    <string name="metered_ask">Fråga först</string>
+    <string name="metered_allow">Ladda ner dem</string>
+    <string name="metered_wifi_only">Bara via Wi-Fi</string>
+    <string name="metered_title">Över mobildata</string>
+    <string name="metered_body">YourStar hittar kodförråd i F-Droids index, som är stora: cirka 25 MB, och laddas ner igen när de ändras (ofta varje dag). Ladda ner dem nu, eller vänta på Wi-Fi? Allt annat YourStar hämtar är litet.</string>
+    <string name="metered_remember">Kom ihåg mitt val</string>
+    <string name="metered_download">Ladda ner</string>
+    <string name="metered_wait">Vänta på Wi-Fi</string>
+    <string name="settings_general">Allmänt</string>
+    <string name="settings_language">Språk</string>
+    <string name="language_system">System</string>
+    <string name="settings_about_desc">Version, licens, källkod</string>
+
+    <!-- Accounts -->
+    <string name="accounts_intro">För att stjärnmärka via en webbplats API behöver YourStar åtkomst till ditt konto där: inloggning (GitHub) eller en åtkomsttoken. Den används bara för stjärnor.</string>
+    <string name="signed_in_as">%1$s</string>
+    <string name="no_token">inte ansluten</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d appar</item>
+    </plurals>
+    <string name="add_server">Lägg till en server</string>
+    <string name="add_server_help">En egen GitLab-, Forgejo- eller Gitea-installation: dess adress.</string>
+    <string name="forge_other">inget API</string>
+    <string name="which_forge">Vilken programvara kör den här servern?</string>
+    <string name="token">Token</string>
+    <string name="create_token">Skapa en token</string>
+    <string name="token_page_elsewhere">Eller, på en dator: %1$s</string>
+    <string name="token_help_github">Skapa en klassisk token med behörigheten \"public_repo\": sidan öppnas med den redan ikryssad. Fine-grained tokens fungerar inte för detta: GitHub låter dem bara stjärnmärka de kodförråd de fått åtkomst till, vilket bara kan vara dina egna, aldrig andras. En klassisk token med \"public_repo\" kan också ändra dina egna publika kodförråd, så ge den inte fler behörigheter än så.</string>
+    <string name="sign_out">Logga ut</string>
+    <string name="paste_token_instead">Klistra in en token i stället</string>
+    <string name="signed_in_explained">Inloggad som %1$s. YourStar förnyar åtkomsten själv; du kan återkalla den på webbplatsen, bland de program du har godkänt.</string>
+    <string name="sign_in_again">Inloggningen på %1$s har gått ut: logga in igen under Konton</string>
+    <string name="sign_in_failed">Inloggningen misslyckades: %1$s</string>
+    <string name="sign_in_phishing">Ange bara en kod som YourStar nyss har visat dig här: någon annans kod skulle ge den personen åtkomst.</string>
+    <string name="sign_in_waiting">Väntar på att du godkänner det på %1$s…</string>
+    <string name="sign_in_copy_open">Kopiera koden och öppna %1$s</string>
+    <string name="sign_in_elsewhere">Eller gå till %1$s på en annan enhet och ange koden där.</string>
+    <string name="sign_in_code_help">Ange den här koden på %1$s så att YourStar kan stjärnmärka kodförråd åt dig:</string>
+    <string name="sign_in_help">Logga in med ditt GitHub-konto: YourStar visar en kod, du godkänner den på github.com, och sedan är det klart. Den ber om behörigheten \"public_repo\", som GitHub kräver för stjärnmärkning; den tillåter också att dina egna publika kodförråd ändras, vilket YourStar aldrig gör.</string>
+    <string name="sign_in_help_gitlab">Logga in med ditt GitLab-konto: YourStar visar en kod, du godkänner den på gitlab.com, och sedan är det klart. GitLab kräver behörigheten \"api\" för stjärnmärkning, och den ger full åtkomst till ditt GitLab-konto; YourStar använder den bara för att stjärnmärka och ta bort stjärnmärkning.</string>
+    <string name="sign_in_with">Logga in med %1$s</string>
+    <string name="browser_sign_in_done">Godkänt. Gå tillbaka till YourStar för att slutföra inloggningen.</string>
+    <string name="browser_sign_in_back">Tillbaka till YourStar</string>
+    <string name="browser_sign_in_waiting">Godkänn YourStar i webbläsaren och kom sedan tillbaka hit…</string>
+    <string name="browser_sign_in_help">Eller logga in: enklare, men %1$s kan inte begränsa vad en inloggning tillåter, så YourStar, som bara stjärnmärker, skulle i teorin få full kontroll över ditt konto. Rekommenderas inte. Sker i den här telefonens webbläsare.</string>
+    <string name="browser_sign_in">Logga in via webbläsaren i stället</string>
+    <string name="token_fine_grained_warning">Det här är en fine-grained token: den kan bara stjärnmärka dina egna kodförråd. Använd en klassisk med \"public_repo\".</string>
+    <string name="token_help_gitlab">Skapa en personal access token med behörigheten \"api\" (GitLab har ingen snävare som kan stjärnmärka). Sidan öppnas med den redan vald.</string>
+    <string name="token_help_gitea">Under \"Generate new token\" sätter du både behörigheten \"user\" och \"repository\" till \"Read and write\", och låter de andra vara. YourStar kontrollerar att token kan stjärnmärka innan den sparas.</string>
+    <string name="token_storage">Token stannar på den här telefonen, krypterad med en nyckel i Android Keystore, och ingår inte i säkerhetskopior.</string>
+
+    <!-- F-Droid repositories -->
+    <string name="repos_intro">De F-Droid-kodförråd vars index anger var varje apps källkod finns. När två har samma app vinner det som ligger högre upp i listan.</string>
+    <string name="repos_add">Lägg till ett kodförråd</string>
+    <string name="repos_address">Adress</string>
+    <string name="repos_name">Namn (valfritt)</string>
+    <string name="repos_error">Kunde inte läsa det: %1$s</string>
+    <string name="repos_waiting_wifi">Inte nedladdat ännu: väntar på Wi-Fi</string>
+    <string name="repos_remove_confirm">Ta bort %1$s?</string>
+    <string name="repos_reset">Tillbaka till standardlistan</string>
+    <string name="repos_reset_confirm">Ersätta listan med standardlistan?</string>
+
+    <!-- About -->
+    <string name="about_title">Om</string>
+    <string name="about_body">Går igenom dina installerade appar med öppen källkod, så att du kan stjärnmärka deras kodförråd på GitHub, GitLab, Codeberg och liknande: ett litet tack till dem som gör dem.</string>
+    <string name="about_how_title">Var kodförråden kommer ifrån</string>
+    <string name="about_how">Indexen för F-Droid-kodförråd (F-Droid, IzzyOnDroid och projektens egna) anger varje apps källkod. Obtainiums export lägger till de appar den följer, och paketnamn som io.github.anvandare.app pekar på github.com/anvandare/app när det kodförrådet finns. Du kan också lägga till eller ändra vilken apps kodförråd som helst manuellt.</string>
+    <string name="about_privacy_title">Vad som lämnar telefonen</string>
+    <string name="about_privacy">F-Droids index laddas ner i sin helhet, så kodförråden får inte veta vilka appar du har. Uppgifter om kodförråd och stjärnor går till den webbplats där varje kodförråd finns (GitHub, GitLab, Codeberg…), med din token om du har lagt till en.</string>
+    <string name="about_license">Fri programvara: GPL-3.0-or-later. Ingen spårning, inga annonser, inga Google-tjänster.</string>
+    <string name="about_source">Källkod</string>
+</resources>

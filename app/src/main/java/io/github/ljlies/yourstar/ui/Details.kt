@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.yourstar.R
 import io.github.ljlies.yourstar.UiState
@@ -60,7 +61,7 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app.pkg, app.label, 56.dp)
                 Column(Modifier.padding(start = 16.dp)) {
-                    Text(app.label, style = MaterialTheme.typography.titleLarge)
+                    Text(app.label, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Content))
                     Text(app.pkg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -69,8 +70,8 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
                     if (link == null) {
                         Text(stringResource(R.string.no_repo), style = MaterialTheme.typography.bodyMedium)
                     } else {
-                        Text(link.display, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                        app.description?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                        Text(link.display, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content), color = MaterialTheme.colorScheme.primary)
+                        app.description?.let { Text(it, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content)) }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             app.stars?.let { Tag(formatCount(it), icon = { Icon(Icons.Rounded.Star, null, tint = sky.star, modifier = Modifier.size(13.dp)) }) }
                             originLabel(app.origin)?.let { Tag(if (app.origin?.kind == io.github.ljlies.yourstar.data.Origin.Kind.BUILT_IN) it else stringResource(R.string.found_in, it)) }
