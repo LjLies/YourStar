@@ -65,7 +65,7 @@
     <string name="bad_url_msg">Non è un indirizzo web</string>
     <string name="error_bad_token">%1$s ha rifiutato il token: controllalo in Account</string>
     <string name="error_no_permission">Il token per %1$s non può mettere stelle: vedi in Account il permesso che gli serve</string>
-    <string name="error_no_permission_github">GitHub ha rifiutato il token. Serve \"Repository access\" impostato su \"Public repositories\" (non solo i tuoi repository) e il permesso \"Starring\" su \"Read and write\": si cambiano entrambi nella pagina del token, senza crearne uno nuovo.</string>
+    <string name="error_no_permission_github">GitHub ha rifiutato il token. Serve il permesso \"Starring\" su \"Read and write\". Se c\'è già, il proprietario del repository potrebbe non accettare token fine-grained: lì funziona un token classico con lo scope \"public_repo\".</string>
     <string name="error_not_found">%1$s: repository non trovato</string>
     <string name="error_rate">%1$s: troppe richieste, riprova più tardi</string>
     <string name="error_network">Impossibile raggiungere %1$s</string>
@@ -130,7 +130,7 @@
     <string name="which_forge">Che software usa questo server?</string>
     <string name="token">Token</string>
     <string name="create_token">Crea un token</string>
-    <string name="token_help_github">Crea un token \"fine-grained\". Imposta \"Repository access\" su \"Public repositories\": con \"All repositories\" o \"Only select repositories\" arriva solo ai tuoi, e la stella ai repository altrui viene rifiutata. Poi in \"Permissions\", tra i permessi dell\'utente (account), aggiungi \"Starring\" impostato su \"Read and write\". Non serve altro. Va bene anche un token classico, con lo scope \"public_repo\", ma può fare molto più che mettere stelle.</string>
+    <string name="token_help_github">Crea un token \"fine-grained\" e in \"Permissions\" aggiungi \"Starring\" (permessi dell\'account) impostato su \"Read and write\": non serve altro, e l\'accesso ai repository può restare \"Public repositories\". Alcune organizzazioni però non accettano token fine-grained sui loro repository: se GitHub rifiuta la stella su quelli, usa un token classico con lo scope \"public_repo\" (funziona ovunque, ma può anche modificare i tuoi repository pubblici).</string>
     <string name="token_help_gitlab">Crea un personal access token con lo scope \"api\" (GitLab non ne ha uno più ristretto che possa mettere stelle). La pagina si apre con lo scope già selezionato.</string>
     <string name="token_help_gitea">In \"Generate new token\", imposta il permesso \"user\" su \"Read and write\" e lascia stare gli altri.</string>
     <string name="token_storage">Il token resta su questo telefono, cifrato con una chiave nel Keystore di Android, e non va nei backup.</string>

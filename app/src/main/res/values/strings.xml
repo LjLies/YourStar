@@ -63,7 +63,7 @@
     <string name="bad_url_msg">That isn\'t a web address</string>
     <string name="error_bad_token">%1$s refused the token: check it in Accounts</string>
     <string name="error_no_permission">The token for %1$s isn\'t allowed to star: see Accounts for the permission it needs</string>
-    <string name="error_no_permission_github">GitHub refused the token. It needs \"Repository access\" set to \"Public repositories\" (not only your own repositories) and the \"Starring\" permission set to \"Read and write\": both can be changed on the token\'s page, without making a new one.</string>
+    <string name="error_no_permission_github">GitHub refused the token. It needs the \"Starring\" permission set to \"Read and write\". If it has it, the repository\'s owner may not accept fine-grained tokens: a classic token with the \"public_repo\" scope works there.</string>
     <string name="error_not_found">%1$s: repository not found</string>
     <string name="error_rate">%1$s: too many requests, try again later</string>
     <string name="error_network">Can\'t reach %1$s</string>
@@ -126,7 +126,7 @@
     <string name="which_forge">Which software does this server run?</string>
     <string name="token">Token</string>
     <string name="create_token">Create a token</string>
-    <string name="token_help_github">Create a fine-grained token. Set \"Repository access\" to \"Public repositories\": with \"All repositories\" or \"Only select repositories\" it can only reach your own, and starring anyone else\'s is refused. Then under \"Permissions\", in the user (account) permissions, add \"Starring\" set to \"Read and write\". That\'s all it needs. A classic token works too, with the \"public_repo\" scope, but it can do much more than starring.</string>
+    <string name="token_help_github">Create a fine-grained token, and under \"Permissions\" add \"Starring\" (account permissions) set to \"Read and write\": that\'s all it needs, and repository access can stay at \"Public repositories\". Some organizations don\'t accept fine-grained tokens on their repositories, though: if GitHub refuses to star those, use a classic token with the \"public_repo\" scope (it works everywhere, but it can also change your own public repositories).</string>
     <string name="token_help_gitlab">Create a personal access token with the \"api\" scope (GitLab has no narrower one that can star). The page opens with it already selected.</string>
     <string name="token_help_gitea">Under \"Generate new token\", set the \"user\" permission to \"Read and write\" and leave the others alone.</string>
     <string name="token_storage">The token stays on this phone, encrypted with a key in the Android Keystore, and isn\'t backed up.</string>
