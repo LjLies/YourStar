@@ -32,6 +32,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -110,6 +111,13 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     val repos: StateFlow<List<FdroidRepo>> = _repos.asStateFlow()
 
     private val infoLoading = ConcurrentHashMap.newKeySet<String>()
+
+    /** Whether the app is on screen (from MainActivity): network calls that need it wait for it. */
+    private val foreground = MutableStateFlow(true)
+
+    fun setForeground(on: Boolean) {
+        foreground.value = on
+    }
     private val infoLimit = Semaphore(4)
 
     /** The app as it was before the last skip or move back to the queue, to undo it. */
@@ -535,8 +543,21 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             withContext(Dispatchers.Main) { open(pending.url) }
             val deadline = System.currentTimeMillis() + 10 * 60 * 1000L
             val job = coroutineContext[kotlinx.coroutines.Job]
-            val grant = signIn.await(pending, str(R.string.browser_sign_in_done)) {
+            val code = signIn.await(pending, str(R.string.browser_sign_in_done)) {
                 job?.isActive != false && System.currentTimeMillis() < deadline
+            }
+            // The browser is still in front: wait for the app to be back, where Android lets it
+            // reach the network, and try a few times while it settles
+            var grant: io.github.ljlies.yourstar.data.DeviceSignIn.Grant? = null
+            var attempt = 0
+            while (grant == null) {
+                foreground.first { it }
+                try {
+                    grant = signIn.exchange(pending, code)
+                } catch (e: IOException) {
+                    if (++attempt >= 5) throw e
+                    kotlinx.coroutines.delay(1500L * attempt)
+                }
             }
             val api = ForgeApi.of(forge)!!
             val user = api.whoAmI(host, grant.accessToken)

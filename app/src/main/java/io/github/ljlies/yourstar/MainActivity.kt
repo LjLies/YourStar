@@ -25,4 +25,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        vm.setForeground(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        vm.setForeground(false)
+    }
 }

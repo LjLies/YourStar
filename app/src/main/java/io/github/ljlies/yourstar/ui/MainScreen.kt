@@ -39,7 +39,14 @@ import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
-import androidx.compose.material.icons.rounded.VolunteerActivism
+import androidx.compose.material.icons.outlined.VolunteerActivism
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -339,8 +346,18 @@ fun AppCard(app: AppRecord, state: UiState, actions: AppActions, faded: Boolean 
             }
             if (link != null) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 StarButton(app, state, actions)
-                if (app.donations.isNotEmpty()) IconButton(onClick = { actions.donate(app) }) {
-                    Icon(Icons.Rounded.VolunteerActivism, stringResource(R.string.donate), tint = MaterialTheme.colorScheme.primary)
+                // Quiet next to the star; when found only after the card was shown (a lookup in
+                // the repository), it fades in instead of popping up
+                val hasDonations = app.donations.isNotEmpty()
+                val visible = remember(app.pkg) { MutableTransitionState(hasDonations) }
+                visible.targetState = hasDonations
+                AnimatedVisibility(visible, enter = fadeIn(tween(700)) + expandVertically(tween(400)), exit = fadeOut() + shrinkVertically()) {
+                    IconButton(onClick = { actions.donate(app) }, modifier = Modifier.padding(top = 2.dp).size(40.dp)) {
+                        Icon(
+                            Icons.Outlined.VolunteerActivism, stringResource(R.string.donate),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp),
+                        )
+                    }
                 }
             }
         }

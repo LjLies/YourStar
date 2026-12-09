@@ -150,7 +150,7 @@
     <string name="sign_in_help">Accedi con il tuo account GitHub: YourStar mostra un codice, lo approvi su github.com, ed è fatta. Chiede lo scope \"public_repo\", che GitHub richiede per le stelle; permette anche di modificare i tuoi repository pubblici, cosa che YourStar non fa mai.</string>
     <string name="sign_in_help_gitlab">Accedi con il tuo account GitLab: YourStar mostra un codice, lo approvi su gitlab.com, ed è fatta. GitLab richiede lo scope \"api\" per le stelle, e dà accesso completo al tuo account GitLab; YourStar lo usa solo per mettere e togliere stelle.</string>
     <string name="sign_in_with">Accedi con %1$s</string>
-    <string name="browser_sign_in_done">Accesso effettuato. Puoi tornare a YourStar.</string>
+    <string name="browser_sign_in_done">Quasi fatto: torna a YourStar per completare l\'accesso.</string>
     <string name="browser_sign_in_waiting">Approva YourStar nel browser, poi torna qui…</string>
     <string name="browser_sign_in_help">Oppure accedi: è più facile, ma l\'accesso di %1$s non ha permessi più ristretti di \"tutto\", quindi YourStar avrebbe il controllo completo del tuo account (lo usa solo per le stelle). Va fatto nel browser di questo telefono.</string>
     <string name="browser_sign_in">Accedi invece dal browser</string>

@@ -50,10 +50,12 @@ class LoopbackSignIn(
     }
 
     /**
-     * Waits for the browser to come back (blocking; [stillWanted] says when to give up), then
-     * trades the code for a token. [donePage] is the text the browser shows afterwards.
+     * Waits for the browser to come back (blocking; [stillWanted] says when to give up) and returns
+     * the code; [exchange] then trades it for a token. [donePage] is the text the browser shows.
+     * They're separate because the browser comes back while the app is still in the background,
+     * where Android may not let it reach the network yet.
      */
-    fun await(p: Pending, donePage: String, stillWanted: () -> Boolean): DeviceSignIn.Grant {
+    fun await(p: Pending, donePage: String, stillWanted: () -> Boolean): String {
         p.server.use { server ->
             server.soTimeout = 1000
             while (true) {
@@ -83,14 +85,22 @@ class LoopbackSignIn(
                 if ("code" !in params && "error" !in params) continue
                 if (params["state"] != p.state) throw IOException("state mismatch")
                 params["error"]?.let { throw IOException(it + (params["error_description"]?.let { d -> ": $d" } ?: "")) }
-                val j = OAuth.post(
-                    tokenUrl, "client_id" to clientId, "code" to params.getValue("code"), "grant_type" to "authorization_code",
-                    "redirect_uri" to p.redirectUri, "code_verifier" to p.verifier,
-                )
-                if (j.optString("error").isNotEmpty() || !j.has("access_token")) throw IOException(OAuth.describe(j))
-                return OAuth.grant(j)
+                return params.getValue("code")
             }
         }
+    }
+
+    /**
+     * Trades the code from [await] for a token. IOException: the site couldn't be reached (try
+     * again); [ForgeException]: it refused the code.
+     */
+    fun exchange(p: Pending, code: String): DeviceSignIn.Grant {
+        val j = OAuth.post(
+            tokenUrl, "client_id" to clientId, "code" to code, "grant_type" to "authorization_code",
+            "redirect_uri" to p.redirectUri, "code_verifier" to p.verifier,
+        )
+        if (j.optString("error").isNotEmpty() || !j.has("access_token")) throw ForgeException(ForgeException.Kind.BAD_TOKEN, OAuth.describe(j))
+        return OAuth.grant(j)
     }
 
     override fun refresh(refreshToken: String): DeviceSignIn.Grant = OAuth.refresh(tokenUrl, clientId, refreshToken)
