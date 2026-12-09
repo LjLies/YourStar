@@ -1,7 +1,7 @@
 # YourStar
 
-Goes through the open-source apps installed on your phone, so you can star their repositories on
-GitHub, GitLab, Codeberg and the like (Android, English and Italian).
+Goes through the open-source apps installed on your Android phone, so you can star their
+repositories on GitHub, GitLab, Codeberg and the like, or donate.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="The queue by day: each app with its repository and its star, one just starred and fading">
