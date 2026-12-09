@@ -1,0 +1,1 @@
+Codeberg sign-in opens over the app (a Custom Tab, with your browser's sign-in), and ends with a button back to YourStar, which finishes by itself once in front. The Donate button is quieter and fades in when found later.

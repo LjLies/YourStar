@@ -169,7 +169,7 @@ fun TokenDialog(
         error = null
         browserJob = scope.launch {
             try {
-                error = vm.browserSignIn(host, forge) { openUrl(context, it) }
+                error = vm.browserSignIn(host, forge) { openCustomTab(context, it) }
                 if (error == null) onConnected()
             } finally {
                 browserJob = null

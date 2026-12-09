@@ -20,13 +20,22 @@
         android:theme="@style/Theme.YourStar"
         tools:targetApi="33">
 
+        <!-- singleTask: coming back from a sign-in in a Custom Tab closes the tab -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The "Back to YourStar" button on the page a browser sign-in ends on -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="yourstar" android:host="signed-in" />
             </intent-filter>
         </activity>
 

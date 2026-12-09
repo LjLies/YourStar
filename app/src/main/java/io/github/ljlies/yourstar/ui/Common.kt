@@ -189,6 +189,22 @@ fun openUrl(context: Context, url: String) {
     }
 }
 
+/**
+ * Opens [url] as a Custom Tab: the user's browser, with its sign-ins, shown over the app. The
+ * session extra is what asks for that (the androidx.browser library only sets it); browsers
+ * without Custom Tabs ignore it and open the page as usual.
+ */
+fun openCustomTab(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, url.toUri()).putExtras(
+        android.os.Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) },
+    )
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, url, Toast.LENGTH_LONG).show()
+    }
+}
+
 /** Where a repository address came from, for the user. */
 @Composable
 fun originLabel(origin: Origin?): String? = when (origin?.kind) {

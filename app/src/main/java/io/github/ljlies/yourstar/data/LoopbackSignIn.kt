@@ -55,7 +55,7 @@ class LoopbackSignIn(
      * They're separate because the browser comes back while the app is still in the background,
      * where Android may not let it reach the network yet.
      */
-    fun await(p: Pending, donePage: String, stillWanted: () -> Boolean): String {
+    fun await(p: Pending, donePage: String, backButton: String, stillWanted: () -> Boolean): String {
         p.server.use { server ->
             server.soTimeout = 1000
             while (true) {
@@ -71,8 +71,15 @@ class LoopbackSignIn(
                     val query = line.split(' ').getOrNull(1)?.substringAfter('?', "").orEmpty()
                     val params = query.split('&').filter { '=' in it }
                         .associate { URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
+                    // The site only accepts http(s) redirects, so the way back to the app is a
+                    // link on this page: tapped, Android hands it to the app (and closes a Custom
+                    // Tab); tried at once too, which browsers may block without a tap
+                    fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;")
                     val html = "<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\">" +
-                        "<p style=\"font:1.2em sans-serif;margin:2em\">${donePage.replace("<", "&lt;")}</p>"
+                        "<body style=\"font:1.2em sans-serif;margin:2em;text-align:center\"><p>${esc(donePage)}</p>" +
+                        "<p><a href=\"$BACK\" style=\"display:inline-block;padding:.8em 1.6em;border-radius:2em;" +
+                        "background:#2B6597;color:#fff;text-decoration:none\">${esc(backButton)}</a></p>" +
+                        "<script>setTimeout(function(){location.href='$BACK'},400)</script></body>"
                     val body = html.toByteArray()
                     s.getOutputStream().apply {
                         write("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray())
@@ -109,6 +116,9 @@ class LoopbackSignIn(
     private fun b64url(b: ByteArray) = Base64.encodeToString(b, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
 
     companion object {
+        /** Opens the app again (MainActivity's intent filter). */
+        const val BACK = "yourstar://signed-in"
+
         fun forgejo(host: String, clientId: String) =
             LoopbackSignIn(clientId, "https://$host/login/oauth/authorize", "https://$host/login/oauth/access_token")
     }

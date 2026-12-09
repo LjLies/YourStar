@@ -40,7 +40,7 @@ class LoopbackSignInTest {
             page = browserReturns(p.server.localPort, "error=access_denied&state=${p.state}")
         }
         try {
-            signIn.await(p, "Done <here>") { true }
+            signIn.await(p, "Done <here>", "Back") { true }
             fail()
         } catch (e: IOException) {
             assertEquals("access_denied", e.message)
@@ -48,13 +48,14 @@ class LoopbackSignInTest {
         browser.join()
         assertTrue(page.startsWith("HTTP/1.1 200 OK"))
         assertTrue(page.contains("Done &lt;here>"))
+        assertTrue(page.contains("href=\"yourstar://signed-in\""))
     }
 
     @Test fun someoneElsesState() {
         val p = signIn.start()
         val browser = thread { browserReturns(p.server.localPort, "code=x&state=forged") }
         try {
-            signIn.await(p, "") { true }
+            signIn.await(p, "", "") { true }
             fail()
         } catch (e: IOException) {
             assertEquals("state mismatch", e.message)
@@ -66,7 +67,7 @@ class LoopbackSignInTest {
         val p = signIn.start()
         var asked = 0
         try {
-            signIn.await(p, "") { ++asked < 2 }
+            signIn.await(p, "", "") { ++asked < 2 }
             fail()
         } catch (e: IOException) {
             assertEquals("cancelled", e.message)

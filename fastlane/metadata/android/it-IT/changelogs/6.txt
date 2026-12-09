@@ -1,0 +1,1 @@
+L'accesso a Codeberg si apre sopra l'app (una Custom Tab, con l'accesso del tuo browser) e finisce con un pulsante per tornare a YourStar, che completa da sé una volta in primo piano. Il pulsante Dona è più discreto e compare sfumando quando viene trovato dopo.

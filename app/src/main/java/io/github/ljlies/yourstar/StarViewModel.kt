@@ -543,7 +543,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             withContext(Dispatchers.Main) { open(pending.url) }
             val deadline = System.currentTimeMillis() + 10 * 60 * 1000L
             val job = coroutineContext[kotlinx.coroutines.Job]
-            val code = signIn.await(pending, str(R.string.browser_sign_in_done)) {
+            val code = signIn.await(pending, str(R.string.browser_sign_in_done), str(R.string.browser_sign_in_back)) {
                 job?.isActive != false && System.currentTimeMillis() < deadline
             }
             // The browser is still in front: wait for the app to be back, where Android lets it

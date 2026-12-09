@@ -146,7 +146,8 @@
     <string name="sign_in_help">Sign in with your GitHub account: YourStar shows a code, you approve it on github.com, and that\'s it. It asks for the \"public_repo\" scope, which GitHub requires for starring; it also allows changing your own public repositories, which YourStar never does.</string>
     <string name="sign_in_help_gitlab">Sign in with your GitLab account: YourStar shows a code, you approve it on gitlab.com, and that\'s it. GitLab requires the \"api\" scope for starring, and it gives full access to your GitLab account; YourStar only ever uses it to star and unstar.</string>
     <string name="sign_in_with">Sign in with %1$s</string>
-    <string name="browser_sign_in_done">Almost done: go back to YourStar to finish signing in.</string>
+    <string name="browser_sign_in_done">Approved. Go back to YourStar to finish signing in.</string>
+    <string name="browser_sign_in_back">Back to YourStar</string>
     <string name="browser_sign_in_waiting">Approve YourStar in the browser, then come back here…</string>
     <string name="browser_sign_in_help">Or sign in: easier, but %1$s\'s sign-in has no permissions narrower than everything, so YourStar would get full control of your account (it only ever stars). It has to be done in this phone\'s browser.</string>
     <string name="browser_sign_in">Sign in through the browser instead</string>
