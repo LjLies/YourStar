@@ -117,7 +117,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         tokens.renew = { host, refreshToken ->
-            signIns[host]?.let { signIn ->
+            (signIns[host] ?: browserSignIns[host])?.let { signIn: io.github.ljlies.yourstar.data.TokenRenewer ->
                 try {
                     signIn.refresh(refreshToken).also { tokens.lastRenewOffline = false }
                 } catch (e: IOException) {
@@ -217,6 +217,10 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             results.mapNotNull { (r, idx) -> idx?.let { r.name to it.sources } },
             store.obtainium(),
             unavailable = results.filter { it.second == null }.map { it.first.name }.toSet(),
+            // Earlier repositories in the list win, as for source code
+            donations = buildMap {
+                for ((_, idx) in results.reversed()) idx?.donations?.let { putAll(it) }
+            },
         )
         replaceAll(apps)
 
@@ -327,6 +331,33 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             } catch (_: IOException) {
             } finally {
                 infoLoading.remove(pkg)
+            }
+        }
+    }
+
+    private val donationsLoading = ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Looks up the ways to donate in the app's repository, at most once a day, and only when no
+     * F-Droid repository lists some (those come with the index, already on the phone). Called as
+     * apps scroll into view, so only the apps seen are looked up.
+     */
+    fun loadDonations(pkg: String) {
+        val a = record(pkg) ?: return
+        if (a.fdroidDonations.isNotEmpty()) return
+        val link = _state.value.link(a)?.takeIf { it.forge != Forge.OTHER } ?: return
+        if (System.currentTimeMillis() - a.donationsAt < DAY) return
+        if (!donationsLoading.add(pkg)) return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                infoLimit.withPermit {
+                    val found = io.github.ljlies.yourstar.data.RepoFiles.donations(link)
+                    change(pkg) { it.copy(repoDonations = found, donationsAt = System.currentTimeMillis()) }
+                }
+            } catch (_: IOException) {
+                // Offline or the site's trouble: next time
+            } finally {
+                donationsLoading.remove(pkg)
             }
         }
     }
@@ -486,6 +517,39 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     fun canSignIn(host: String): Boolean = host in signIns
 
+    /** Sites with a browser sign-in only (no device flow): offered after the token, not instead of it. */
+    private val browserSignIns: Map<String, io.github.ljlies.yourstar.data.LoopbackSignIn> = buildMap {
+        BuildConfig.CODEBERG_CLIENT_ID.takeIf { it.isNotBlank() }?.let { put(CODEBERG, io.github.ljlies.yourstar.data.LoopbackSignIn.forgejo(CODEBERG, it)) }
+    }
+
+    fun canSignInInBrowser(host: String): Boolean = host in browserSignIns
+
+    /**
+     * Signing in through this phone's browser: [open] opens the site's page; this waits for the
+     * browser to come back to the app, then saves the token. Returns an error to show, or null.
+     */
+    suspend fun browserSignIn(host: String, forge: Forge, open: (String) -> Unit): String? = withContext(Dispatchers.IO) {
+        val signIn = browserSignIns.getValue(host)
+        try {
+            val pending = signIn.start()
+            withContext(Dispatchers.Main) { open(pending.url) }
+            val deadline = System.currentTimeMillis() + 10 * 60 * 1000L
+            val job = coroutineContext[kotlinx.coroutines.Job]
+            val grant = signIn.await(pending, str(R.string.browser_sign_in_done)) {
+                job?.isActive != false && System.currentTimeMillis() < deadline
+            }
+            val api = ForgeApi.of(forge)!!
+            val user = api.whoAmI(host, grant.accessToken)
+            api.checkCanStar(host, grant.accessToken, forge)
+            tokens.saveGrant(host, grant, user)
+            tokensChanged(host)
+            null
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            str(R.string.sign_in_failed, e.message ?: e.toString())
+        }
+    }
+
     /** Step 1 of signing in: the code the user approves on the site. */
     suspend fun signInCode(host: String): DeviceSignIn.DeviceCode = withContext(Dispatchers.IO) { signIns.getValue(host).requestCode() }
 
@@ -620,6 +684,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         const val GITHUB = "github.com"
         const val GITLAB = "gitlab.com"
+        const val CODEBERG = "codeberg.org"
         const val DAY = 24 * 60 * 60 * 1000L
     }
 }

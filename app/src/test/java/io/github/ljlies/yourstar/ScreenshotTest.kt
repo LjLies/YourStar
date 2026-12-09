@@ -47,6 +47,7 @@ class ScreenshotTest {
         AppRecord(
             "org.schabi.newpipe", "NewPipe", repoUrl = "https://github.com/TeamNewPipe/NewPipe", origin = fdroid,
             description = "A libre lightweight streaming front-end for Android.", stars = 36412,
+            fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe")),
         ),
         AppRecord(
             "com.fsck.k9", "K-9 Mail", repoUrl = "https://github.com/thunderbird/thunderbird-android", origin = fdroid,
@@ -155,5 +156,17 @@ class ScreenshotTest {
         }
         File(dir!!).mkdirs()
         File(dir, "icon.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun donate() = shoot("15_donate") {
+        io.github.ljlies.yourstar.ui.DonateSheet(
+            apps.first().copy(
+                fdroidDonations = listOf(
+                    io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe"),
+                    io.github.ljlies.yourstar.data.DonationLink("newpipe.net", "https://newpipe.net/donate/"),
+                    io.github.ljlies.yourstar.data.DonationLink("Bitcoin", "bitcoin:12SL5VgtjozKTXMgpX7w4MjKvvcFAHbTks"),
+                ),
+            ),
+        ) {}
     }
 }

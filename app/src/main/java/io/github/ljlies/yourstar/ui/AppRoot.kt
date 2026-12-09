@@ -51,6 +51,7 @@ fun AppRoot(vm: StarViewModel) {
     val state by vm.state.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     var filter by rememberSaveable { mutableStateOf(AppFilter.QUEUE) }
+    var donateFor by rememberSaveable { mutableStateOf<String?>(null) }
     // Each filter's scroll position, kept while other screens are open (Accounts, Settings…)
     val listStates = remember { HashMap<AppFilter, LazyListState>() }
     val undoLabel = stringResource(R.string.undo)
@@ -81,7 +82,8 @@ fun AppRoot(vm: StarViewModel) {
             toggleStar = { vm.toggleStar(it.pkg) },
             skip = { vm.skip(it.pkg) },
             open = { a -> vm.state.value.link(a)?.let { openUrl(context, it.webUrl) } },
-            loadInfo = { vm.loadInfo(it.pkg) },
+            loadInfo = { vm.loadInfo(it.pkg); vm.loadDonations(it.pkg) },
+            donate = { donateFor = it.pkg },
             requeue = { vm.requeue(it.pkg) },
             setRepo = { a, url -> vm.setRepo(a.pkg, url) },
             searchRepo = { a ->
@@ -116,6 +118,11 @@ fun AppRoot(vm: StarViewModel) {
             }
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(8.dp))
+    }
+
+    donateFor?.let { pkg ->
+        state.apps.firstOrNull { it.pkg == pkg }?.takeIf { it.donations.isNotEmpty() }
+            ?.let { DonateSheet(it) { donateFor = null } }
     }
 
     // A star tapped where no account is connected yet: that site's own sign-in or token dialog,

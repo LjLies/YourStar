@@ -21,13 +21,26 @@ data class RepoIndex(
     val version: String,
     /** packageName → source code URL. */
     val sources: Map<String, String>,
+    /** packageName → ways to donate, for the apps that list some. */
+    val donations: Map<String, List<DonationLink>> = emptyMap(),
 ) {
-    fun toJson(): JSONObject = JSONObject().put("name", name).put("version", version).put("sources", JSONObject(sources))
+    fun toJson(): JSONObject = JSONObject().put("format", FORMAT).put("name", name).put("version", version).put("sources", JSONObject(sources))
+        .put("donations", JSONObject().apply { donations.forEach { (k, v) -> put(k, DonationLink.listToJson(v)) } })
 
     companion object {
-        fun fromJson(j: JSONObject): RepoIndex {
+        /** Bumped when the cache holds more: an older cache is read again from the repository. */
+        const val FORMAT = 2
+
+        /** null for a cache in an older format. */
+        fun fromJson(j: JSONObject): RepoIndex? {
+            if (j.optInt("format") < FORMAT) return null
             val s = j.getJSONObject("sources")
-            return RepoIndex(j.optString("name").takeIf { it.isNotEmpty() && !j.isNull("name") }, j.getString("version"), s.keys().asSequence().associateWith { s.getString(it) })
+            val d = j.optJSONObject("donations") ?: JSONObject()
+            return RepoIndex(
+                j.optString("name").takeIf { it.isNotEmpty() && !j.isNull("name") }, j.getString("version"),
+                s.keys().asSequence().associateWith { s.getString(it) },
+                d.keys().asSequence().associateWith { DonationLink.listFromJson(d.optJSONArray(it)) },
+            )
         }
     }
 }
@@ -106,6 +119,7 @@ object FdroidIndex {
     /** Reads index-v2.json as a stream: the big index of f-droid.org is never held in memory. */
     fun parseV2(input: InputStream, version: String): RepoIndex {
         val sources = HashMap<String, String>()
+        val donations = HashMap<String, List<DonationLink>>()
         var name: String? = null
         JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { r ->
             r.beginObject()
@@ -123,11 +137,15 @@ object FdroidIndex {
                             r.beginObject()
                             while (r.hasNext()) {
                                 if (r.nextName() != "metadata") { r.skipValue(); continue }
+                                val d = DonationFields()
                                 r.beginObject()
                                 while (r.hasNext()) {
-                                    if (r.nextName() == "sourceCode") stringOrNull(r)?.let { if (it.isNotBlank()) sources[pkg] = it.trim() } else r.skipValue()
+                                    val key = r.nextName()
+                                    if (key == "sourceCode") stringOrNull(r)?.let { if (it.isNotBlank()) sources[pkg] = it.trim() }
+                                    else if (!d.read(key, r)) r.skipValue()
                                 }
                                 r.endObject()
+                                d.links().takeIf { it.isNotEmpty() }?.let { donations[pkg] = it }
                             }
                             r.endObject()
                         }
@@ -138,12 +156,13 @@ object FdroidIndex {
             }
             r.endObject()
         }
-        return RepoIndex(name, version, sources)
+        return RepoIndex(name, version, sources, donations)
     }
 
     /** Reads index-v1.json as a stream. */
     fun parseV1(input: InputStream, version: String): RepoIndex {
         val sources = HashMap<String, String>()
+        val donations = HashMap<String, List<DonationLink>>()
         var name: String? = null
         JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { r ->
             r.beginObject()
@@ -159,16 +178,18 @@ object FdroidIndex {
                         while (r.hasNext()) {
                             var pkg: String? = null
                             var source: String? = null
+                            val d = DonationFields()
                             r.beginObject()
                             while (r.hasNext()) {
-                                when (r.nextName()) {
+                                when (val key = r.nextName()) {
                                     "packageName" -> pkg = stringOrNull(r)
                                     "sourceCode" -> source = stringOrNull(r)
-                                    else -> r.skipValue()
+                                    else -> if (!d.read(key, r)) r.skipValue()
                                 }
                             }
                             r.endObject()
                             if (pkg != null && !source.isNullOrBlank()) sources[pkg] = source.trim()
+                            if (pkg != null) d.links().takeIf { it.isNotEmpty() }?.let { donations[pkg] = it }
                         }
                         r.endArray()
                     }
@@ -177,7 +198,37 @@ object FdroidIndex {
             }
             r.endObject()
         }
-        return RepoIndex(name, version, sources)
+        return RepoIndex(name, version, sources, donations)
+    }
+
+    /** The donation fields of an app's metadata, the same in both index versions ("donate" is a list in v2, a string in v1). */
+    private class DonationFields {
+        val donate = ArrayList<String>()
+        var liberapay: String? = null
+        var openCollective: String? = null
+        var bitcoin: String? = null
+        var litecoin: String? = null
+
+        /** Reads [key]'s value if it's one of these; false leaves it to the caller to skip. */
+        fun read(key: String, r: JsonReader): Boolean {
+            when (key) {
+                "donate" -> if (r.peek() == JsonToken.BEGIN_ARRAY) {
+                    r.beginArray()
+                    while (r.hasNext()) stringOrNull(r)?.let { donate += it }
+                    r.endArray()
+                } else {
+                    stringOrNull(r)?.let { donate += it }
+                }
+                "liberapay" -> liberapay = stringOrNull(r)
+                "openCollective" -> openCollective = stringOrNull(r)
+                "bitcoin" -> bitcoin = stringOrNull(r)
+                "litecoin" -> litecoin = stringOrNull(r)
+                else -> return false
+            }
+            return true
+        }
+
+        fun links() = Donations.fromFdroid(donate, liberapay, openCollective, bitcoin, litecoin)
     }
 
     private fun stringOrNull(r: JsonReader): String? =

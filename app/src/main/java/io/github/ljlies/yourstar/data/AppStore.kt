@@ -48,7 +48,15 @@ data class AppRecord(
     val archived: Boolean = false,
     val starredByMe: Boolean? = null,
     val infoAt: Long = 0,
+    /** Ways to donate listed by an F-Droid repository; when there are some, nothing else is looked up. */
+    val fdroidDonations: List<DonationLink> = emptyList(),
+    /** Ways to donate found in the repository (FUNDING.yml, funding.json), looked up at [donationsAt]. */
+    val repoDonations: List<DonationLink> = emptyList(),
+    val donationsAt: Long = 0,
 ) {
+    /** What the Donate button offers. */
+    val donations: List<DonationLink> get() = fdroidDonations.ifEmpty { repoDonations }
+
     fun toJson(): JSONObject = JSONObject().apply {
         put("pkg", pkg); put("label", label); put("installed", installed)
         installer?.let { put("installer", it) }
@@ -60,6 +68,9 @@ data class AppRecord(
         put("archived", archived)
         starredByMe?.let { put("starredByMe", it) }
         put("infoAt", infoAt)
+        if (fdroidDonations.isNotEmpty()) put("fdroidDonations", DonationLink.listToJson(fdroidDonations))
+        if (repoDonations.isNotEmpty()) put("repoDonations", DonationLink.listToJson(repoDonations))
+        put("donationsAt", donationsAt)
     }
 
     companion object {
@@ -79,6 +90,9 @@ data class AppRecord(
             archived = j.optBoolean("archived"),
             starredByMe = if (j.has("starredByMe")) j.optBoolean("starredByMe") else null,
             infoAt = j.optLong("infoAt"),
+            fdroidDonations = DonationLink.listFromJson(j.optJSONArray("fdroidDonations")),
+            repoDonations = DonationLink.listFromJson(j.optJSONArray("repoDonations")),
+            donationsAt = j.optLong("donationsAt"),
         )
     }
 }
@@ -129,6 +143,7 @@ object Matcher {
         indexes: List<Pair<String, Map<String, String>>>,
         obtainium: Map<String, String>,
         unavailable: Set<String> = emptySet(),
+        donations: Map<String, List<DonationLink>> = emptyMap(),
     ): List<AppRecord> {
         val old = existing.associateBy { it.pkg }
         val out = LinkedHashMap<String, AppRecord>()
@@ -147,7 +162,11 @@ object Matcher {
                 rec?.origin?.kind == Origin.Kind.GUESS -> base
                 rec?.origin?.kind == Origin.Kind.FDROID && rec.origin.detail in unavailable -> base
                 else -> base.copy(repoUrl = null, origin = null)
-            }.copy(label = app.label, installed = true, installer = app.installer)
+            }.copy(
+                label = app.label, installed = true, installer = app.installer,
+                // Kept from before when the repository listing them couldn't be read this time
+                fdroidDonations = donations[app.pkg] ?: if (unavailable.isEmpty()) emptyList() else base.fdroidDonations,
+            )
             if (app.system && updated.repoUrl == null) continue
             out[app.pkg] = updated
         }

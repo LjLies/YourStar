@@ -28,8 +28,8 @@ android {
         applicationId = "io.github.ljlies.yourstar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.1.0-beta4"
+        versionCode = 5
+        versionName = "0.1.0-beta5"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/YourStar\"")
         // The GitHub OAuth app that "Sign in with GitHub" uses (device flow; public, not a secret).
         // A fork can register its own OAuth app and put its client ID here, or leave it empty to
@@ -38,6 +38,9 @@ android {
         // Likewise for gitlab.com (an application that isn't confidential, with the device
         // authorization grant and the api scope)
         buildConfigField("String", "GITLAB_CLIENT_ID", "\"cdad22f058467c6c031998cc4ff3e9839f0fa6e77d9d17aee0c77e6c66b58272\"")
+        // And for codeberg.org: a public (not confidential) OAuth2 application, redirect URI
+        // http://127.0.0.1/ (browser sign-in with PKCE; Forgejo has no device flow)
+        buildConfigField("String", "CODEBERG_CLIENT_ID", "\"6854d51f-294f-4ace-8fc0-0f34b5de317e\"")
     }
 
     androidResources {

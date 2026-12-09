@@ -54,7 +54,7 @@ first, with a button to search GitHub for the package name.
 |---|---|---|
 | GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
 | GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`), or a pasted personal access token with `api` (no narrower scope can star; both give full access to the account). Other GitLab servers: pasted tokens |
-| Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | `user`: Read and write |
+| Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | A token with `user` *and* `repository`: Read and write. On codeberg.org, also **sign in through the browser** (OAuth with PKCE, a public application: no secret), offered second because Forgejo's OAuth tokens have no scopes, so it grants the whole account |
 | Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
 
 Hosts that aren't in the built-in lists are recognised by asking their API (`/api/v1/version`
@@ -72,6 +72,22 @@ message), and stays until it's dismissed.
 The same APIs give each repository's description, its stars, whether it's archived, and (with a
 token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
 per app.
+
+### Donations
+
+An app's card shows a **Donate** button when there's a way to support it:
+
+1. what its F-Droid repository lists (`donate`, `liberapay`, `openCollective`, `bitcoin`,
+   `litecoin`), from the index already on the phone; when there's some, nothing else is looked up;
+2. otherwise, the repository's own `FUNDING.yml` (GitHub's Sponsor button file, looked for where
+   GitHub looks: `.github/`, the root, `docs/`, then the owner's `.github` repository) and
+   `funding.json` ([fundingjson.org](https://fundingjson.org/)), read as files from the default
+   branch without a token. Only for apps as they scroll into view, at most once a day each.
+
+Pages open in the browser; Bitcoin and Litecoin addresses open as `bitcoin:`/`litecoin:` links, so
+an installed wallet app takes them (as in F-Droid), or are copied when there's none. The web
+addresses of the FUNDING.yml platforms are the ones GitHub links to, as collected by
+[git-pkgs/forge](https://github.com/git-pkgs/forge)'s funding package.
 
 ### Signing in to GitHub and gitlab.com
 
@@ -94,6 +110,16 @@ a token able to star would; YourStar only stars and unstars with it. Other GitLa
 need their own application, so they take pasted tokens. Forgejo/Gitea (Codeberg) has no device
 flow, and its OAuth tokens have no scopes (full control of the account), so it takes pasted tokens
 too.
+
+**codeberg.org** has no device flow, so its sign-in goes through the phone's browser: a public
+OAuth2 application (`CODEBERG_CLIENT_ID`, redirect URI `http://127.0.0.1/`) with PKCE, and the
+site sends the browser back to `http://127.0.0.1:PORT/`, which YourStar listens on for that moment
+(that address never leaves the phone). Forgejo's OAuth tokens have no scopes, so this grants full
+control of the account: the token is offered first, and this as the alternative. Tokens last an
+hour and are renewed without a secret.
+
+Every token, and every sign-in, is checked before it's saved, without starring anything new: the
+app stars again a repository the account starred already, which changes nothing.
 
 A fork can register its own OAuth app (GitHub → Settings → Developer settings → OAuth Apps, with
 *Enable Device Flow*) and put its client ID in `GITHUB_CLIENT_ID` (likewise `GITLAB_CLIENT_ID`), or leave it

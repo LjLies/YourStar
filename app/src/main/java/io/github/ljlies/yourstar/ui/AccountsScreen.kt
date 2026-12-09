@@ -161,6 +161,21 @@ fun TokenDialog(
     var pasting by remember { mutableStateOf(!signIn || (hadToken && !vm.signedIn(host))) }
     var code by remember { mutableStateOf<DeviceSignIn.DeviceCode?>(null) }
     var signInJob by remember { mutableStateOf<Job?>(null) }
+    // The browser sign-in (Codeberg): second to the token, since it grants the whole account
+    val browserSignIn = !signIn && vm.canSignInInBrowser(host)
+    var browserJob by remember { mutableStateOf<Job?>(null) }
+
+    fun startBrowserSignIn() {
+        error = null
+        browserJob = scope.launch {
+            try {
+                error = vm.browserSignIn(host, forge) { openUrl(context, it) }
+                if (error == null) onConnected()
+            } finally {
+                browserJob = null
+            }
+        }
+    }
 
     fun startSignIn() {
         error = null
@@ -276,6 +291,20 @@ fun TokenDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(stringResource(R.string.token_storage), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (browserSignIn) {
+                    if (browserJob != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Text(stringResource(R.string.browser_sign_in_waiting), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 10.dp))
+                        }
+                    } else {
+                        Text(
+                            stringResource(R.string.browser_sign_in_help, host), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp),
+                        )
+                        OutlinedButton(onClick = { startBrowserSignIn() }) { Text(stringResource(R.string.browser_sign_in)) }
+                    }
+                }
             }
             if (onBrowserInstead != null && code == null && signInJob == null && !saving) {
                 TextButton(onClick = onBrowserInstead) { Text(stringResource(R.string.star_in_browser_instead)) }
@@ -286,6 +315,7 @@ fun TokenDialog(
             when {
                 saving -> CircularProgressIndicator(Modifier.size(24.dp))
                 signInJob != null -> TextButton(onClick = { signInJob?.cancel() }) { Text(stringResource(R.string.cancel)) }
+                browserJob != null -> TextButton(onClick = { browserJob?.cancel() }) { Text(stringResource(R.string.cancel)) }
                 forge != Forge.OTHER && pasting -> TextButton(onClick = {
                     saving = true
                     scope.launch {
@@ -297,7 +327,7 @@ fun TokenDialog(
             }
         },
         dismissButton = {
-            if (signInJob == null) {
+            if (signInJob == null && browserJob == null) {
                 if (hadToken && !saving) TextButton(onClick = {
                     scope.launch { vm.saveToken(host, forge, ""); onDismiss() }
                 }) { Text(stringResource(if (vm.signedIn(host)) R.string.sign_out else R.string.remove)) }

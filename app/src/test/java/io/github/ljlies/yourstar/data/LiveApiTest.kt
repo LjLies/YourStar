@@ -77,4 +77,14 @@ class LiveApiTest {
         assertEquals(Forge.GITLAB, ForgeDetector.detect("gitlab.gnome.org"))
         assertEquals(Forge.OTHER, ForgeDetector.detect("f-droid.org"))
     }
+
+    @Test fun fundingFiles() {
+        // NewPipe keeps .github/FUNDING.yml on GitHub; Forgejo and F-Droid's client have none, which reads as nothing
+        val newPipe = RepoFiles.donations(RepoLink.parse("https://github.com/TeamNewPipe/NewPipe")!!)
+        assertTrue(newPipe.any { it.url == "https://liberapay.com/TeamNewPipe" })
+        println("Codeberg forgejo/forgejo: " + RepoFiles.donations(RepoLink.parse("https://codeberg.org/forgejo/forgejo")!!))
+        println("GitLab fdroid/fdroidclient: " + RepoFiles.donations(RepoLink.parse("https://gitlab.com/fdroid/fdroidclient")!!))
+        assertTrue(RepoFiles.read(RepoLink.parse("https://codeberg.org/forgejo/forgejo")!!, "README.md")!!.isNotEmpty())
+        assertTrue(RepoFiles.read(RepoLink.parse("https://gitlab.com/fdroid/fdroidclient")!!, "README.md")!!.isNotEmpty())
+    }
 }

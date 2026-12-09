@@ -5,7 +5,6 @@ package io.github.ljlies.yourstar.data
 
 import org.json.JSONObject
 import java.io.IOException
-import java.net.URLEncoder
 
 /**
  * Signing in with the OAuth device flow: the app shows a code, the user approves it on the site,
@@ -26,7 +25,7 @@ class DeviceSignIn(
     private val codeUrl: String,
     private val tokenUrl: String,
     private val scope: String,
-) {
+) : TokenRenewer {
     /** [openUri] is the page to open: with the code already filled in, where the site offers one. */
     data class DeviceCode(val deviceCode: String, val userCode: String, val verificationUri: String, val expiresIn: Int, val interval: Int, val openUri: String = verificationUri)
 
@@ -72,30 +71,11 @@ class DeviceSignIn(
         else -> Poll.Failed(describe(j))
     }
 
-    /** A new token from a refresh token; throws when GitHub refuses (the user has to sign in again). */
-    fun refresh(refreshToken: String): Grant {
-        val j = post(tokenUrl, "client_id" to clientId, "grant_type" to "refresh_token", "refresh_token" to refreshToken)
-        if (j.optString("error").isNotEmpty() || !j.has("access_token")) throw ForgeException(ForgeException.Kind.BAD_TOKEN, describe(j))
-        return grant(j)
-    }
+    override fun refresh(refreshToken: String): Grant = OAuth.refresh(tokenUrl, clientId, refreshToken)
 
-    private fun grant(j: JSONObject, now: Long = System.currentTimeMillis()): Grant {
-        return Grant(
-            accessToken = j.getString("access_token"),
-            refreshToken = j.optString("refresh_token").takeIf { it.isNotEmpty() },
-            expiresAt = if (j.has("expires_in")) now + j.getLong("expires_in") * 1000 else null,
-            refreshExpiresAt = if (j.has("refresh_token_expires_in")) now + j.getLong("refresh_token_expires_in") * 1000 else null,
-        )
-    }
-
-    private fun describe(j: JSONObject) = j.optString("error") + j.optString("error_description").let { if (it.isNotEmpty()) ": $it" else "" }
-
-    /** GitHub's OAuth endpoints take a form and, asked for JSON, answer JSON even for errors. */
-    private fun post(url: String, vararg params: Pair<String, String>): JSONObject {
-        val body = params.joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8") }
-        val r = Http.post(url, body, mapOf("Accept" to "application/json", "Content-Type" to "application/x-www-form-urlencoded"))
-        return runCatching { JSONObject(r.body) }.getOrElse { throw Http.StatusException(r.code, "$url: HTTP ${r.code}") }
-    }
+    private fun grant(j: JSONObject, now: Long) = OAuth.grant(j, now)
+    private fun describe(j: JSONObject) = OAuth.describe(j)
+    private fun post(url: String, vararg params: Pair<String, String>) = OAuth.post(url, *params)
 
     companion object {
         fun gitHub(clientId: String) = DeviceSignIn(

@@ -25,6 +25,11 @@
     <string name="unstar">Unstar</string>
     <string name="requeue">Back to the queue</string>
     <string name="open_repo">Open the repository</string>
+    <string name="donate_no_wallet">No app here takes %1$s payments: address copied</string>
+    <string name="donate_from_repo">As listed in the app\'s repository</string>
+    <string name="donate_from_fdroid">As listed in F-Droid</string>
+    <string name="donate_title">Support %1$s</string>
+    <string name="donate">Donate</string>
     <string name="tag_archived">Archived</string>
     <string name="origin_guess">From the package name</string>
     <string name="origin_manual">Added by you</string>
@@ -141,6 +146,10 @@
     <string name="sign_in_help">Sign in with your GitHub account: YourStar shows a code, you approve it on github.com, and that\'s it. It asks for the \"public_repo\" scope, which GitHub requires for starring; it also allows changing your own public repositories, which YourStar never does.</string>
     <string name="sign_in_help_gitlab">Sign in with your GitLab account: YourStar shows a code, you approve it on gitlab.com, and that\'s it. GitLab requires the \"api\" scope for starring, and it gives full access to your GitLab account; YourStar only ever uses it to star and unstar.</string>
     <string name="sign_in_with">Sign in with %1$s</string>
+    <string name="browser_sign_in_done">Signed in. You can go back to YourStar.</string>
+    <string name="browser_sign_in_waiting">Approve YourStar in the browser, then come back here…</string>
+    <string name="browser_sign_in_help">Or sign in: easier, but %1$s\'s sign-in has no permissions narrower than everything, so YourStar would get full control of your account (it only ever stars). It has to be done in this phone\'s browser.</string>
+    <string name="browser_sign_in">Sign in through the browser instead</string>
     <string name="token_fine_grained_warning">This is a fine-grained token: it can only star your own repositories. Use a classic one with \"public_repo\".</string>
     <string name="token_help_gitlab">Create a personal access token with the \"api\" scope (GitLab has no narrower one that can star). The page opens with it already selected.</string>
     <string name="token_help_gitea">Under \"Generate new token\", set both the \"user\" and the \"repository\" permissions to \"Read and write\", and leave the others alone. YourStar checks that the token can star before saving it.</string>

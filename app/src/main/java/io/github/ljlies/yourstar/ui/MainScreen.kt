@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
+import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -99,6 +100,8 @@ class AppActions(
     val loadInfo: (AppRecord) -> Unit = {},
     val setRepo: (AppRecord, String) -> Unit = { _, _ -> },
     val searchRepo: (AppRecord) -> Unit = {},
+    /** Shows the ways to support the app. */
+    val donate: (AppRecord) -> Unit = {},
 )
 
 enum class AppFilter { QUEUE, STARRED, SKIPPED, NO_REPO }
@@ -334,7 +337,12 @@ fun AppCard(app: AppRecord, state: UiState, actions: AppActions, faded: Boolean 
                     if (app.archived) Tag(stringResource(R.string.tag_archived), icon = { Icon(Icons.Rounded.Archive, null, modifier = Modifier.size(13.dp)) })
                 }
             }
-            if (link != null) StarButton(app, state, actions)
+            if (link != null) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                StarButton(app, state, actions)
+                if (app.donations.isNotEmpty()) IconButton(onClick = { actions.donate(app) }) {
+                    Icon(Icons.Rounded.VolunteerActivism, stringResource(R.string.donate), tint = MaterialTheme.colorScheme.primary)
+                }
+            }
         }
     }
 }

@@ -1,0 +1,1 @@
+Donate: where an app lists ways to support it (in F-Droid, or its repository's FUNDING.yml or funding.json), a button offers them; Bitcoin and Litecoin addresses open in a wallet app. Codeberg: besides a token, sign in through the browser (it grants the whole account, as the app says).

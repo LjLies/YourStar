@@ -1,0 +1,1 @@
+Dona: dove un'app indica come sostenerla (in F-Droid, o nel FUNDING.yml o funding.json del suo repository), un pulsante lo propone; gli indirizzi Bitcoin e Litecoin si aprono in un'app wallet. Codeberg: oltre al token, accesso dal browser (dà accesso all'intero account, come l'app spiega).

@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
+import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -98,6 +99,11 @@ fun AppDetailsSheet(app: AppRecord, state: UiState, actions: AppActions, onDismi
                         onClick = { actions.requeue(app); onDismiss() },
                         label = { Text(stringResource(R.string.requeue)) },
                         leadingIcon = { Icon(Icons.Rounded.Replay, null) },
+                    )
+                    if (app.donations.isNotEmpty()) AssistChip(
+                        onClick = { actions.donate(app) },
+                        label = { Text(stringResource(R.string.donate)) },
+                        leadingIcon = { Icon(Icons.Rounded.VolunteerActivism, null) },
                     )
                     AssistChip(
                         onClick = { actions.open(app) },
