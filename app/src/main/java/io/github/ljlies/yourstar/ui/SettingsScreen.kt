@@ -65,7 +65,7 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
             }
 
             SectionTitle(stringResource(R.string.settings_general))
-            Row2(stringResource(R.string.settings_language), languageName(AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2))) { dialog = "language" }
+            Row2(stringResource(R.string.settings_language), languageName(currentLanguage())) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onClick = onAbout)
         }
     }
@@ -77,8 +77,7 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
             metered, { stringResource(meteredLabel(it)) },
         ) { metered = it; s.meteredIndexes = it; dialog = null }
         "language" -> {
-            val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
-            ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), current, { languageName(it) }) {
+            ChoiceDialog(stringResource(R.string.settings_language), listOf("") + LANGUAGES.keys, currentLanguage(), { languageName(it) }) {
                 dialog = null
                 AppCompatDelegate.setApplicationLocales(
                     if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it),
@@ -88,12 +87,38 @@ fun SettingsScreen(vm: StarViewModel, onBack: () -> Unit, onAccounts: () -> Unit
     }
 }
 
-@Composable
-private fun languageName(tag: String): String = when (tag) {
-    "en" -> "English"
-    "it" -> "Italiano"
-    else -> stringResource(R.string.language_system)
+/** The app's languages, each by its own name; keep in step with locales_config.xml and localeFilters. */
+private val LANGUAGES = linkedMapOf(
+    "en" to "English",
+    "it" to "Italiano",
+    "de" to "Deutsch",
+    "fr" to "Français",
+    "es" to "Español",
+    "pt-BR" to "Português (Brasil)",
+    "ru" to "Русский",
+    "pl" to "Polski",
+    "nl" to "Nederlands",
+    "uk" to "Українська",
+    "cs" to "Čeština",
+    "sv" to "Svenska",
+    "tr" to "Türkçe",
+    "ca" to "Català",
+    "zh-CN" to "简体中文",
+    "ja" to "日本語",
+    "ko" to "한국어",
+    "ar" to "العربية",
+    "fa" to "فارسی",
+)
+
+/** The language chosen in the app ("" for the system's), as one of [LANGUAGES]' tags. */
+private fun currentLanguage(): String {
+    val l = AppCompatDelegate.getApplicationLocales()[0] ?: return ""
+    val tag = l.toLanguageTag()
+    return LANGUAGES.keys.firstOrNull { it.equals(tag, true) } ?: LANGUAGES.keys.firstOrNull { it == l.language } ?: ""
 }
+
+@Composable
+private fun languageName(tag: String): String = LANGUAGES[tag] ?: stringResource(R.string.language_system)
 
 private fun meteredLabel(v: Int): Int = when (v) {
     io.github.ljlies.yourstar.Settings.METERED_ALLOW -> R.string.metered_allow

@@ -44,7 +44,8 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en", "it")
+        // Keep in step with res/xml/locales_config.xml and the language list in SettingsScreen
+        localeFilters += listOf("en", "it", "de", "fr", "es", "pt-rBR", "ru", "pl", "nl", "uk", "cs", "sv", "tr", "ca", "zh-rCN", "ja", "ko", "ar", "fa")
     }
 
     signingConfigs {
