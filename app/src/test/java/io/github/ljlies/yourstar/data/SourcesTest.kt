@@ -154,4 +154,17 @@ class SourcesTest {
         // Sites with no API never get one
         assertNull(s.copy(apps = (0 until 10).map { app(it, "git.sr.ht") }).tokenSuggestion(emptySet()))
     }
+
+    @Test fun newDefaultReposJoinOldLists() {
+        val archive = "https://f-droid.org/archive"
+        val old = FdroidRepo.DEFAULTS.filter { it.address != archive }
+        // An install from before: the archive goes in right after IzzyOnDroid
+        val added = FdroidRepoStore.addNewDefaults(old, FdroidRepoStore.FIRST_DEFAULTS)
+        assertEquals(FdroidRepo.DEFAULTS.map { it.address }, added.map { it.address })
+        // IzzyOnDroid removed: after F-Droid, still not before it
+        val noIzzy = old.filter { "izzysoft" !in it.address }
+        assertEquals(listOf("https://f-droid.org/repo", archive), FdroidRepoStore.addNewDefaults(noIzzy, FdroidRepoStore.FIRST_DEFAULTS).take(2).map { it.address })
+        // Offered and removed: stays removed
+        assertEquals(old, FdroidRepoStore.addNewDefaults(old, FdroidRepo.DEFAULTS.map { it.address }.toSet()))
+    }
 }
