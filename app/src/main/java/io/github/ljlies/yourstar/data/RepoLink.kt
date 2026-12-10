@@ -5,6 +5,7 @@ package io.github.ljlies.yourstar.data
 
 import java.net.URI
 
+// Test change: this comment line is here only to test pull requests.
 /** The kinds of code hosting whose API can star a repository. */
 enum class Forge {
     GITHUB,
