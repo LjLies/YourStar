@@ -141,7 +141,7 @@ object NewApps {
         val text = context.getString(R.string.new_app_text, date, link.display)
         // Expanded, it reads like the app's card: what it is, its stars and where it was found
         val facts = listOfNotNull(a.stars?.let { "★ " + formatCount(it) }, origin(context, a)).joinToString(" · ")
-        val card = listOfNotNull(a.description, facts.ifEmpty { null }, text).joinToString("\n")
+        val card = listOfNotNull(a.description?.let { shorten(it) }, facts.ifEmpty { null }, text).joinToString("\n")
         // Starred right here when the site has a token; otherwise the app's star button knows what to do
         val star = if (state.canStar(a) && state.hasToken(a)) broadcast(context, ACTION_STAR, a.pkg) else openApp(context, a.pkg)
         val n = base(context, a)
@@ -154,6 +154,19 @@ object NewApps {
             .addAction(0, context.getString(R.string.later), broadcast(context, ACTION_LATER, a.pkg))
         post(context, a.pkg, n)
     }
+
+    /**
+     * An expanded notification shows ten lines or so: a long description gets about three, so
+     * the rest still shows (the whole of it is on the app's card, a tap away).
+     */
+    fun shorten(text: String, max: Int = DESCRIPTION_MAX): String {
+        val t = text.trim()
+        if (t.length <= max) return t
+        val cut = t.lastIndexOf(' ', max).takeIf { it > max / 2 } ?: max
+        return t.substring(0, cut).trimEnd(' ', ',', ';', ':', '.', '-', '–') + "…"
+    }
+
+    private const val DESCRIPTION_MAX = 130
 
     private fun origin(context: Context, a: AppRecord): String? = when (a.origin?.kind) {
         Origin.Kind.FDROID -> a.origin.detail ?: "F-Droid"

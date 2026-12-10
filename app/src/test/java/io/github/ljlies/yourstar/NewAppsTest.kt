@@ -42,6 +42,13 @@ class NewAppsTest {
         assertFalse("uninstalled", due(app.copy(installed = false)))
     }
 
+    @Test fun longDescriptionsShortened() {
+        val inure = "An elegant and beautiful premium Android app manager with Root and Shizuku support, a built-in terminal, analytics, virustotal, debloat, stats and various other features"
+        val short = NewApps.shorten(inure)
+        assertTrue(short, short.length <= 131 && short.endsWith("…") && inure.startsWith(short.dropLast(1)))
+        assertEquals("Short one.", NewApps.shorten("Short one."))
+    }
+
     @Test fun theNotification() {
         val ctx = RuntimeEnvironment.getApplication()
         val a = app.copy(description = "A thing.", stars = 1891, origin = io.github.ljlies.yourstar.data.Origin(io.github.ljlies.yourstar.data.Origin.Kind.FDROID, "F-Droid"), fdroidDonations = listOf(DonationLink("Liberapay", "https://liberapay.com/x")))
