@@ -29,6 +29,11 @@ class Settings(context: Context) {
         get() = prefs.getInt("metered_indexes", METERED_ASK)
         set(v) = prefs.edit { putInt("metered_indexes", v) }
 
+    /** How the lists are sorted: a [SortOrder] name. */
+    var sortOrder: SortOrder
+        get() = runCatching { SortOrder.valueOf(prefs.getString("sort_order", null)!!) }.getOrDefault(SortOrder.FEWEST_STARS)
+        set(v) = prefs.edit { putString("sort_order", v.name) }
+
     var lastScan: Long
         get() = prefs.getLong("last_scan", 0)
         set(v) = prefs.edit { putLong("last_scan", v) }

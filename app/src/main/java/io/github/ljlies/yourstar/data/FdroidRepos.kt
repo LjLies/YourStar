@@ -33,6 +33,8 @@ data class FdroidRepo(
         val DEFAULTS = listOf(
             FdroidRepo("https://f-droid.org/repo", "F-Droid"),
             FdroidRepo("https://apt.izzysoft.de/fdroid/repo", "IzzyOnDroid"),
+            // Apps no longer in F-Droid's main repository: their old versions are kept here
+            FdroidRepo("https://f-droid.org/archive", "F-Droid Archive"),
             // Projects with several apps, or very prominent ones
             FdroidRepo("https://guardianproject.info/fdroid/repo", "Guardian Project"),
             FdroidRepo("https://microg.org/fdroid/repo", "microG"),
@@ -71,15 +73,54 @@ class FdroidRepoStore(context: Context) {
     private val file = File(context.filesDir, "fdroid_repos.json")
     private val cacheDir = File(context.cacheDir, "indexes")
 
-    fun load(): List<FdroidRepo> = runCatching {
-        val a = JSONArray(file.readText())
-        (0 until a.length()).map { FdroidRepo.fromJson(a.getJSONObject(it)) }
-    }.getOrNull() ?: FdroidRepo.DEFAULTS
+    /** The default repositories this list was given already: the user may have removed some. */
+    private val offeredFile = File(context.filesDir, "fdroid_repos_offered.json")
+
+    /**
+     * The saved list, with any repository added to [FdroidRepo.DEFAULTS] since it was saved put in
+     * after the one it follows there. Ones that were offered before and removed stay removed.
+     */
+    fun load(): List<FdroidRepo> {
+        val saved = runCatching {
+            val a = JSONArray(file.readText())
+            (0 until a.length()).map { FdroidRepo.fromJson(a.getJSONObject(it)) }
+        }.getOrNull() ?: return FdroidRepo.DEFAULTS
+        val offered = runCatching {
+            val a = JSONArray(offeredFile.readText())
+            (0 until a.length()).mapTo(HashSet()) { a.getString(it) }
+        }.getOrNull() ?: FIRST_DEFAULTS
+        val list = addNewDefaults(saved, offered)
+        if (list != saved) save(list) else markOffered()
+        return list
+    }
 
     fun save(repos: List<FdroidRepo>) {
+        markOffered()
         val tmp = File(file.path + ".tmp")
         tmp.writeText(JSONArray(repos.map { it.toJson() }).toString())
         tmp.renameTo(file)
+    }
+
+    private fun markOffered() {
+        offeredFile.writeText(JSONArray(FdroidRepo.DEFAULTS.map { it.address }).toString())
+    }
+
+    companion object {
+        /** The defaults up to 1.0.0, which didn't record what it offered. */
+        val FIRST_DEFAULTS: Set<String> = FdroidRepo.DEFAULTS.map { it.address }.toSet() - "https://f-droid.org/archive"
+
+        fun addNewDefaults(saved: List<FdroidRepo>, offered: Set<String>): List<FdroidRepo> {
+            val list = saved.toMutableList()
+            val have = saved.mapTo(HashSet()) { FdroidIndex.normalizeAddress(it.address) }
+            FdroidRepo.DEFAULTS.forEachIndexed { i, r ->
+                if (r.address in offered || FdroidIndex.normalizeAddress(r.address) in have) return@forEachIndexed
+                // After the nearest default before it that's in the list (so it never outranks those)
+                val at = (i - 1 downTo 0).map { j -> list.indexOfFirst { it.address == FdroidRepo.DEFAULTS[j].address } }
+                    .firstOrNull { it >= 0 }?.plus(1) ?: 0
+                list.add(at, r)
+            }
+            return list
+        }
     }
 
     private fun cacheFile(address: String): File {

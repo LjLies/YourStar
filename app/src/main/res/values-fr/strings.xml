@@ -64,6 +64,15 @@
 
     <!-- Messages -->
     <string name="scan_stars">Recherche des dépôts auxquels vous avez déjà mis une étoile…</string>
+    <string name="sort">Trier</string>
+    <string name="sort_fewest_stars">Moins d’étoiles d’abord</string>
+    <string name="sort_most_stars">Plus d’étoiles d’abord</string>
+    <string name="sort_name">Nom</string>
+    <string name="scan_counting">Comptage des étoiles (%1$d sur %2$d)…</string>
+    <string name="donate_opened">Faire un don (déjà ouvert)</string>
+    <string name="donate_explained">Applis proposant un moyen de faire un don que vous n’avez pas encore ouvert : indiqué par un dépôt F-Droid, ou trouvé dans le dépôt de code de l’appli.</string>
+    <string name="donate_searching">Recherche des moyens de faire un don dans les dépôts (%1$s sur %2$s)…</string>
+    <string name="donate_search_wifi">Sur les données mobiles : les autres dépôts seront consultés en Wi-Fi. (Paramètres : Index en données mobiles)</string>
     <string name="swipe_hint">Touchez une étoile pour en mettre une au dépôt. Faites glisser une appli pour l\'ignorer.</string>
     <string name="dismiss">Fermer</string>
     <string name="skipped_msg">%1$s ignorée</string>

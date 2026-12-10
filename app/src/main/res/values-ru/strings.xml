@@ -68,6 +68,15 @@
 
     <!-- Messages -->
     <string name="scan_stars">Узнаю, каким репозиториям вы уже поставили звезду…</string>
+    <string name="sort">Сортировка</string>
+    <string name="sort_fewest_stars">Сначала с меньшим числом звёзд</string>
+    <string name="sort_most_stars">Сначала с большим числом звёзд</string>
+    <string name="sort_name">Название</string>
+    <string name="scan_counting">Подсчёт звёзд (%1$d из %2$d)…</string>
+    <string name="donate_opened">Пожертвовать (уже открывали)</string>
+    <string name="donate_explained">Приложения со способом пожертвовать, который вы ещё не открывали: из репозитория F-Droid или найденным в репозитории приложения.</string>
+    <string name="donate_searching">Поиск способов пожертвовать в репозиториях (%1$s из %2$s)…</string>
+    <string name="donate_search_wifi">Мобильный интернет: остальные репозитории будут проверены по Wi-Fi. (Настройки: Индексы по мобильной сети)</string>
     <string name="swipe_hint">Нажмите на звезду, чтобы отметить репозиторий. Смахните приложение, чтобы пропустить его.</string>
     <string name="dismiss">Закрыть</string>
     <string name="skipped_msg">Пропущено: %1$s</string>

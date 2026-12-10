@@ -56,6 +56,15 @@
 
     <!-- Messages -->
     <string name="scan_stars">正在查询你已标星的仓库…</string>
+    <string name="sort">排序</string>
+    <string name="sort_fewest_stars">星标最少的在前</string>
+    <string name="sort_most_stars">星标最多的在前</string>
+    <string name="sort_name">名称</string>
+    <string name="scan_counting">正在统计星标（%1$d/%2$d）…</string>
+    <string name="donate_opened">捐助（曾经打开过）</string>
+    <string name="donate_explained">有捐助方式、但你还没打开过的应用：由 F-Droid 软件源列出，或在应用自己的代码仓库中找到。</string>
+    <string name="donate_searching">正在代码仓库中查找捐助方式（%1$s/%2$s）…</string>
+    <string name="donate_search_wifi">正在使用移动数据：其余仓库将在连接 Wi-Fi 时查看。（设置：移动数据下的索引）</string>
     <string name="swipe_hint">点按星标即可为仓库标星。滑走应用即可跳过。</string>
     <string name="dismiss">关闭</string>
     <string name="skipped_msg">已跳过 %1$s</string>

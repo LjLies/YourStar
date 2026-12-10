@@ -60,6 +60,15 @@
 
     <!-- Messages -->
     <string name="scan_stars">در حال پرسیدن اینکه قبلاً به کدام مخزن‌ها ستاره داده‌اید…</string>
+    <string name="sort">مرتب‌سازی</string>
+    <string name="sort_fewest_stars">اول کم‌ستاره‌ترها</string>
+    <string name="sort_most_stars">اول پرستاره‌ترها</string>
+    <string name="sort_name">نام</string>
+    <string name="scan_counting">در حال شمردن ستاره‌ها (%1$d از %2$d)…</string>
+    <string name="donate_opened">کمک مالی (قبلاً باز شده)</string>
+    <string name="donate_explained">برنامه‌هایی که راهی برای کمک مالی دارند و هنوز آن را باز نکرده‌اید: فهرست‌شده در یک مخزن F-Droid یا پیداشده در مخزن کد خود برنامه.</string>
+    <string name="donate_searching">در حال جست‌وجوی راه‌های کمک مالی در مخزن‌ها (%1$s از %2$s)…</string>
+    <string name="donate_search_wifi">روی داده تلفن همراه: بقیه مخزن‌ها روی Wi-Fi بررسی می‌شوند. (تنظیمات: فهرست‌ها با داده‌ی همراه)</string>
     <string name="swipe_hint">روی ستاره بزنید تا به مخزن ستاره بدهید. برنامه را به کنار بکشید تا ردش کنید.</string>
     <string name="dismiss">بستن</string>
     <string name="skipped_msg">%1$s رد شد</string>

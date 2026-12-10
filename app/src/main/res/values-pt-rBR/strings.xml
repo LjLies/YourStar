@@ -64,6 +64,15 @@
 
     <!-- Messages -->
     <string name="scan_stars">Consultando em quais repositórios você já deu estrela…</string>
+    <string name="sort">Ordenar</string>
+    <string name="sort_fewest_stars">Menos estrelas primeiro</string>
+    <string name="sort_most_stars">Mais estrelas primeiro</string>
+    <string name="sort_name">Nome</string>
+    <string name="scan_counting">Contando estrelas (%1$d de %2$d)…</string>
+    <string name="donate_opened">Doar (já aberto)</string>
+    <string name="donate_explained">Apps com uma forma de doar que você ainda não abriu: indicada por um repositório F-Droid ou encontrada no repositório do app.</string>
+    <string name="donate_searching">Procurando formas de doar nos repositórios (%1$s de %2$s)…</string>
+    <string name="donate_search_wifi">Nos dados móveis: os outros repositórios serão consultados no Wi-Fi. (Configurações: Índices com dados móveis)</string>
     <string name="swipe_hint">Toque em uma estrela para dá-la ao repositório. Deslize um app para ignorá-lo.</string>
     <string name="dismiss">Fechar</string>
     <string name="skipped_msg">%1$s ignorado</string>

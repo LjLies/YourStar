@@ -32,6 +32,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import java.io.File
 
 /** Renders the screens to PNGs for a look; only when -Pscreenshots=DIR is given. */
@@ -47,7 +49,7 @@ class ScreenshotTest {
         AppRecord(
             "org.schabi.newpipe", "NewPipe", repoUrl = "https://github.com/TeamNewPipe/NewPipe", origin = fdroid,
             description = "A libre lightweight streaming front-end for Android.", stars = 36412,
-            fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe")),
+            fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe")), donatedAt = 1,
         ),
         AppRecord(
             "com.fsck.k9", "K-9 Mail", repoUrl = "https://github.com/thunderbird/thunderbird-android", origin = fdroid,
@@ -87,7 +89,7 @@ class ScreenshotTest {
     }
 
     private fun main(state: UiState, name: String, dark: Boolean = false, filter: AppFilter = AppFilter.QUEUE) =
-        shoot(name, dark) { MainScreen(state, AppActions(), filter, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) }
+        shoot(name, dark) { MainScreen(state, AppActions(), filter, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {}) }
 
     private fun queue(state: UiState, name: String, dark: Boolean = false) = main(state, name, dark)
 
@@ -110,13 +112,33 @@ class ScreenshotTest {
         assumeTrue(dir != null)
         val current = androidx.compose.runtime.mutableStateOf(state)
         compose.mainClock.autoAdvance = false
-        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) } } }
+        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {}) } } }
         compose.mainClock.advanceTimeBy(500)
         current.value = state.copy(apps = apps.map { if (it.pkg == "org.schabi.newpipe") it.copy(status = Status.STARRED, starredByMe = true, stars = 36413) else it })
         compose.mainClock.advanceTimeBy(800)
         compose.waitForIdle()
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         File(dir!!, "13_just_starred.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** Ways to donate found after the card is shown: frames of the button coming in. */
+    @Test fun donateArrives() {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        val plain = apps.first { it.pkg == "org.fdroid.fdroid" }
+        val current = androidx.compose.runtime.mutableStateOf(plain)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            YourStarTheme { StarrySky { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(12.dp)) { io.github.ljlies.yourstar.ui.AppCard(current.value, state, AppActions()) } } }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        current.value = plain.copy(repoDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Example", "https://example.org/donate")))
+        var t = 0L
+        for (at in listOf(0L, 16L, 150L, 300L, 500L, 900L)) {
+            compose.mainClock.advanceTimeBy(at - t); t = at
+            val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+            File(dir!!, "20_donate_arrives_$at.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
     }
 
     @Test fun scanning() = queue(UiState(scanning = true, progress = "Reading F-Droid repositories (12 of 29)…"), "4_scanning")
@@ -126,6 +148,15 @@ class ScreenshotTest {
     @Test fun allDone() = queue(state.copy(apps = apps.map { it.copy(status = Status.STARRED) }), "6_all_done")
 
     @Test fun starred() = main(state, "7_starred", filter = AppFilter.STARRED)
+
+    @Test fun donateFilter() = main(
+        state.copy(apps = apps.map {
+            if (it.pkg in setOf("org.fdroid.fdroid", "org.breezyweather", "com.fsck.k9"))
+                it.copy(fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Example", "https://example.org/donate")))
+            else it
+        }, donationSearch = io.github.ljlies.yourstar.DonationSearch(37, 142)),
+        "19_donate_filter", filter = AppFilter.DONATE,
+    )
 
     @Test fun noRepo() = main(state, "8_no_repo", dark = true, filter = AppFilter.NO_REPO)
 
@@ -178,7 +209,7 @@ class ScreenshotTest {
             description = "Star the repositories of the open-source apps on your phone",
         )
         shoot("16_details") {
-            MainScreen(state.copy(apps = apps + self), AppActions(), AppFilter.STARRED, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {})
+            MainScreen(state.copy(apps = apps + self), AppActions(), AppFilter.STARRED, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {})
             io.github.ljlies.yourstar.ui.AppDetailsSheet(self, state.copy(apps = apps + self), AppActions()) {}
         }
     }
