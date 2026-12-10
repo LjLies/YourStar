@@ -5,8 +5,6 @@ package io.github.ljlies.yourstar
 
 import android.app.Application
 import android.net.Uri
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
 import io.github.ljlies.yourstar.data.AppRecord
 import io.github.ljlies.yourstar.data.AppStore
 import io.github.ljlies.yourstar.data.FdroidIndex
@@ -50,6 +48,8 @@ data class DonationSearch(val done: Int, val total: Int, val waitingForWifi: Boo
 
 /** What's on screen. */
 data class UiState(
+    /** Opened from a notification: show this app's details, or its ways to donate. */
+    val show: Pair<String, Boolean>? = null,
     val apps: List<AppRecord> = emptyList(),
     val scanning: Boolean = false,
     val progress: String? = null,
@@ -108,12 +108,16 @@ data class UiState(
  */
 data class UserMessage(val text: String, val undo: Boolean = false, val error: Boolean = false, val id: Long = System.nanoTime())
 
-class StarViewModel(app: Application) : AndroidViewModel(app) {
-    private val ctx get() = getApplication<Application>()
-    private val store = AppStore(app)
-    private val repoStore = FdroidRepoStore(app)
-    private val tokens = Tokens(app)
-    val settings = Settings(app)
+/**
+ * Everything YourStar knows and does, once for the whole process: the screens and the
+ * background check for new apps share it, so neither overwrites what the other saved.
+ */
+class StarModel internal constructor(private val ctx: Application) {
+    private val viewModelScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate)
+    private val store = AppStore(ctx)
+    private val repoStore = FdroidRepoStore(ctx)
+    private val tokens = Tokens(ctx)
+    val settings = Settings(ctx)
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -124,7 +128,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private val infoLoading = ConcurrentHashMap.newKeySet<String>()
 
     /** Whether the app is on screen (from MainActivity): network calls that need it wait for it. */
-    private val foreground = MutableStateFlow(true)
+    private val foreground = MutableStateFlow(false)
 
     fun setForeground(on: Boolean) {
         foreground.value = on
@@ -152,7 +156,12 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
             apps = store.load(), lastScan = settings.lastScan, tokenHosts = tokens.hosts(), hostForges = settings.hostForges,
             dismissedCards = settings.dismissedTokenCards, sort = settings.sortOrder,
         )
-        // The first time, look at the phone right away; then once a day, for new apps and new index entries
+        // Read now, so it's set from the first start: apps installed after it are new
+        settings.newAppsSince
+    }
+
+    /** From the screen: the first time, look at the phone right away; then once a day, for new apps and new index entries. */
+    fun scanIfStale() {
         if (System.currentTimeMillis() - settings.lastScan > DAY) scan(userAsked = false)
     }
 
@@ -164,7 +173,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
 
     fun messageShown(id: Long) = _state.update { if (it.message?.id == id) it.copy(message = null) else it }
 
-    private fun record(pkg: String): AppRecord? = _state.value.apps.firstOrNull { it.pkg == pkg }
+    fun record(pkg: String): AppRecord? = _state.value.apps.firstOrNull { it.pkg == pkg }
 
     /** Changes one app's record and saves them all. */
     @Synchronized
@@ -515,6 +524,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
                 // The token may need renewing first, which takes a request
                 val token = withContext(Dispatchers.IO) { token(link.host) } ?: return@launch
                 withContext(Dispatchers.IO) { api.setStarred(link, token, starring) }
+                NewApps.cancel(ctx, pkg)
                 change(pkg) {
                     val was = it.starredByMe == true
                     it.copy(
@@ -539,6 +549,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         val a = record(pkg) ?: return
         val starring = !_state.value.isStarred(a)
         _state.update { it.copy(tokenPrompt = null) }
+        NewApps.cancel(ctx, pkg)
         change(pkg) {
             if (starring) it.copy(status = Status.STARRED, byHand = true, decidedAt = System.currentTimeMillis())
             else it.copy(status = if (it.status == Status.STARRED) Status.QUEUE else it.status, byHand = false, starredByMe = false)
@@ -564,6 +575,68 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     /** One of [pkg]'s ways to donate was opened: whether it went through, there's no knowing. */
     fun donated(pkg: String) = change(pkg) { it.copy(donatedAt = System.currentTimeMillis()) }
 
+    // ---- New apps: the notification asking to star them ----
+
+    /** Opened from a notification. */
+    fun show(pkg: String, donate: Boolean) = _state.update { it.copy(show = pkg to donate) }
+
+    fun shown() = _state.update { it.copy(show = null) }
+
+    /**
+     * The background check (a few times a day): looks at the phone and the indexes again, then
+     * asks about the apps installed long enough ago whose repository is known by now. A few at
+     * a time; the rest the next time.
+     */
+    suspend fun checkNewApps() {
+        val days = settings.newAppDays
+        if (days == 0 || settings.lastScan == 0L) return
+        if (!androidx.core.app.NotificationManagerCompat.from(ctx).areNotificationsEnabled()) return
+        if (System.currentTimeMillis() - settings.lastScan > NewApps.checkEvery(days) - 60_000 && !_state.value.scanning) withContext(Dispatchers.Main) { scan(userAsked = false) }
+        _state.first { !it.scanning }
+        val since = settings.newAppsSince
+        fun due() = _state.value.apps.filter { NewApps.isDue(it, days, since, System.currentTimeMillis(), ctx.packageName) }
+        for (a in due().take(NewApps.MAX_AT_ONCE)) {
+            // Whether it's starred already, its stars; its ways to donate, for the Donate button
+            fetchInfo(a.pkg)
+            runCatching { fetchDonations(a.pkg, DAY) }
+        }
+        for (a in due().take(NewApps.MAX_AT_ONCE)) {
+            NewApps.notify(ctx, a, _state.value)
+            change(a.pkg) { it.copy(promptedAt = System.currentTimeMillis(), promptAgainAt = 0) }
+        }
+    }
+
+    /** The notification's Star button: null when starred, or what went wrong. */
+    suspend fun starFromNotification(pkg: String): String? {
+        val a = record(pkg) ?: return null
+        val link = _state.value.link(a) ?: return null
+        val api = ForgeApi.of(link.forge) ?: return null
+        return try {
+            val token = withContext(Dispatchers.IO) { token(link.host) } ?: throw ForgeException(ForgeException.Kind.BAD_TOKEN, link.host)
+            withContext(Dispatchers.IO) { api.setStarred(link, token, true) }
+            change(pkg) {
+                it.copy(
+                    status = Status.STARRED, starredByMe = true, byHand = false, decidedAt = System.currentTimeMillis(),
+                    stars = it.stars?.let { n -> if (it.starredByMe == true) n else n + 1 },
+                )
+            }
+            null
+        } catch (e: Exception) {
+            errorText(e, link)
+        }
+    }
+
+    /** "Later": ask again in a few days. */
+    fun promptLater(pkg: String) = change(pkg) { it.copy(promptAgainAt = System.currentTimeMillis() + NewApps.LATER) }
+
+    /** Swiped away: don't ask about it again (it stays in the queue). */
+    fun noMorePrompts(pkg: String) = change(pkg) { it.copy(noPrompt = true, promptAgainAt = 0) }
+
+    fun setNewAppDays(days: Int) {
+        settings.newAppDays = days
+        NewApps.schedule(ctx, days)
+    }
+
     fun skip(pkg: String) = move(pkg, Status.SKIPPED, R.string.skipped_msg)
 
     /** Swiped away in Skipped: back in the queue. */
@@ -572,6 +645,7 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     private fun move(pkg: String, status: Status, message: Int) {
         val a = record(pkg) ?: return
         undo = a
+        NewApps.cancel(ctx, pkg)
         change(pkg) { it.copy(status = status, decidedAt = System.currentTimeMillis()) }
         say(str(message, a.label), undo = true)
     }
@@ -834,14 +908,20 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private companion object {
-        const val GITHUB = "github.com"
-        const val GITLAB = "gitlab.com"
-        const val CODEBERG = "codeberg.org"
+    companion object {
+        @Volatile private var instance: StarModel? = null
+
+        fun get(context: android.content.Context): StarModel = instance ?: synchronized(this) {
+            instance ?: StarModel(context.applicationContext as Application).also { instance = it }
+        }
+
+        private const val GITHUB = "github.com"
+        private const val GITLAB = "gitlab.com"
+        private const val CODEBERG = "codeberg.org"
         const val DAY = 24 * 60 * 60 * 1000L
-        const val RATE_LIMIT_PAUSE = 15 * 60 * 1000L
+        private const val RATE_LIMIT_PAUSE = 15 * 60 * 1000L
         const val WEEK = 7 * DAY
         /** Between two apps' repositories: each is up to six small requests. */
-        const val DONATION_SEARCH_PAUSE = 2_000L
+        private const val DONATION_SEARCH_PAUSE = 2_000L
     }
 }

@@ -160,9 +160,9 @@ class ScreenshotTest {
 
     @Test fun noRepo() = main(state, "8_no_repo", dark = true, filter = AppFilter.NO_REPO)
 
-    private fun vm(): StarViewModel {
+    private fun vm(): StarModel {
         Settings(RuntimeEnvironment.getApplication()).lastScan = 1
-        return StarViewModel(RuntimeEnvironment.getApplication())
+        return StarModel(RuntimeEnvironment.getApplication())
     }
 
     @Test fun settings() = shoot("9_settings") { SettingsScreen(vm(), {}, {}, {}, {}) }
