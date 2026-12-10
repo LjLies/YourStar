@@ -1,0 +1,5 @@
+• Sorted by fewest stars first, so lesser-known apps get noticed; or by most stars, or name.
+• A Donate filter: apps with a way to donate you haven't opened yet, looked up in their repositories.
+• Some time after you install an app, a notification asks whether to star it, with Star, Donate and Later.
+• The Donate button turns solid once you've opened one of its links.
+• The F-Droid Archive is a default repository: older apps get found too.
