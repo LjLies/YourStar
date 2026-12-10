@@ -6,6 +6,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Whether the connection is mobile data, before downloading the big indexes -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Asking whether to star an app some time after it was installed -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- That check keeps running after a restart -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Seeing every installed app is the whole point: without it Android hides most of them -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
@@ -40,6 +44,23 @@
                 <data android:scheme="yourstar" android:host="signed-in" />
             </intent-filter>
         </activity>
+
+        <!-- New apps: the background check, the notification's buttons, and its Donate button's
+             quick way to a single place to donate (no screen of its own) -->
+        <service
+            android:name=".NewAppsJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".NewAppsReceiver"
+            android:exported="false" />
+        <activity
+            android:name=".DonateActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.YourStar.Invisible" />
 
         <!-- Keeps the chosen app language on Android 12 and older -->
         <service

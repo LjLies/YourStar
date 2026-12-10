@@ -35,7 +35,7 @@ class LiveScanTest {
         install("io.github.ljlies.checklater", "CheckLater") // only in LjL-Droid
         install("org.jak_linux.dns66", "DNS66") // F-Droid and jak-linux.org (index v1)
         install("com.example.closed", "Closed") // nowhere
-        val vm = StarViewModel(RuntimeEnvironment.getApplication()) // never scanned: starts right away
+        val vm = StarModel(RuntimeEnvironment.getApplication()) // never scanned: starts right away
         val start = System.currentTimeMillis()
         while (System.currentTimeMillis() - start < 180_000) {
             shadowOf(Looper.getMainLooper()).idle()

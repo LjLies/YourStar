@@ -13,12 +13,14 @@ object Installed {
     fun list(context: Context): List<InstalledApp> {
         val pm = context.packageManager
         // YourStar itself included: it's an installed open-source app like the others
-        return pm.getInstalledApplications(0).map { ai ->
+        return pm.getInstalledPackages(0).mapNotNull { pi ->
+            val ai = pi.applicationInfo ?: return@mapNotNull null
             InstalledApp(
                 pkg = ai.packageName,
                 label = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(ai.packageName),
                 system = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0,
                 installer = installer(pm, ai.packageName),
+                installedAt = pi.firstInstallTime,
             )
         }
     }

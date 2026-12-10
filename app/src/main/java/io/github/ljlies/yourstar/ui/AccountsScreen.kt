@@ -54,7 +54,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.yourstar.R
-import io.github.ljlies.yourstar.StarViewModel
+import io.github.ljlies.yourstar.StarModel
 import io.github.ljlies.yourstar.data.Forge
 import io.github.ljlies.yourstar.data.RepoLink
 import kotlinx.coroutines.launch
@@ -86,7 +86,7 @@ fun tokenPage(host: String, forge: Forge): String = when (forge) {
 }
 
 @Composable
-fun AccountsScreen(vm: StarViewModel, onBack: () -> Unit) {
+fun AccountsScreen(vm: StarModel, onBack: () -> Unit) {
     val state by vm.state.collectAsState()
     var editing by remember { mutableStateOf<String?>(null) }
     var adding by remember { mutableStateOf(false) }
@@ -141,7 +141,7 @@ fun AccountsScreen(vm: StarViewModel, onBack: () -> Unit) {
  */
 @Composable
 fun TokenDialog(
-    vm: StarViewModel,
+    vm: StarModel,
     host: String,
     initialForge: Forge,
     onDismiss: () -> Unit,
@@ -338,7 +338,7 @@ fun TokenDialog(
 }
 
 @Composable
-private fun AddServerDialog(vm: StarViewModel, onDismiss: () -> Unit, onAdded: (String) -> Unit) {
+private fun AddServerDialog(vm: StarModel, onDismiss: () -> Unit, onAdded: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     var text by remember { mutableStateOf("") }
     var checking by remember { mutableStateOf(false) }

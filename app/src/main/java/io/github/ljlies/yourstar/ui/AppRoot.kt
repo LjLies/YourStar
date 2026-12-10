@@ -25,6 +25,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.Composable
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -38,7 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.yourstar.R
-import io.github.ljlies.yourstar.StarViewModel
+import io.github.ljlies.yourstar.StarModel
 import java.net.URLEncoder
 
 enum class Screen(val parent: Screen?) {
@@ -46,7 +50,7 @@ enum class Screen(val parent: Screen?) {
 }
 
 @Composable
-fun AppRoot(vm: StarViewModel) {
+fun AppRoot(vm: StarModel) {
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
     // Where Accounts goes back to: Settings, or the queue when it was opened from there
@@ -97,6 +101,25 @@ fun AppRoot(vm: StarViewModel) {
     }
     val openAccounts = { from: Screen -> accountsFrom = from; screen = Screen.ACCOUNTS }
 
+    // From a notification: that app's details, or its ways to donate
+    var detailsFor by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(state.show) {
+        val (pkg, donate) = state.show ?: return@LaunchedEffect
+        screen = Screen.MAIN
+        if (donate) donateFor = pkg else detailsFor = pkg
+        vm.shown()
+    }
+
+    // Android 13+: notifications need asking for. Once, after the first look at the phone,
+    // since they're how YourStar asks about new apps later
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(state.lastScan) {
+        if (Build.VERSION.SDK_INT >= 33 && state.lastScan != 0L && vm.settings.newAppDays != 0 && !vm.settings.notificationsAsked) {
+            vm.settings.notificationsAsked = true
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     // The Donate filter: look for ways to donate in the repositories not asked lately
     LaunchedEffect(filter) { if (filter == AppFilter.DONATE) vm.findDonations() }
 
@@ -113,6 +136,7 @@ fun AppRoot(vm: StarViewModel) {
                     state, actions, filter, listStates.getOrPut(filter) { LazyListState() }, onFilter = { filter = it }, onRefresh = vm::scan,
                     onSettings = { screen = Screen.SETTINGS }, onAccounts = { openAccounts(Screen.MAIN) },
                     onDismissTokenCard = vm::dismissTokenCard, onSort = vm::setSort,
+                    openDetails = detailsFor, onDetailsOpened = { detailsFor = null },
                 )
                 Screen.SETTINGS -> SettingsScreen(
                     vm, onBack = { screen = Screen.MAIN }, onAccounts = { openAccounts(Screen.SETTINGS) },

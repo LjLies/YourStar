@@ -43,10 +43,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.yourstar.R
-import io.github.ljlies.yourstar.StarViewModel
+import io.github.ljlies.yourstar.StarModel
 
 @Composable
-fun ReposScreen(vm: StarViewModel, onBack: () -> Unit) {
+fun ReposScreen(vm: StarModel, onBack: () -> Unit) {
     val repos by vm.repos.collectAsState()
     var adding by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<String?>(null) }

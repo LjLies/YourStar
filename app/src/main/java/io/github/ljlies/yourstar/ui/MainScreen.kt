@@ -160,10 +160,16 @@ fun MainScreen(
     onAccounts: () -> Unit,
     onDismissTokenCard: (String) -> Unit,
     onSort: (SortOrder) -> Unit,
+    /** An app whose details to open (from a notification). */
+    openDetails: String? = null,
+    onDetailsOpened: () -> Unit = {},
 ) {
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(openDetails) {
+        if (openDetails != null) { selected = openDetails; onDetailsOpened() }
+    }
 
     val belonging = state.filtered(filter)
     val belongs = belonging.mapTo(HashSet()) { it.pkg }

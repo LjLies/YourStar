@@ -56,6 +56,12 @@ data class AppRecord(
     val donationsAt: Long = 0,
     /** When one of the ways to donate was last opened: the Donate button shows solid from then on. */
     val donatedAt: Long = 0,
+    /** When it was first installed, as Android says. */
+    val installedAt: Long = 0,
+    /** The "star this new app?" notification: when it was shown, when to show it again ("Later"), or never again (swiped away). */
+    val promptedAt: Long = 0,
+    val promptAgainAt: Long = 0,
+    val noPrompt: Boolean = false,
 ) {
     /** What the Donate button offers. */
     val donations: List<DonationLink> get() = fdroidDonations.ifEmpty { repoDonations }
@@ -75,6 +81,10 @@ data class AppRecord(
         if (repoDonations.isNotEmpty()) put("repoDonations", DonationLink.listToJson(repoDonations))
         put("donationsAt", donationsAt)
         if (donatedAt != 0L) put("donatedAt", donatedAt)
+        if (installedAt != 0L) put("installedAt", installedAt)
+        if (promptedAt != 0L) put("promptedAt", promptedAt)
+        if (promptAgainAt != 0L) put("promptAgainAt", promptAgainAt)
+        if (noPrompt) put("noPrompt", true)
     }
 
     companion object {
@@ -98,6 +108,10 @@ data class AppRecord(
             repoDonations = DonationLink.listFromJson(j.optJSONArray("repoDonations")),
             donationsAt = j.optLong("donationsAt"),
             donatedAt = j.optLong("donatedAt"),
+            installedAt = j.optLong("installedAt"),
+            promptedAt = j.optLong("promptedAt"),
+            promptAgainAt = j.optLong("promptAgainAt"),
+            noPrompt = j.optBoolean("noPrompt"),
         )
     }
 }
@@ -131,7 +145,8 @@ class AppStore(context: Context) {
 }
 
 /** An app on the phone. */
-data class InstalledApp(val pkg: String, val label: String, val system: Boolean, val installer: String?)
+/** [installedAt]: when it was first installed (updates don't change it; reinstalling does). */
+data class InstalledApp(val pkg: String, val label: String, val system: Boolean, val installer: String?, val installedAt: Long = 0)
 
 /** Works out each installed app's repository from the indexes and the other sources. Pure, for tests. */
 object Matcher {
@@ -170,7 +185,7 @@ object Matcher {
                 rec?.origin?.kind == Origin.Kind.FDROID && rec.origin.detail in unavailable -> base
                 else -> base.copy(repoUrl = null, origin = null)
             }.copy(
-                label = app.label, installed = true, installer = app.installer,
+                label = app.label, installed = true, installer = app.installer, installedAt = app.installedAt,
                 // Kept from before when the repository listing them couldn't be read this time
                 fdroidDonations = donations[app.pkg] ?: if (unavailable.isEmpty()) emptyList() else base.fdroidDonations,
             )
