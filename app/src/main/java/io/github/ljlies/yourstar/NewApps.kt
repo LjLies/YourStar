@@ -20,6 +20,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.graphics.drawable.toBitmap
 import io.github.ljlies.yourstar.data.AppRecord
+import io.github.ljlies.yourstar.data.Origin
+import io.github.ljlies.yourstar.ui.formatCount
 import io.github.ljlies.yourstar.data.Status
 import io.github.ljlies.yourstar.ui.openDonation
 import kotlinx.coroutines.CoroutineScope
@@ -137,17 +139,29 @@ object NewApps {
         val link = state.link(a) ?: return
         val date = DateFormat.getDateInstance(DateFormat.MEDIUM, context.resources.configuration.locales[0]).format(Date(a.installedAt))
         val text = context.getString(R.string.new_app_text, date, link.display)
+        // Expanded, it reads like the app's card: what it is, its stars and where it was found
+        val facts = listOfNotNull(a.stars?.let { "★ " + formatCount(it) }, origin(context, a)).joinToString(" · ")
+        val card = listOfNotNull(a.description, facts.ifEmpty { null }, text).joinToString("\n")
         // Starred right here when the site has a token; otherwise the app's star button knows what to do
         val star = if (state.canStar(a) && state.hasToken(a)) broadcast(context, ACTION_STAR, a.pkg) else openApp(context, a.pkg)
         val n = base(context, a)
             .setContentTitle(context.getString(R.string.new_app_title, a.label))
-            .setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentText(a.description ?: text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(card))
             .setDeleteIntent(broadcast(context, ACTION_DISMISSED, a.pkg))
             .addAction(0, context.getString(R.string.star), star)
             .apply { if (a.donations.isNotEmpty()) addAction(0, context.getString(R.string.donate), donate(context, a)) }
             .addAction(0, context.getString(R.string.later), broadcast(context, ACTION_LATER, a.pkg))
         post(context, a.pkg, n)
+    }
+
+    private fun origin(context: Context, a: AppRecord): String? = when (a.origin?.kind) {
+        Origin.Kind.FDROID -> a.origin.detail ?: "F-Droid"
+        Origin.Kind.OBTAINIUM -> "Obtainium"
+        Origin.Kind.GUESS -> context.getString(R.string.origin_guess)
+        Origin.Kind.MANUAL -> context.getString(R.string.origin_manual)
+        Origin.Kind.BUILT_IN -> context.getString(R.string.origin_built_in)
+        null -> null
     }
 
     /** After Star: done (with the Donate button still there, if it was), or what went wrong. */

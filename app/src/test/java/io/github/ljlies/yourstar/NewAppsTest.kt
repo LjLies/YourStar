@@ -44,11 +44,19 @@ class NewAppsTest {
 
     @Test fun theNotification() {
         val ctx = RuntimeEnvironment.getApplication()
-        val a = app.copy(fdroidDonations = listOf(DonationLink("Liberapay", "https://liberapay.com/x")))
+        val a = app.copy(description = "A thing.", stars = 1891, origin = io.github.ljlies.yourstar.data.Origin(io.github.ljlies.yourstar.data.Origin.Kind.FDROID, "F-Droid"), fdroidDonations = listOf(DonationLink("Liberapay", "https://liberapay.com/x")))
         NewApps.notify(ctx, a, UiState(apps = listOf(a), tokenHosts = setOf("github.com")))
         val n = shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications.single()
         assertEquals(listOf("Star", "Donate", "Later"), n.actions.map { it.title.toString() })
         assertTrue(n.deleteIntent != null)
+        val big = n.extras.getCharSequence(android.app.Notification.EXTRA_BIG_TEXT).toString()
+        assertTrue(big, big.startsWith("A thing.\n★ 1.9k · F-Droid\nInstalled on "))
+        // A tap opens YourStar on this app's card
+        val tap = shadowOf(n.contentIntent).savedIntent
+        assertEquals(MainActivity::class.java.name, tap.component?.className)
+        assertEquals("a.b", tap.getStringExtra(NewApps.EXTRA_PKG))
+        assertFalse(tap.getBooleanExtra(NewApps.EXTRA_DONATE, true))
+        assertEquals("A thing.", n.extras.getCharSequence(android.app.Notification.EXTRA_TEXT).toString())
         // Without donations, no Donate button
         NewApps.notify(ctx, app.copy(pkg = "c.d"), UiState(apps = listOf(app), tokenHosts = setOf("github.com")))
         val m = shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications.first { it.actions.size == 2 }
