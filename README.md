@@ -13,7 +13,9 @@ repositories on GitHub, GitLab, Codeberg and the like, or donate.
 ## How it works
 
 The main screen lists the apps under one filter: **Queue** (not starred yet, nor skipped),
-**Starred**, **Skipped** and **No repository**. Next to each app is its repository's **star**:
+**Starred**, **Skipped**, **Donate** (apps with a way to donate you haven't opened yet) and
+**No repository**. They're sorted by **fewest stars first**, so the apps that could use a star the
+most come first; the sort button also offers most stars first, or by name. Next to each app is its repository's **star**:
 outline when it isn't starred, solid when it is. Tapping it stars or unstars the repository, and it
 turns solid only once the site has confirmed it. **Swiping** an app away skips it (in Skipped, puts
 it back in the queue); the snackbar can undo that. Swiping never changes anything on the site.
@@ -27,6 +29,16 @@ site for the list of repositories you starred, and those apps go straight to Sta
 Tapping an app shows its details: open, star or unstar, skip, put back in the queue, or change its
 repository.
 
+### New apps
+
+Some time after you install an app (a day, a week by default, two weeks or a month: Settings → Ask
+about new apps), a notification asks whether to star it. Android records when each app was first
+installed; a background job, a couple of times a day, refreshes the indexes (as the mobile data
+setting says) and asks once the app's repository is known, which for an app new on F-Droid can take
+a few index updates. Its buttons: **Star** (right there when the site has a token, otherwise the
+app's card opens), **Donate** (straight to the only way to donate, or the list of them), **Later**
+(three days). Tapping it opens the app's card; swiping it away means not asking about that app again.
+
 ### Where the repositories come from
 
 In this order, for each installed app:
@@ -34,8 +46,8 @@ In this order, for each installed app:
 1. An address you typed for it (All apps → the app → Change the repository).
 2. **F-Droid indexes**: the `sourceCode` of each app, from index v2 (`entry.json`, then
    `index-v2.json`, streamed: f-droid.org's is 77 MB, or 19 MB gzipped) or, for older repositories,
-   `index-v1.jar`. F-Droid, IzzyOnDroid and about thirty projects' own repositories are in the
-   list (Settings → F-Droid repositories), which can be edited; earlier ones win. An index is only
+   `index-v1.jar`. F-Droid, IzzyOnDroid, the F-Droid Archive (apps no longer in F-Droid's main
+   repository) and about thirty projects' own repositories are in the list (Settings → F-Droid repositories), which can be edited; earlier ones win. An index is only
    downloaded again when its timestamp (v2) or ETag (v1) changed. Signatures aren't checked: HTTPS
    protects the download, and only source links are taken from it, never apps.
 3. **Obtainium**: its export file (Obtainium → Import/export → Export), imported in the settings.
@@ -72,7 +84,8 @@ message), and stays until it's dismissed.
 
 The same APIs give each repository's description, its stars, whether it's archived, and (with a
 token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
-per app.
+per app, and a refresh fetches the queue's missing star counts so it can be sorted by them. A site
+that answers "rate limited" is left alone for 15 minutes.
 
 ### Donations
 
@@ -83,7 +96,12 @@ An app's card shows a **Donate** button when there's a way to support it:
 2. otherwise, the repository's own `FUNDING.yml` (GitHub's Sponsor button file, looked for where
    GitHub looks: `.github/`, the root, `docs/`, then the owner's `.github` repository) and
    `funding.json` ([fundingjson.org](https://fundingjson.org/)), read as files from the default
-   branch without a token. Only for apps as they scroll into view, at most once a day each.
+   branch without a token. For apps as they scroll into view, at most once a day each; and, when
+   the Donate filter is opened, for every app not looked up this week, one every 2 seconds (on
+   mobile data only if the index setting says to download).
+
+Opening one of an app's ways to donate makes its Donate button solid: whether a donation went
+through, there's no knowing.
 
 Pages open in the browser; Bitcoin and Litecoin addresses open as `bitcoin:`/`litecoin:` links, so
 an installed wallet app takes them (as in F-Droid), or are copied when there's none. The web

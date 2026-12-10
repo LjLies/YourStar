@@ -1,0 +1,5 @@
+• Ordinate dalle meno stellate, così le app meno note si notano; o dalle più stellate, o per nome.
+• Un filtro Dona: le app con un modo per donare non ancora aperto, cercato nei loro repository.
+• Un po' dopo che installi un'app, una notifica chiede se metterle la stella, con Metti la stella, Dona e Più tardi.
+• Il pulsante Dona diventa pieno dopo che ne hai aperto un link.
+• L'archivio di F-Droid è tra i repository predefiniti: si trovano anche le app più vecchie.
