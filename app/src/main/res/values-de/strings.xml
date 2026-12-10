@@ -60,6 +60,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Es wird abgefragt, welche Repositories du schon mit einem Stern markiert hast…</string>
+    <string name="sort">Sortieren</string>
+    <string name="sort_fewest_stars">Wenigste Sterne zuerst</string>
+    <string name="sort_most_stars">Meiste Sterne zuerst</string>
+    <string name="sort_name">Name</string>
+    <string name="scan_counting">Sterne werden gezählt (%1$d von %2$d)…</string>
+    <string name="donate_opened">Spenden (schon geöffnet)</string>
     <string name="swipe_hint">Tippe auf einen Stern, um das Repository mit einem Stern zu markieren. Wische eine App weg, um sie zu überspringen.</string>
     <string name="dismiss">Schließen</string>
     <string name="skipped_msg">%1$s übersprungen</string>

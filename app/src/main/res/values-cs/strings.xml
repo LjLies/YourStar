@@ -68,6 +68,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Zjišťuji, kterým repozitářům jste už dali hvězdičku…</string>
+    <string name="sort">Seřadit</string>
+    <string name="sort_fewest_stars">Nejméně hvězd nejdřív</string>
+    <string name="sort_most_stars">Nejvíce hvězd nejdřív</string>
+    <string name="sort_name">Název</string>
+    <string name="scan_counting">Počítání hvězd (%1$d z %2$d)…</string>
+    <string name="donate_opened">Přispět (už otevřeno)</string>
     <string name="swipe_hint">Klepnutím na hvězdičku ji dáte repozitáři. Odsunutím aplikace stranou ji přeskočíte.</string>
     <string name="dismiss">Zavřít</string>
     <string name="skipped_msg">Přeskočeno: %1$s</string>

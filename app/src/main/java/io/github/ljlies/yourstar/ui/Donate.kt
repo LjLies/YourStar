@@ -39,7 +39,7 @@ import io.github.ljlies.yourstar.data.DonationLink
 /** The ways to support [app]: pages open in the browser, payment addresses in a wallet app. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DonateSheet(app: AppRecord, onDismiss: () -> Unit) {
+fun DonateSheet(app: AppRecord, onOpened: () -> Unit = {}, onDismiss: () -> Unit) {
     val context = LocalContext.current
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
@@ -63,7 +63,7 @@ fun DonateSheet(app: AppRecord, onDismiss: () -> Unit) {
                         Text(if (d.isPaymentUri) d.address else d.url.removePrefix("https://"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable { openDonation(context, d) },
+                    modifier = Modifier.clickable { openDonation(context, d); onOpened() },
                 )
             }
         }

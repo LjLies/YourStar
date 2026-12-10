@@ -60,6 +60,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Frågar vilka kodförråd du redan har stjärnmärkt…</string>
+    <string name="sort">Sortera</string>
+    <string name="sort_fewest_stars">Minst stjärnor först</string>
+    <string name="sort_most_stars">Flest stjärnor först</string>
+    <string name="sort_name">Namn</string>
+    <string name="scan_counting">Räknar stjärnor (%1$d av %2$d)…</string>
+    <string name="donate_opened">Donera (öppnat tidigare)</string>
     <string name="swipe_hint">Tryck på en stjärna för att stjärnmärka kodförrådet. Svep bort en app för att hoppa över den.</string>
     <string name="dismiss">Stäng</string>
     <string name="skipped_msg">%1$s hoppades över</string>

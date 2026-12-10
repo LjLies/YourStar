@@ -64,6 +64,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Consultando a qué repositorios ya has dado estrella…</string>
+    <string name="sort">Ordenar</string>
+    <string name="sort_fewest_stars">Menos estrellas primero</string>
+    <string name="sort_most_stars">Más estrellas primero</string>
+    <string name="sort_name">Nombre</string>
+    <string name="scan_counting">Contando estrellas (%1$d de %2$d)…</string>
+    <string name="donate_opened">Donar (ya abierto)</string>
     <string name="swipe_hint">Toca una estrella para dársela al repositorio. Desliza una app para omitirla.</string>
     <string name="dismiss">Cerrar</string>
     <string name="skipped_msg">%1$s omitida</string>

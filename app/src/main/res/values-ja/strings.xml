@@ -56,6 +56,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">スター済みのリポジトリを問い合わせています…</string>
+    <string name="sort">並べ替え</string>
+    <string name="sort_fewest_stars">スターが少ない順</string>
+    <string name="sort_most_stars">スターが多い順</string>
+    <string name="sort_name">名前</string>
+    <string name="scan_counting">スターを数えています（%1$d/%2$d）…</string>
+    <string name="donate_opened">寄付（以前に開きました）</string>
     <string name="swipe_hint">スターをタップすると、そのリポジトリにスターを付けます。アプリをスワイプするとスキップします。</string>
     <string name="dismiss">閉じる</string>
     <string name="skipped_msg">%1$s をスキップしました</string>

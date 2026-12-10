@@ -68,6 +68,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Sprawdzam, którym repozytoriom już dodano gwiazdkę…</string>
+    <string name="sort">Sortuj</string>
+    <string name="sort_fewest_stars">Najpierw najmniej gwiazdek</string>
+    <string name="sort_most_stars">Najpierw najwięcej gwiazdek</string>
+    <string name="sort_name">Nazwa</string>
+    <string name="scan_counting">Liczenie gwiazdek (%1$d z %2$d)…</string>
+    <string name="donate_opened">Wesprzyj (już otwarte)</string>
     <string name="swipe_hint">Dotknij gwiazdki, aby oznaczyć repozytorium. Przesuń aplikację w bok, aby ją pominąć.</string>
     <string name="dismiss">Zamknij</string>
     <string name="skipped_msg">Pominięto %1$s</string>

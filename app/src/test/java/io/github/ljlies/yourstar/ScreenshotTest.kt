@@ -47,7 +47,7 @@ class ScreenshotTest {
         AppRecord(
             "org.schabi.newpipe", "NewPipe", repoUrl = "https://github.com/TeamNewPipe/NewPipe", origin = fdroid,
             description = "A libre lightweight streaming front-end for Android.", stars = 36412,
-            fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe")),
+            fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Liberapay", "https://liberapay.com/TeamNewPipe")), donatedAt = 1,
         ),
         AppRecord(
             "com.fsck.k9", "K-9 Mail", repoUrl = "https://github.com/thunderbird/thunderbird-android", origin = fdroid,
@@ -87,7 +87,7 @@ class ScreenshotTest {
     }
 
     private fun main(state: UiState, name: String, dark: Boolean = false, filter: AppFilter = AppFilter.QUEUE) =
-        shoot(name, dark) { MainScreen(state, AppActions(), filter, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) }
+        shoot(name, dark) { MainScreen(state, AppActions(), filter, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {}) }
 
     private fun queue(state: UiState, name: String, dark: Boolean = false) = main(state, name, dark)
 
@@ -110,7 +110,7 @@ class ScreenshotTest {
         assumeTrue(dir != null)
         val current = androidx.compose.runtime.mutableStateOf(state)
         compose.mainClock.autoAdvance = false
-        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}) } } }
+        compose.setContent { YourStarTheme { StarrySky { MainScreen(current.value, AppActions(), AppFilter.QUEUE, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {}) } } }
         compose.mainClock.advanceTimeBy(500)
         current.value = state.copy(apps = apps.map { if (it.pkg == "org.schabi.newpipe") it.copy(status = Status.STARRED, starredByMe = true, stars = 36413) else it })
         compose.mainClock.advanceTimeBy(800)
@@ -178,7 +178,7 @@ class ScreenshotTest {
             description = "Star the repositories of the open-source apps on your phone",
         )
         shoot("16_details") {
-            MainScreen(state.copy(apps = apps + self), AppActions(), AppFilter.STARRED, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {})
+            MainScreen(state.copy(apps = apps + self), AppActions(), AppFilter.STARRED, androidx.compose.foundation.lazy.LazyListState(), {}, {}, {}, {}, {}, {})
             io.github.ljlies.yourstar.ui.AppDetailsSheet(self, state.copy(apps = apps + self), AppActions()) {}
         }
     }

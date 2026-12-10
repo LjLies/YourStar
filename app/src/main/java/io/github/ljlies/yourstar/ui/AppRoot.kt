@@ -109,7 +109,7 @@ fun AppRoot(vm: StarViewModel) {
                 Screen.MAIN -> MainScreen(
                     state, actions, filter, listStates.getOrPut(filter) { LazyListState() }, onFilter = { filter = it }, onRefresh = vm::scan,
                     onSettings = { screen = Screen.SETTINGS }, onAccounts = { openAccounts(Screen.MAIN) },
-                    onDismissTokenCard = vm::dismissTokenCard,
+                    onDismissTokenCard = vm::dismissTokenCard, onSort = vm::setSort,
                 )
                 Screen.SETTINGS -> SettingsScreen(
                     vm, onBack = { screen = Screen.MAIN }, onAccounts = { openAccounts(Screen.SETTINGS) },
@@ -127,7 +127,7 @@ fun AppRoot(vm: StarViewModel) {
 
     donateFor?.let { pkg ->
         state.apps.firstOrNull { it.pkg == pkg }?.takeIf { it.donations.isNotEmpty() }
-            ?.let { DonateSheet(it) { donateFor = null } }
+            ?.let { DonateSheet(it, onOpened = { vm.donated(pkg) }) { donateFor = null } }
     }
 
     // A star tapped where no account is connected yet: that site's own sign-in or token dialog,

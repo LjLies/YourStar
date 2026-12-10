@@ -68,6 +68,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Узнаю, каким репозиториям вы уже поставили звезду…</string>
+    <string name="sort">Сортировка</string>
+    <string name="sort_fewest_stars">Сначала с меньшим числом звёзд</string>
+    <string name="sort_most_stars">Сначала с большим числом звёзд</string>
+    <string name="sort_name">Название</string>
+    <string name="scan_counting">Подсчёт звёзд (%1$d из %2$d)…</string>
+    <string name="donate_opened">Пожертвовать (уже открывали)</string>
     <string name="swipe_hint">Нажмите на звезду, чтобы отметить репозиторий. Смахните приложение, чтобы пропустить его.</string>
     <string name="dismiss">Закрыть</string>
     <string name="skipped_msg">Пропущено: %1$s</string>

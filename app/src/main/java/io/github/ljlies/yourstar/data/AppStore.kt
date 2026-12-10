@@ -54,6 +54,8 @@ data class AppRecord(
     /** Ways to donate found in the repository (FUNDING.yml, funding.json), looked up at [donationsAt]. */
     val repoDonations: List<DonationLink> = emptyList(),
     val donationsAt: Long = 0,
+    /** When one of the ways to donate was last opened: the Donate button shows solid from then on. */
+    val donatedAt: Long = 0,
 ) {
     /** What the Donate button offers. */
     val donations: List<DonationLink> get() = fdroidDonations.ifEmpty { repoDonations }
@@ -72,6 +74,7 @@ data class AppRecord(
         if (fdroidDonations.isNotEmpty()) put("fdroidDonations", DonationLink.listToJson(fdroidDonations))
         if (repoDonations.isNotEmpty()) put("repoDonations", DonationLink.listToJson(repoDonations))
         put("donationsAt", donationsAt)
+        if (donatedAt != 0L) put("donatedAt", donatedAt)
     }
 
     companion object {
@@ -94,6 +97,7 @@ data class AppRecord(
             fdroidDonations = DonationLink.listFromJson(j.optJSONArray("fdroidDonations")),
             repoDonations = DonationLink.listFromJson(j.optJSONArray("repoDonations")),
             donationsAt = j.optLong("donationsAt"),
+            donatedAt = j.optLong("donatedAt"),
         )
     }
 }
@@ -176,7 +180,7 @@ object Matcher {
         // Apps no longer installed stay, so their decisions are remembered, unless there's nothing to remember
         for (rec in existing) {
             if (rec.pkg in out) continue
-            if (rec.repoUrl == null && rec.status == Status.QUEUE) continue
+            if (rec.repoUrl == null && rec.status == Status.QUEUE && rec.donatedAt == 0L) continue
             out[rec.pkg] = rec.copy(installed = false)
         }
         return out.values.toList()

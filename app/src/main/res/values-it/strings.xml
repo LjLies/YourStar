@@ -64,6 +64,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">Chiedo a quali repository hai già messo la stella…</string>
+    <string name="sort">Ordina</string>
+    <string name="sort_fewest_stars">Prima le meno stellate</string>
+    <string name="sort_most_stars">Prima le più stellate</string>
+    <string name="sort_name">Nome</string>
+    <string name="scan_counting">Conto le stelle (%1$d di %2$d)…</string>
+    <string name="donate_opened">Dona (già aperto)</string>
     <string name="swipe_hint">Tocca una stella per metterla al repository. Scorri via un\'app per saltarla.</string>
     <string name="dismiss">Chiudi</string>
     <string name="skipped_msg">%1$s saltata</string>

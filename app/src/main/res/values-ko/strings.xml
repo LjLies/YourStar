@@ -56,6 +56,12 @@
 
     <!-- Messages -->
     <string name="scan_stars">이미 스타를 누른 저장소를 확인하는 중…</string>
+    <string name="sort">정렬</string>
+    <string name="sort_fewest_stars">별이 적은 순</string>
+    <string name="sort_most_stars">별이 많은 순</string>
+    <string name="sort_name">이름</string>
+    <string name="scan_counting">별 개수 세는 중 (%2$d개 중 %1$d개)…</string>
+    <string name="donate_opened">후원하기 (이전에 열었음)</string>
     <string name="swipe_hint">스타를 누르면 저장소에 스타를 눌러요. 앱을 밀어서 치우면 건너뛰어요.</string>
     <string name="dismiss">닫기</string>
     <string name="skipped_msg">%1$s 건너뜀</string>
