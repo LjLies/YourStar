@@ -97,6 +97,9 @@ fun AppRoot(vm: StarViewModel) {
     }
     val openAccounts = { from: Screen -> accountsFrom = from; screen = Screen.ACCOUNTS }
 
+    // The Donate filter: look for ways to donate in the repositories not asked lately
+    LaunchedEffect(filter) { if (filter == AppFilter.DONATE) vm.findDonations() }
+
     // Back from another filter goes to the queue first
     BackHandler(enabled = screen == Screen.MAIN && filter != AppFilter.QUEUE) { filter = AppFilter.QUEUE }
     BackHandler(enabled = screen != Screen.MAIN) {

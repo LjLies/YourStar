@@ -62,7 +62,9 @@
     <string name="sort_name">이름</string>
     <string name="scan_counting">별 개수 세는 중 (%2$d개 중 %1$d개)…</string>
     <string name="donate_opened">후원하기 (이전에 열었음)</string>
-    <string name="donate_explained">후원 방법이 있지만 아직 열어 보지 않은 앱입니다. 일부는 F-Droid 저장소에 나와 있고, 나머지는 앱이 표시될 때 코드 저장소에서 찾습니다.</string>
+    <string name="donate_explained">후원 방법이 있지만 아직 열어 보지 않은 앱입니다. F-Droid 저장소에 나와 있거나 앱의 코드 저장소에서 찾은 것입니다.</string>
+    <string name="donate_searching">저장소에서 후원 방법을 찾는 중 (%2$s개 중 %1$s개)…</string>
+    <string name="donate_search_wifi">모바일 데이터 사용 중: 나머지 저장소는 Wi-Fi에서 확인합니다. (설정: 모바일 데이터에서 인덱스)</string>
     <string name="swipe_hint">스타를 누르면 저장소에 스타를 눌러요. 앱을 밀어서 치우면 건너뛰어요.</string>
     <string name="dismiss">닫기</string>
     <string name="skipped_msg">%1$s 건너뜀</string>

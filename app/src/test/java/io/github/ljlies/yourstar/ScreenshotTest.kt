@@ -32,6 +32,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import java.io.File
 
 /** Renders the screens to PNGs for a look; only when -Pscreenshots=DIR is given. */
@@ -119,6 +121,26 @@ class ScreenshotTest {
         File(dir!!, "13_just_starred.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Ways to donate found after the card is shown: frames of the button coming in. */
+    @Test fun donateArrives() {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        val plain = apps.first { it.pkg == "org.fdroid.fdroid" }
+        val current = androidx.compose.runtime.mutableStateOf(plain)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            YourStarTheme { StarrySky { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(12.dp)) { io.github.ljlies.yourstar.ui.AppCard(current.value, state, AppActions()) } } }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        current.value = plain.copy(repoDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Example", "https://example.org/donate")))
+        var t = 0L
+        for (at in listOf(0L, 16L, 150L, 300L, 500L, 900L)) {
+            compose.mainClock.advanceTimeBy(at - t); t = at
+            val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+            File(dir!!, "20_donate_arrives_$at.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
     @Test fun scanning() = queue(UiState(scanning = true, progress = "Reading F-Droid repositories (12 of 29)…"), "4_scanning")
 
     @Test fun welcome() = queue(UiState(), "5_welcome", dark = true)
@@ -132,7 +154,7 @@ class ScreenshotTest {
             if (it.pkg in setOf("org.fdroid.fdroid", "org.breezyweather", "com.fsck.k9"))
                 it.copy(fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Example", "https://example.org/donate")))
             else it
-        }),
+        }, donationSearch = io.github.ljlies.yourstar.DonationSearch(37, 142)),
         "19_donate_filter", filter = AppFilter.DONATE,
     )
 

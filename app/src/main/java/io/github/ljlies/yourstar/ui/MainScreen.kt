@@ -242,7 +242,8 @@ fun MainScreen(
                 list.isEmpty() && state.scanning -> Unit
                 list.isEmpty() && filter == AppFilter.QUEUE && state.lastScan == 0L -> Welcome(onRefresh)
                 list.isEmpty() && filter == AppFilter.QUEUE && q.isEmpty() -> AllDone(state) { onFilter(AppFilter.STARRED) }
-                list.isEmpty() -> Text(
+                // The Donate filter keeps its explanation, and how the search for more goes
+                list.isEmpty() && filter != AppFilter.DONATE -> Text(
                     stringResource(R.string.list_empty), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(24.dp),
                 )
@@ -255,10 +256,16 @@ fun MainScreen(
                         TokenCard(tokenHost, onAccounts, { onDismissTokenCard(tokenHost) }, Modifier.animateItem())
                     }
                     if (filter == AppFilter.DONATE) item("donate-help") {
-                        Text(
-                            stringResource(R.string.donate_explained), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 8.dp),
-                        )
+                        Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(R.string.donate_explained), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            state.donationSearch?.let {
+                                Text(
+                                    if (it.waitingForWifi) stringResource(R.string.donate_search_wifi)
+                                    else stringResource(R.string.donate_searching, "%d".format(it.done), "%d".format(it.total)),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
                     }
                     if (filter == AppFilter.NO_REPO) item("no-repo-help") {
                         Text(
@@ -380,14 +387,15 @@ fun AppCard(app: AppRecord, state: UiState, actions: AppActions, faded: Boolean 
                     if (app.archived) Tag(stringResource(R.string.tag_archived), icon = { Icon(Icons.Rounded.Archive, null, modifier = Modifier.size(13.dp)) })
                 }
             }
-            if (link != null) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            // At the top: a Donate button found later goes in below the star, which stays put
+            if (link != null) Column(Modifier.align(Alignment.Top), horizontalAlignment = Alignment.CenterHorizontally) {
                 StarButton(app, state, actions)
                 // Quiet next to the star; when found only after the card was shown (a lookup in
                 // the repository), it fades in instead of popping up
                 val hasDonations = app.donations.isNotEmpty()
                 val visible = remember(app.pkg) { MutableTransitionState(hasDonations) }
                 visible.targetState = hasDonations
-                AnimatedVisibility(visible, enter = fadeIn(tween(700)) + expandVertically(tween(400)), exit = fadeOut() + shrinkVertically()) {
+                AnimatedVisibility(visible, enter = fadeIn(tween(700)) + expandVertically(tween(400), expandFrom = Alignment.Top), exit = fadeOut() + shrinkVertically()) {
                     IconButton(onClick = { actions.donate(app) }, modifier = Modifier.padding(top = 2.dp).size(40.dp)) {
                         // Solid once a way to donate was opened
                         Icon(

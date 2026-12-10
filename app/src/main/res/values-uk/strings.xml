@@ -74,7 +74,9 @@
     <string name="sort_name">Назва</string>
     <string name="scan_counting">Підрахунок зірок (%1$d з %2$d)…</string>
     <string name="donate_opened">Пожертвувати (вже відкривали)</string>
-    <string name="donate_explained">Застосунки зі способом пожертвувати, який ви ще не відкривали. Частина береться з репозиторіїв F-Droid, решта знаходиться в репозиторіях коду, коли застосунки показуються.</string>
+    <string name="donate_explained">Застосунки зі способом пожертвувати, який ви ще не відкривали: з репозиторію F-Droid або знайденим у репозиторії застосунку.</string>
+    <string name="donate_searching">Пошук способів пожертвувати в репозиторіях (%1$s з %2$s)…</string>
+    <string name="donate_search_wifi">Мобільний інтернет: решту репозиторіїв буде перевірено через Wi-Fi. (Налаштування: Індекси через мобільні дані)</string>
     <string name="swipe_hint">Торкніться зірки, щоб відзначити репозиторій. Змахніть застосунок, щоб пропустити його.</string>
     <string name="dismiss">Закрити</string>
     <string name="skipped_msg">Пропущено: %1$s</string>

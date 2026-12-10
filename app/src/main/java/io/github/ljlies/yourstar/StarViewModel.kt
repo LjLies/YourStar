@@ -45,6 +45,9 @@ import java.util.concurrent.atomic.AtomicInteger
 /** How the lists are sorted. Fewest stars first by default: the apps that could use one the most. */
 enum class SortOrder { FEWEST_STARS, MOST_STARS, NAME }
 
+/** How far the look for ways to donate is: [done] apps of [total]. */
+data class DonationSearch(val done: Int, val total: Int, val waitingForWifi: Boolean = false)
+
 /** What's on screen. */
 data class UiState(
     val apps: List<AppRecord> = emptyList(),
@@ -66,6 +69,8 @@ data class UiState(
     /** Sites whose "add a token" card was closed. */
     val dismissedCards: Set<String> = emptySet(),
     val sort: SortOrder = SortOrder.FEWEST_STARS,
+    /** The Donate filter's look through the repositories, while it goes on (or waits for Wi-Fi). */
+    val donationSearch: DonationSearch? = null,
 ) {
     fun link(app: AppRecord): RepoLink? = app.repoUrl?.let { url -> RepoLink.parse(url) { hostForges[it] } }
 
@@ -420,24 +425,71 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Looks up the ways to donate in the app's repository, at most once a day, and only when no
      * F-Droid repository lists some (those come with the index, already on the phone). Called as
-     * apps scroll into view, so only the apps seen are looked up.
+     * apps scroll into view, so only the apps seen are looked up (and by [findDonations]).
      */
     fun loadDonations(pkg: String) {
+        viewModelScope.launch(Dispatchers.IO) { runCatching { fetchDonations(pkg, DAY) } }
+    }
+
+    /** Whether [app]'s repository can be asked for ways to donate (they're older than [maxAge]). */
+    private fun donationsDue(app: AppRecord, maxAge: Long): Boolean =
+        app.fdroidDonations.isEmpty() && _state.value.link(app)?.let { it.forge != Forge.OTHER } == true &&
+            System.currentTimeMillis() - app.donationsAt >= maxAge
+
+    /** Throws [Http.StatusException] for a site's error (too many requests…); offline is just skipped. */
+    private suspend fun fetchDonations(pkg: String, maxAge: Long) {
         val a = record(pkg) ?: return
-        if (a.fdroidDonations.isNotEmpty()) return
-        val link = _state.value.link(a)?.takeIf { it.forge != Forge.OTHER } ?: return
-        if (System.currentTimeMillis() - a.donationsAt < DAY) return
+        if (!donationsDue(a, maxAge)) return
+        val link = _state.value.link(a) ?: return
         if (!donationsLoading.add(pkg)) return
-        viewModelScope.launch(Dispatchers.IO) {
+        try {
+            infoLimit.withPermit {
+                val found = io.github.ljlies.yourstar.data.RepoFiles.donations(link)
+                change(pkg) { it.copy(repoDonations = found, donationsAt = System.currentTimeMillis()) }
+            }
+        } catch (e: io.github.ljlies.yourstar.data.Http.StatusException) {
+            throw e
+        } catch (_: IOException) {
+            // Offline: next time
+        } finally {
+            donationsLoading.remove(pkg)
+        }
+    }
+
+    private var donationSearch: kotlinx.coroutines.Job? = null
+
+    /**
+     * For the Donate filter: looks up the ways to donate of every app whose repository wasn't
+     * asked this week, one app at a time with a pause in between, so no site minds. Only while
+     * YourStar is on screen; on mobile data only if the index setting says to download anyway.
+     * A site that answers with an error (too many requests…) is left out until next time.
+     */
+    fun findDonations() {
+        if (donationSearch?.isActive == true) return
+        donationSearch = viewModelScope.launch(Dispatchers.IO) {
+            val todo = _state.value.apps.filter { it.installed && it.donatedAt == 0L && donationsDue(it, WEEK) }
+                .sortedBy { it.label.lowercase() }.map { it.pkg }
+            val failing = HashSet<String>()
             try {
-                infoLimit.withPermit {
-                    val found = io.github.ljlies.yourstar.data.RepoFiles.donations(link)
-                    change(pkg) { it.copy(repoDonations = found, donationsAt = System.currentTimeMillis()) }
+                todo.forEachIndexed { i, pkg ->
+                    foreground.first { it }
+                    if (metered() && settings.meteredIndexes != Settings.METERED_ALLOW) {
+                        _state.update { it.copy(donationSearch = DonationSearch(i, todo.size, waitingForWifi = true)) }
+                        return@launch
+                    }
+                    _state.update { it.copy(donationSearch = DonationSearch(i, todo.size)) }
+                    val host = record(pkg)?.let { _state.value.link(it)?.host } ?: return@forEachIndexed
+                    if (host in failing) return@forEachIndexed
+                    try {
+                        fetchDonations(pkg, WEEK)
+                    } catch (_: io.github.ljlies.yourstar.data.Http.StatusException) {
+                        failing += host
+                    }
+                    kotlinx.coroutines.delay(DONATION_SEARCH_PAUSE)
                 }
-            } catch (_: IOException) {
-                // Offline or the site's trouble: next time
+                _state.update { it.copy(donationSearch = null) }
             } finally {
-                donationsLoading.remove(pkg)
+                _state.update { if (it.donationSearch?.waitingForWifi == true) it else it.copy(donationSearch = null) }
             }
         }
     }
@@ -788,5 +840,8 @@ class StarViewModel(app: Application) : AndroidViewModel(app) {
         const val CODEBERG = "codeberg.org"
         const val DAY = 24 * 60 * 60 * 1000L
         const val RATE_LIMIT_PAUSE = 15 * 60 * 1000L
+        const val WEEK = 7 * DAY
+        /** Between two apps' repositories: each is up to six small requests. */
+        const val DONATION_SEARCH_PAUSE = 2_000L
     }
 }

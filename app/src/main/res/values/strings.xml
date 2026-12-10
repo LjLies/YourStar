@@ -68,7 +68,9 @@
     <string name="sort_name">Name</string>
     <string name="scan_counting">Counting stars (%1$d of %2$d)…</string>
     <string name="donate_opened">Donate (opened before)</string>
-    <string name="donate_explained">Apps with a way to donate that you haven’t opened yet. F-Droid repositories list some; the others are found in the repositories as their apps are shown.</string>
+    <string name="donate_explained">Apps with a way to donate that you haven’t opened yet: listed by an F-Droid repository, or found in the app’s own repository.</string>
+    <string name="donate_searching">Looking in the repositories for ways to donate (%1$s of %2$s)…</string>
+    <string name="donate_search_wifi">On mobile data: the remaining repositories will be looked at on Wi-Fi. (Settings: Indexes on mobile data)</string>
     <string name="swipe_hint">Tap a star to star the repository. Swipe an app away to skip it.</string>
     <string name="dismiss">Close</string>
     <string name="skipped_msg">Skipped %1$s</string>

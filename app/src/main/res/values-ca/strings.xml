@@ -70,7 +70,9 @@
     <string name="sort_name">Nom</string>
     <string name="scan_counting">Comptant estrelles (%1$d de %2$d)…</string>
     <string name="donate_opened">Dona (ja obert)</string>
-    <string name="donate_explained">Aplicacions amb una manera de fer donatius que encara no has obert. Alguns els indiquen els repositoris d’F-Droid; els altres es troben als repositoris a mesura que es mostren les aplicacions.</string>
+    <string name="donate_explained">Aplicacions amb una manera de fer donatius que encara no has obert: indicada per un repositori d’F-Droid o trobada al repositori de l’aplicació.</string>
+    <string name="donate_searching">S’estan cercant maneres de fer donatius als repositoris (%1$s de %2$s)…</string>
+    <string name="donate_search_wifi">Amb dades mòbils: la resta de repositoris es miraran amb Wi-Fi. (Configuració: Índexs amb dades mòbils)</string>
     <string name="swipe_hint">Toca una estrella per posar-la al repositori. Llisca una app cap a un costat per ometre-la.</string>
     <string name="dismiss">Tanca</string>
     <string name="skipped_msg">%1$s omesa</string>

@@ -70,7 +70,9 @@
     <string name="sort_name">Nombre</string>
     <string name="scan_counting">Contando estrellas (%1$d de %2$d)…</string>
     <string name="donate_opened">Donar (ya abierto)</string>
-    <string name="donate_explained">Apps con una forma de donar que aún no has abierto. Algunas las indican los repositorios de F-Droid; las demás se encuentran en los repositorios a medida que se muestran las apps.</string>
+    <string name="donate_explained">Apps con una forma de donar que aún no has abierto: indicada por un repositorio de F-Droid o encontrada en el repositorio de la app.</string>
+    <string name="donate_searching">Buscando formas de donar en los repositorios (%1$s de %2$s)…</string>
+    <string name="donate_search_wifi">Con datos móviles: los demás repositorios se consultarán con Wi-Fi. (Ajustes: Índices con datos móviles)</string>
     <string name="swipe_hint">Toca una estrella para dársela al repositorio. Desliza una app para omitirla.</string>
     <string name="dismiss">Cerrar</string>
     <string name="skipped_msg">%1$s omitida</string>

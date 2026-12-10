@@ -66,7 +66,9 @@
     <string name="sort_name">Naam</string>
     <string name="scan_counting">Sterren tellen (%1$d van %2$d)…</string>
     <string name="donate_opened">Doneren (eerder geopend)</string>
-    <string name="donate_explained">Apps met een manier om te doneren die je nog niet hebt geopend. Sommige staan in F-Droid-repositories; de rest wordt in de coderepositories gevonden zodra de apps worden getoond.</string>
+    <string name="donate_explained">Apps met een manier om te doneren die je nog niet hebt geopend: uit een F-Droid-repository, of gevonden in de repository van de app.</string>
+    <string name="donate_searching">Manieren om te doneren zoeken in de repositories (%1$s van %2$s)…</string>
+    <string name="donate_search_wifi">Mobiele data: de overige repositories worden via wifi bekeken. (Instellingen: Indexen via mobiele data)</string>
     <string name="swipe_hint">Tik op een ster om de repository een ster te geven. Veeg een app weg om hem over te slaan.</string>
     <string name="dismiss">Sluiten</string>
     <string name="skipped_msg">%1$s overgeslagen</string>
