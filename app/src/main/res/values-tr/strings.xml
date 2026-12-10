@@ -72,7 +72,8 @@
     <string name="channel_new_apps">Yeni uygulamalar</string>
     <string name="channel_new_apps_about">Bir süre önce yüklediğin uygulamalara yıldız verip vermeyeceğini sorar</string>
     <string name="new_app_title">%1$s hoşuna gitti mi?</string>
-    <string name="new_app_text">%1$s tarihinde yüklendi. %2$s üzerinde bir yıldız, geliştiricilerine emeklerinin takdir edildiğini gösterir.</string>
+    <string name="new_app_text">%1$s tarihinde yüklendi. Bir yıldız ya da küçük bir bağış, geliştiricilerine emeklerinin takdir edildiğini gösterir.</string>
+    <string name="new_app_text_star">%1$s tarihinde yüklendi. Bir yıldız, geliştiricilerine emeklerinin takdir edildiğini gösterir.</string>
     <string name="new_app_starred">%1$s yıldızlandı</string>
     <string name="new_app_star_failed">%1$s yıldızlanamadı</string>
     <string name="new_app_donate_too">Teşekkürler! Bir bağışla da desteklemek ister misin?</string>

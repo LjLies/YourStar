@@ -76,7 +76,8 @@
     <string name="channel_new_apps">Aplicacions noves</string>
     <string name="channel_new_apps_about">Pregunta si vols posar estrella a les aplicacions que vas instal·lar fa un temps</string>
     <string name="new_app_title">T’agrada %1$s?</string>
-    <string name="new_app_text">Instal·lada el %1$s. Una estrella a %2$s diu als desenvolupadors que la seva feina s’aprecia.</string>
+    <string name="new_app_text">Instal·lada el %1$s. Una estrella o un petit donatiu diu als desenvolupadors que la seva feina s’aprecia.</string>
+    <string name="new_app_text_star">Instal·lada el %1$s. Una estrella diu als desenvolupadors que la seva feina s’aprecia.</string>
     <string name="new_app_starred">Estrella posada a %1$s</string>
     <string name="new_app_star_failed">No s’ha pogut posar estrella a %1$s</string>
     <string name="new_app_donate_too">Gràcies! Vols donar-hi suport també amb un donatiu?</string>

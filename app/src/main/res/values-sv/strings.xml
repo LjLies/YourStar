@@ -72,7 +72,8 @@
     <string name="channel_new_apps">Nya appar</string>
     <string name="channel_new_apps_about">Frågar om appar du installerade för ett tag sedan ska få en stjärna</string>
     <string name="new_app_title">Gillar du %1$s?</string>
-    <string name="new_app_text">Installerad %1$s. En stjärna på %2$s visar utvecklarna att deras arbete uppskattas.</string>
+    <string name="new_app_text">Installerad %1$s. En stjärna eller en liten donation visar utvecklarna att deras arbete uppskattas.</string>
+    <string name="new_app_text_star">Installerad %1$s. En stjärna visar utvecklarna att deras arbete uppskattas.</string>
     <string name="new_app_starred">%1$s har fått en stjärna</string>
     <string name="new_app_star_failed">Kunde inte ge %1$s en stjärna</string>
     <string name="new_app_donate_too">Tack! Vill du stödja den med en donation också?</string>

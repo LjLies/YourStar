@@ -72,7 +72,8 @@
     <string name="channel_new_apps">برنامه‌های جدید</string>
     <string name="channel_new_apps_about">می‌پرسد آیا به برنامه‌هایی که مدتی پیش نصب کرده‌اید ستاره بدهید</string>
     <string name="new_app_title">از %1$s راضی هستید؟</string>
-    <string name="new_app_text">نصب‌شده در %1$s. یک ستاره در %2$s به توسعه‌دهندگانش نشان می‌دهد که کارشان قدر دانسته می‌شود.</string>
+    <string name="new_app_text">نصب‌شده در %1$s. یک ستاره یا کمک مالی کوچک به توسعه‌دهندگانش نشان می‌دهد که کارشان قدر دانسته می‌شود.</string>
+    <string name="new_app_text_star">نصب‌شده در %1$s. یک ستاره به توسعه‌دهندگانش نشان می‌دهد که کارشان قدر دانسته می‌شود.</string>
     <string name="new_app_starred">به %1$s ستاره داده شد</string>
     <string name="new_app_star_failed">نشد به %1$s ستاره داد</string>
     <string name="new_app_donate_too">ممنون! می‌خواهید با کمک مالی هم از آن حمایت کنید؟</string>

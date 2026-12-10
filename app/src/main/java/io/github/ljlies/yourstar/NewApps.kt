@@ -136,9 +136,10 @@ object NewApps {
 
     /** The question. */
     fun notify(context: Context, a: AppRecord, state: UiState) {
-        val link = state.link(a) ?: return
+        state.link(a) ?: return
         val date = DateFormat.getDateInstance(DateFormat.MEDIUM, context.resources.configuration.locales[0]).format(Date(a.installedAt))
-        val text = context.getString(R.string.new_app_text, date, link.display)
+        // Mentions donating only when there's a Donate button
+        val text = context.getString(if (a.donations.isNotEmpty()) R.string.new_app_text else R.string.new_app_text_star, date)
         // Expanded, it reads like the app's card: what it is, its stars and where it was found
         val facts = listOfNotNull(a.stars?.let { "★ " + formatCount(it) }, origin(context, a)).joinToString(" · ")
         val card = listOfNotNull(a.description?.let { shorten(it) }, facts.ifEmpty { null }, text).joinToString("\n")

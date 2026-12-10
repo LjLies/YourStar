@@ -80,7 +80,8 @@
     <string name="channel_new_apps">Новые приложения</string>
     <string name="channel_new_apps_about">Спрашивает, поставить ли звезду приложениям, установленным некоторое время назад</string>
     <string name="new_app_title">Нравится %1$s?</string>
-    <string name="new_app_text">Установлено %1$s. Звезда на %2$s покажет разработчикам, что их работу ценят.</string>
+    <string name="new_app_text">Установлено %1$s. Звезда или небольшое пожертвование покажет разработчикам, что их работу ценят.</string>
+    <string name="new_app_text_star">Установлено %1$s. Звезда покажет разработчикам, что их работу ценят.</string>
     <string name="new_app_starred">Звезда поставлена: %1$s</string>
     <string name="new_app_star_failed">Не удалось поставить звезду: %1$s</string>
     <string name="new_app_donate_too">Спасибо! Хотите поддержать и пожертвованием?</string>

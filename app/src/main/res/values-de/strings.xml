@@ -72,7 +72,8 @@
     <string name="channel_new_apps">Neue Apps</string>
     <string name="channel_new_apps_about">Fragt, ob Apps, die du vor einer Weile installiert hast, einen Stern bekommen sollen</string>
     <string name="new_app_title">Gefällt dir %1$s?</string>
-    <string name="new_app_text">Installiert am %1$s. Ein Stern auf %2$s zeigt den Entwicklern, dass ihre Arbeit geschätzt wird.</string>
+    <string name="new_app_text">Installiert am %1$s. Ein Stern oder eine kleine Spende zeigt den Entwicklern, dass ihre Arbeit geschätzt wird.</string>
+    <string name="new_app_text_star">Installiert am %1$s. Ein Stern zeigt den Entwicklern, dass ihre Arbeit geschätzt wird.</string>
     <string name="new_app_starred">%1$s mit Stern markiert</string>
     <string name="new_app_star_failed">%1$s konnte keinen Stern bekommen</string>
     <string name="new_app_donate_too">Danke! Möchtest du die App auch mit einer Spende unterstützen?</string>

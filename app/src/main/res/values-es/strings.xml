@@ -76,7 +76,8 @@
     <string name="channel_new_apps">Apps nuevas</string>
     <string name="channel_new_apps_about">Pregunta si dar estrella a las apps que instalaste hace un tiempo</string>
     <string name="new_app_title">¿Te gusta %1$s?</string>
-    <string name="new_app_text">Instalada el %1$s. Una estrella en %2$s les dice a sus desarrolladores que se aprecia.</string>
+    <string name="new_app_text">Instalada el %1$s. Una estrella o una pequeña donación les dice a sus desarrolladores que se aprecia.</string>
+    <string name="new_app_text_star">Instalada el %1$s. Una estrella les dice a sus desarrolladores que se aprecia.</string>
     <string name="new_app_starred">Estrella dada a %1$s</string>
     <string name="new_app_star_failed">No se pudo dar estrella a %1$s</string>
     <string name="new_app_donate_too">¡Gracias! ¿Quieres apoyarla también con una donación?</string>

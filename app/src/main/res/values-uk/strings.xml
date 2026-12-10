@@ -80,7 +80,8 @@
     <string name="channel_new_apps">Нові застосунки</string>
     <string name="channel_new_apps_about">Питає, чи поставити зірку застосункам, встановленим деякий час тому</string>
     <string name="new_app_title">Подобається %1$s?</string>
-    <string name="new_app_text">Встановлено %1$s. Зірка на %2$s покаже розробникам, що їхню роботу цінують.</string>
+    <string name="new_app_text">Встановлено %1$s. Зірка або невелика пожертва покаже розробникам, що їхню роботу цінують.</string>
+    <string name="new_app_text_star">Встановлено %1$s. Зірка покаже розробникам, що їхню роботу цінують.</string>
     <string name="new_app_starred">Зірку поставлено: %1$s</string>
     <string name="new_app_star_failed">Не вдалося поставити зірку: %1$s</string>
     <string name="new_app_donate_too">Дякуємо! Бажаєте підтримати ще й пожертвою?</string>

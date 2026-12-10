@@ -76,7 +76,8 @@
     <string name="channel_new_apps">Nouvelles applis</string>
     <string name="channel_new_apps_about">Demande s’il faut mettre une étoile aux applis installées il y a quelque temps</string>
     <string name="new_app_title">%1$s vous plaît ?</string>
-    <string name="new_app_text">Installée le %1$s. Une étoile sur %2$s montre à ses développeurs que leur travail est apprécié.</string>
+    <string name="new_app_text">Installée le %1$s. Une étoile ou un petit don montre à ses développeurs que leur travail est apprécié.</string>
+    <string name="new_app_text_star">Installée le %1$s. Une étoile montre à ses développeurs que leur travail est apprécié.</string>
     <string name="new_app_starred">Étoile ajoutée à %1$s</string>
     <string name="new_app_star_failed">Impossible d’ajouter une étoile à %1$s</string>
     <string name="new_app_donate_too">Merci ! Voulez-vous aussi la soutenir par un don ?</string>

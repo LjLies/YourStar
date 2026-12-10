@@ -68,7 +68,8 @@
     <string name="channel_new_apps">新应用</string>
     <string name="channel_new_apps_about">询问是否为一段时间前安装的应用加星标</string>
     <string name="new_app_title">喜欢 %1$s 吗？</string>
-    <string name="new_app_text">安装于 %1$s。在 %2$s 加个星标，让开发者知道他们的工作受到认可。</string>
+    <string name="new_app_text">安装于 %1$s。加个星标或小额捐助，让开发者知道他们的工作受到认可。</string>
+    <string name="new_app_text_star">安装于 %1$s。加个星标，让开发者知道他们的工作受到认可。</string>
     <string name="new_app_starred">已为 %1$s 加星标</string>
     <string name="new_app_star_failed">无法为 %1$s 加星标</string>
     <string name="new_app_donate_too">谢谢！也想捐助支持它吗？</string>

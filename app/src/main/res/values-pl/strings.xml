@@ -80,7 +80,8 @@
     <string name="channel_new_apps">Nowe aplikacje</string>
     <string name="channel_new_apps_about">Pyta, czy dać gwiazdkę aplikacjom zainstalowanym jakiś czas temu</string>
     <string name="new_app_title">Podoba się %1$s?</string>
-    <string name="new_app_text">Zainstalowano %1$s. Gwiazdka na %2$s pokaże twórcom, że ich praca jest doceniana.</string>
+    <string name="new_app_text">Zainstalowano %1$s. Gwiazdka lub mała darowizna pokaże twórcom, że ich praca jest doceniana.</string>
+    <string name="new_app_text_star">Zainstalowano %1$s. Gwiazdka pokaże twórcom, że ich praca jest doceniana.</string>
     <string name="new_app_starred">Dodano gwiazdkę: %1$s</string>
     <string name="new_app_star_failed">Nie udało się dodać gwiazdki: %1$s</string>
     <string name="new_app_donate_too">Dziękujemy! Chcesz też wesprzeć ją darowizną?</string>

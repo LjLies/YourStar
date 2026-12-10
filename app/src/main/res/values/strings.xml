@@ -74,7 +74,8 @@
     <string name="channel_new_apps">New apps</string>
     <string name="channel_new_apps_about">Asks whether to star apps you installed a while ago</string>
     <string name="new_app_title">Enjoying %1$s?</string>
-    <string name="new_app_text">Installed on %1$s. A star on %2$s tells its developers it’s appreciated.</string>
+    <string name="new_app_text">Installed on %1$s. A star or a small donation tells its developers it’s appreciated.</string>
+    <string name="new_app_text_star">Installed on %1$s. A star tells its developers it’s appreciated.</string>
     <string name="new_app_starred">Starred %1$s</string>
     <string name="new_app_star_failed">Couldn’t star %1$s</string>
     <string name="new_app_donate_too">Thanks! Want to support it with a donation too?</string>

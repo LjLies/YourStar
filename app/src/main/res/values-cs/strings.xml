@@ -80,7 +80,8 @@
     <string name="channel_new_apps">Nové aplikace</string>
     <string name="channel_new_apps_about">Ptá se, zda dát hvězdu aplikacím nainstalovaným před nějakou dobou</string>
     <string name="new_app_title">Líbí se vám %1$s?</string>
-    <string name="new_app_text">Nainstalováno %1$s. Hvězda na %2$s ukáže vývojářům, že si jejich práce vážíte.</string>
+    <string name="new_app_text">Nainstalováno %1$s. Hvězda nebo malý příspěvek ukáže vývojářům, že si jejich práce vážíte.</string>
+    <string name="new_app_text_star">Nainstalováno %1$s. Hvězda ukáže vývojářům, že si jejich práce vážíte.</string>
     <string name="new_app_starred">Hvězda přidána: %1$s</string>
     <string name="new_app_star_failed">Hvězdu se nepodařilo přidat: %1$s</string>
     <string name="new_app_donate_too">Děkujeme! Chcete ji podpořit i příspěvkem?</string>

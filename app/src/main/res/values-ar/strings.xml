@@ -88,7 +88,8 @@
     <string name="channel_new_apps">تطبيقات جديدة</string>
     <string name="channel_new_apps_about">يسأل هل تريد وضع نجمة على تطبيقات ثبّتها قبل مدة</string>
     <string name="new_app_title">هل يعجبك %1$s؟</string>
-    <string name="new_app_text">ثُبّت في %1$s. نجمة على %2$s تُخبر مطوّريه بأن عملهم موضع تقدير.</string>
+    <string name="new_app_text">ثُبّت في %1$s. نجمة أو تبرّع صغير يُخبر مطوّريه بأن عملهم موضع تقدير.</string>
+    <string name="new_app_text_star">ثُبّت في %1$s. نجمة تُخبر مطوّريه بأن عملهم موضع تقدير.</string>
     <string name="new_app_starred">وُضعت نجمة على %1$s</string>
     <string name="new_app_star_failed">تعذّر وضع نجمة على %1$s</string>
     <string name="new_app_donate_too">شكرًا! هل تريد دعمه بتبرّع أيضًا؟</string>

@@ -68,7 +68,8 @@
     <string name="channel_new_apps">新しいアプリ</string>
     <string name="channel_new_apps_about">少し前にインストールしたアプリにスターを付けるか尋ねます</string>
     <string name="new_app_title">%1$s はいかがですか？</string>
-    <string name="new_app_text">%1$s にインストールしました。%2$s にスターを付けると、開発者に感謝が伝わります。</string>
+    <string name="new_app_text">%1$s にインストールしました。スターや少額の寄付で、開発者に感謝が伝わります。</string>
+    <string name="new_app_text_star">%1$s にインストールしました。スターを付けると、開発者に感謝が伝わります。</string>
     <string name="new_app_starred">%1$s にスターを付けました</string>
     <string name="new_app_star_failed">%1$s にスターを付けられませんでした</string>
     <string name="new_app_donate_too">ありがとうございます！寄付でも応援しますか？</string>

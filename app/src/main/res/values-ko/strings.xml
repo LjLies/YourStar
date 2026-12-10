@@ -68,7 +68,8 @@
     <string name="channel_new_apps">새 앱</string>
     <string name="channel_new_apps_about">얼마 전에 설치한 앱에 별을 줄지 물어봅니다</string>
     <string name="new_app_title">%1$s 마음에 드시나요?</string>
-    <string name="new_app_text">%1$s에 설치했습니다. %2$s에 별을 주면 개발자에게 감사의 마음이 전해집니다.</string>
+    <string name="new_app_text">%1$s에 설치했습니다. 별이나 작은 후원으로 개발자에게 감사의 마음이 전해집니다.</string>
+    <string name="new_app_text_star">%1$s에 설치했습니다. 별을 주면 개발자에게 감사의 마음이 전해집니다.</string>
     <string name="new_app_starred">%1$s에 별을 주었습니다</string>
     <string name="new_app_star_failed">%1$s에 별을 줄 수 없습니다</string>
     <string name="new_app_donate_too">감사합니다! 후원으로도 응원하시겠어요?</string>

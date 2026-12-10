@@ -72,7 +72,8 @@
     <string name="channel_new_apps">Nieuwe apps</string>
     <string name="channel_new_apps_about">Vraagt of apps die je een tijdje geleden installeerde een ster moeten krijgen</string>
     <string name="new_app_title">Bevalt %1$s?</string>
-    <string name="new_app_text">Geïnstalleerd op %1$s. Een ster op %2$s laat de ontwikkelaars weten dat hun werk gewaardeerd wordt.</string>
+    <string name="new_app_text">Geïnstalleerd op %1$s. Een ster of een kleine donatie laat de ontwikkelaars weten dat hun werk gewaardeerd wordt.</string>
+    <string name="new_app_text_star">Geïnstalleerd op %1$s. Een ster laat de ontwikkelaars weten dat hun werk gewaardeerd wordt.</string>
     <string name="new_app_starred">%1$s heeft een ster</string>
     <string name="new_app_star_failed">Kon %1$s geen ster geven</string>
     <string name="new_app_donate_too">Bedankt! Wil je de app ook met een donatie steunen?</string>
