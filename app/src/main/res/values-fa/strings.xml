@@ -66,6 +66,7 @@
     <string name="sort_name">نام</string>
     <string name="scan_counting">در حال شمردن ستاره‌ها (%1$d از %2$d)…</string>
     <string name="donate_opened">کمک مالی (قبلاً باز شده)</string>
+    <string name="donate_explained">برنامه‌هایی که راهی برای کمک مالی دارند و هنوز آن را باز نکرده‌اید. برخی را مخزن‌های F-Droid فهرست می‌کنند؛ بقیه هنگام نمایش برنامه‌ها در مخزن‌های کد پیدا می‌شوند.</string>
     <string name="swipe_hint">روی ستاره بزنید تا به مخزن ستاره بدهید. برنامه را به کنار بکشید تا ردش کنید.</string>
     <string name="dismiss">بستن</string>
     <string name="skipped_msg">%1$s رد شد</string>

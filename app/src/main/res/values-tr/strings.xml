@@ -66,6 +66,7 @@
     <string name="sort_name">Ad</string>
     <string name="scan_counting">Yıldızlar sayılıyor (%1$d / %2$d)…</string>
     <string name="donate_opened">Bağış yap (daha önce açıldı)</string>
+    <string name="donate_explained">Henüz açmadığın bir bağış yolu olan uygulamalar. Bazılarını F-Droid depoları listeler; diğerleri uygulamalar gösterildikçe kod depolarında bulunur.</string>
     <string name="swipe_hint">Deposunu yıldızlamak için yıldıza dokunun. Atlamak için uygulamayı kaydırıp kaldırın.</string>
     <string name="dismiss">Kapat</string>
     <string name="skipped_msg">%1$s atlandı</string>

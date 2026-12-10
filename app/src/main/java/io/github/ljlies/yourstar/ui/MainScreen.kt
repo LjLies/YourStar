@@ -120,13 +120,15 @@ class AppActions(
     val donate: (AppRecord) -> Unit = {},
 )
 
-enum class AppFilter { QUEUE, STARRED, SKIPPED, NO_REPO }
+enum class AppFilter { QUEUE, STARRED, SKIPPED, DONATE, NO_REPO }
 
 /** The apps that belong under [filter] now. */
 fun UiState.filtered(filter: AppFilter): List<AppRecord> = when (filter) {
     AppFilter.QUEUE -> queue
     AppFilter.STARRED -> apps.filter { it.status == Status.STARRED && it.repoUrl != null }
     AppFilter.SKIPPED -> apps.filter { it.status == Status.SKIPPED && it.repoUrl != null }
+    // Starred or not: with a way to donate known, and none opened yet
+    AppFilter.DONATE -> apps.filter { it.installed && it.donatedAt == 0L && it.donations.isNotEmpty() }
     AppFilter.NO_REPO -> apps.filter { it.repoUrl == null && it.installed }
 }
 
@@ -135,6 +137,7 @@ private val AppFilter.label: Int
         AppFilter.QUEUE -> R.string.filter_queue
         AppFilter.STARRED -> R.string.filter_starred
         AppFilter.SKIPPED -> R.string.filter_skipped
+        AppFilter.DONATE -> R.string.donate
         AppFilter.NO_REPO -> R.string.filter_no_repo
     }
 
@@ -250,6 +253,12 @@ fun MainScreen(
                 ) {
                     if (tokenHost != null) item("token-card") {
                         TokenCard(tokenHost, onAccounts, { onDismissTokenCard(tokenHost) }, Modifier.animateItem())
+                    }
+                    if (filter == AppFilter.DONATE) item("donate-help") {
+                        Text(
+                            stringResource(R.string.donate_explained), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 8.dp),
+                        )
                     }
                     if (filter == AppFilter.NO_REPO) item("no-repo-help") {
                         Text(

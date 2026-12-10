@@ -74,6 +74,7 @@
     <string name="sort_name">Название</string>
     <string name="scan_counting">Подсчёт звёзд (%1$d из %2$d)…</string>
     <string name="donate_opened">Пожертвовать (уже открывали)</string>
+    <string name="donate_explained">Приложения со способом пожертвовать, который вы ещё не открывали. Часть берётся из репозиториев F-Droid, остальные находятся в репозиториях кода по мере показа приложений.</string>
     <string name="swipe_hint">Нажмите на звезду, чтобы отметить репозиторий. Смахните приложение, чтобы пропустить его.</string>
     <string name="dismiss">Закрыть</string>
     <string name="skipped_msg">Пропущено: %1$s</string>

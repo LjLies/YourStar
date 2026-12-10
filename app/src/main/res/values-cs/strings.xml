@@ -74,6 +74,7 @@
     <string name="sort_name">Název</string>
     <string name="scan_counting">Počítání hvězd (%1$d z %2$d)…</string>
     <string name="donate_opened">Přispět (už otevřeno)</string>
+    <string name="donate_explained">Aplikace se způsobem, jak přispět, který jste ještě neotevřeli. Některé uvádějí repozitáře F-Droid; ostatní se najdou v repozitářích, jakmile se aplikace zobrazí.</string>
     <string name="swipe_hint">Klepnutím na hvězdičku ji dáte repozitáři. Odsunutím aplikace stranou ji přeskočíte.</string>
     <string name="dismiss">Zavřít</string>
     <string name="skipped_msg">Přeskočeno: %1$s</string>

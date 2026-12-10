@@ -70,6 +70,7 @@
     <string name="sort_name">Nome</string>
     <string name="scan_counting">Contando estrelas (%1$d de %2$d)…</string>
     <string name="donate_opened">Doar (já aberto)</string>
+    <string name="donate_explained">Apps com uma forma de doar que você ainda não abriu. Algumas vêm dos repositórios F-Droid; as outras são encontradas nos repositórios à medida que os apps aparecem.</string>
     <string name="swipe_hint">Toque em uma estrela para dá-la ao repositório. Deslize um app para ignorá-lo.</string>
     <string name="dismiss">Fechar</string>
     <string name="skipped_msg">%1$s ignorado</string>

@@ -66,6 +66,7 @@
     <string name="sort_name">Name</string>
     <string name="scan_counting">Sterne werden gezählt (%1$d von %2$d)…</string>
     <string name="donate_opened">Spenden (schon geöffnet)</string>
+    <string name="donate_explained">Apps mit einer Spendenmöglichkeit, die du noch nicht geöffnet hast. Manche stehen in F-Droid-Paketquellen; die übrigen werden in den Repositorys gefunden, sobald die Apps angezeigt werden.</string>
     <string name="swipe_hint">Tippe auf einen Stern, um das Repository mit einem Stern zu markieren. Wische eine App weg, um sie zu überspringen.</string>
     <string name="dismiss">Schließen</string>
     <string name="skipped_msg">%1$s übersprungen</string>

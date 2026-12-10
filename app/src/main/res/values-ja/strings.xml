@@ -62,6 +62,7 @@
     <string name="sort_name">名前</string>
     <string name="scan_counting">スターを数えています（%1$d/%2$d）…</string>
     <string name="donate_opened">寄付（以前に開きました）</string>
+    <string name="donate_explained">寄付の方法があり、まだ開いていないアプリです。一部は F-Droid リポジトリに載っています。その他はアプリが表示されたときにコードリポジトリから見つかります。</string>
     <string name="swipe_hint">スターをタップすると、そのリポジトリにスターを付けます。アプリをスワイプするとスキップします。</string>
     <string name="dismiss">閉じる</string>
     <string name="skipped_msg">%1$s をスキップしました</string>

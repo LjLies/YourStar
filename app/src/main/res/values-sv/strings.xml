@@ -66,6 +66,7 @@
     <string name="sort_name">Namn</string>
     <string name="scan_counting">Räknar stjärnor (%1$d av %2$d)…</string>
     <string name="donate_opened">Donera (öppnat tidigare)</string>
+    <string name="donate_explained">Appar med ett sätt att donera som du inte har öppnat än. Vissa listas av F-Droid-förråd; resten hittas i kodförråden allteftersom apparna visas.</string>
     <string name="swipe_hint">Tryck på en stjärna för att stjärnmärka kodförrådet. Svep bort en app för att hoppa över den.</string>
     <string name="dismiss">Stäng</string>
     <string name="skipped_msg">%1$s hoppades över</string>

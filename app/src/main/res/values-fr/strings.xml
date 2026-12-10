@@ -70,6 +70,7 @@
     <string name="sort_name">Nom</string>
     <string name="scan_counting">Comptage des étoiles (%1$d sur %2$d)…</string>
     <string name="donate_opened">Faire un don (déjà ouvert)</string>
+    <string name="donate_explained">Applis proposant un moyen de faire un don que vous n’avez pas encore ouvert. Certains sont listés par les dépôts F-Droid ; les autres sont trouvés dans les dépôts de code à mesure que les applis s’affichent.</string>
     <string name="swipe_hint">Touchez une étoile pour en mettre une au dépôt. Faites glisser une appli pour l\'ignorer.</string>
     <string name="dismiss">Fermer</string>
     <string name="skipped_msg">%1$s ignorée</string>

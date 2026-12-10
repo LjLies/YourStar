@@ -127,6 +127,15 @@ class ScreenshotTest {
 
     @Test fun starred() = main(state, "7_starred", filter = AppFilter.STARRED)
 
+    @Test fun donateFilter() = main(
+        state.copy(apps = apps.map {
+            if (it.pkg in setOf("org.fdroid.fdroid", "org.breezyweather", "com.fsck.k9"))
+                it.copy(fdroidDonations = listOf(io.github.ljlies.yourstar.data.DonationLink("Example", "https://example.org/donate")))
+            else it
+        }),
+        "19_donate_filter", filter = AppFilter.DONATE,
+    )
+
     @Test fun noRepo() = main(state, "8_no_repo", dark = true, filter = AppFilter.NO_REPO)
 
     private fun vm(): StarViewModel {

@@ -62,6 +62,7 @@
     <string name="sort_name">名称</string>
     <string name="scan_counting">正在统计星标（%1$d/%2$d）…</string>
     <string name="donate_opened">捐助（曾经打开过）</string>
+    <string name="donate_explained">有捐助方式、但你还没打开过的应用。部分由 F-Droid 软件源列出，其余会在应用显示时从代码仓库中找到。</string>
     <string name="swipe_hint">点按星标即可为仓库标星。滑走应用即可跳过。</string>
     <string name="dismiss">关闭</string>
     <string name="skipped_msg">已跳过 %1$s</string>
