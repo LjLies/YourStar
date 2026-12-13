@@ -1,0 +1,1 @@
+• F-Droid repositories are kept up to date by downloading only what changed, when the repository offers it, instead of the whole index: much less data.
