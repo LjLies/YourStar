@@ -65,8 +65,8 @@
     <string name="sort">Sort</string>
     <string name="sort_fewest_stars">Fewest stars first</string>
     <string name="sort_most_stars">Most stars first</string>
-    <string name="sort_newest">Recently installed first</string>
-    <string name="sort_oldest">Earliest installed first</string>
+    <string name="sort_newest">Newest installs first</string>
+    <string name="sort_oldest">Oldest installs first</string>
     <string name="sort_name">Name</string>
     <string name="scan_counting">Counting stars (%1$d of %2$d)…</string>
     <string name="donate_opened">Donate (opened before)</string>

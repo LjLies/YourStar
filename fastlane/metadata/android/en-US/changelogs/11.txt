@@ -1,1 +1,1 @@
-• Sort by when apps were installed: most recent first, or earliest first.
+• Sort by install date: newest or oldest installs first.
