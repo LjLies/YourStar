@@ -1,0 +1,1 @@
+• I repository F-Droid si aggiornano scaricando solo ciò che è cambiato, quando il repository lo permette, invece dell'intero indice: molti meno dati.
