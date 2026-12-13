@@ -71,6 +71,8 @@
     <string name="sort">Seřadit</string>
     <string name="sort_fewest_stars">Nejméně hvězd nejdřív</string>
     <string name="sort_most_stars">Nejvíce hvězd nejdřív</string>
+    <string name="sort_newest">Nejnověji nainstalované nejdřív</string>
+    <string name="sort_oldest">Nejdéle nainstalované nejdřív</string>
     <string name="sort_name">Název</string>
     <string name="scan_counting">Počítání hvězd (%1$d z %2$d)…</string>
     <string name="donate_opened">Přispět (už otevřeno)</string>

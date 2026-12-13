@@ -71,6 +71,8 @@
     <string name="sort">Сортування</string>
     <string name="sort_fewest_stars">Спочатку з меншою кількістю зірок</string>
     <string name="sort_most_stars">Спочатку з більшою кількістю зірок</string>
+    <string name="sort_newest">Спочатку нещодавно встановлені</string>
+    <string name="sort_oldest">Спочатку давно встановлені</string>
     <string name="sort_name">Назва</string>
     <string name="scan_counting">Підрахунок зірок (%1$d з %2$d)…</string>
     <string name="donate_opened">Пожертвувати (вже відкривали)</string>

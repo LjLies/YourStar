@@ -63,6 +63,8 @@
     <string name="sort">Sorteren</string>
     <string name="sort_fewest_stars">Minste sterren eerst</string>
     <string name="sort_most_stars">Meeste sterren eerst</string>
+    <string name="sort_newest">Laatst geïnstalleerd eerst</string>
+    <string name="sort_oldest">Eerst geïnstalleerd eerst</string>
     <string name="sort_name">Naam</string>
     <string name="scan_counting">Sterren tellen (%1$d van %2$d)…</string>
     <string name="donate_opened">Doneren (eerder geopend)</string>

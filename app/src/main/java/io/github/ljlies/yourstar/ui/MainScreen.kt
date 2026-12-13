@@ -191,6 +191,9 @@ fun MainScreen(
                 // Unknown counts last either way
                 SortOrder.FEWEST_STARS -> l.sortedWith(compareBy({ stars(it) == null }, { stars(it) }, { it.label.lowercase() }))
                 SortOrder.MOST_STARS -> l.sortedWith(compareBy({ stars(it) == null }, { -(stars(it) ?: 0) }, { it.label.lowercase() }))
+                // By when they were installed; unknown dates (apps no longer installed) last either way
+                SortOrder.NEWEST -> l.sortedWith(compareBy({ it.installedAt == 0L }, { -it.installedAt }, { it.label.lowercase() }))
+                SortOrder.OLDEST -> l.sortedWith(compareBy({ it.installedAt == 0L }, { it.installedAt }, { it.label.lowercase() }))
                 SortOrder.NAME -> l.sortedBy { it.label.lowercase() }
             }
         }
@@ -429,6 +432,8 @@ private fun SortMenu(sort: SortOrder, onSort: (SortOrder) -> Unit) {
                     Text(stringResource(when (o) {
                         SortOrder.FEWEST_STARS -> R.string.sort_fewest_stars
                         SortOrder.MOST_STARS -> R.string.sort_most_stars
+                        SortOrder.NEWEST -> R.string.sort_newest
+                        SortOrder.OLDEST -> R.string.sort_oldest
                         SortOrder.NAME -> R.string.sort_name
                     }))
                 },
