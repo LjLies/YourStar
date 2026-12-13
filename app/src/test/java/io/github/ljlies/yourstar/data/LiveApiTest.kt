@@ -27,6 +27,25 @@ class LiveApiTest {
         assertTrue(FdroidIndex.fetch("https://ljlies.github.io/LjL-Droid/repo", idx) === idx)
     }
 
+    /**
+     * A diff applied to the current index changes nothing (a merge patch applied twice is the same
+     * as once), so the oldest diff each repository offers must bring a copy labelled with its
+     * version to exactly the current index: that shows the diff is found, downloaded, checked and
+     * read, and that it holds everything needed.
+     */
+    @Test fun indexV2Diffs() {
+        for (base in listOf("https://apt.izzysoft.de/fdroid/repo", "https://f-droid.org/repo")) {
+            val entry = org.json.JSONObject(Http.request("$base/entry.json").body)
+            val version = "v2:" + entry.getLong("timestamp")
+            val oldest = entry.getJSONObject("diffs").keys().asSequence().minOf { it.toLong() }
+            // A server still on an older index can answer: that copy is labelled as what it is, and tried again
+            val (full, updated) = (1..5).asSequence().map {
+                FdroidIndex.fetch(base, null).let { f -> f to FdroidIndex.viaDiff(base, entry, f.copy(version = "v2:$oldest")) }
+            }.firstOrNull { (f, u) -> f.version == version && u?.version == version } ?: error("$base: never at $version")
+            assertEquals(base, full, updated)
+        }
+    }
+
     @Test fun indexV1() {
         val idx = FdroidIndex.fetch("https://jak-linux.org/fdroid/repo", null)
         assertTrue(idx.version.startsWith("v1:"))

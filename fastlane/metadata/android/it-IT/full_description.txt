@@ -1,15 +1,17 @@
-<p>YourStar passa in rassegna le app open source installate sul telefono, così puoi mettere una stella ai loro repository su GitHub, GitLab, Codeberg e simili.</p>
-<p>Le app ancora senza stella aspettano in coda. Tocca la stella di un'app per metterla al suo repository (diventa piena quando il sito lo conferma; toccala di nuovo per toglierla), o scorri via l'app per saltarla. Le app a cui hai già messo la stella sul loro sito vanno direttamente tra quelle con stella. Ogni app resta sotto il suo filtro (In coda, Con stella, Saltate, Senza repository), dove puoi cambiare idea.</p>
+<p>Le app ancora senza stella aspettano in coda, prima quelle con meno stelle. Tocca la stella di un'app per metterla al suo repository, o scorri via l'app per saltarla. Le app a cui hai già messo la stella sul loro sito vanno direttamente tra quelle con stella.</p>
+<p>Qualche tempo dopo che installi un'app, una notifica ti chiede se vuoi metterle una stella.</p>
 <p><b>Da dove vengono i repository</b></p>
 <ul>
-<li>Repository F-Droid: F-Droid, IzzyOnDroid e una trentina di quelli dei singoli progetti, tutti modificabili. I loro indici dicono dov'è il codice sorgente di ogni app.</li>
-<li>Obtainium: importa il suo file di esportazione, e arrivano le app che segue da GitHub, GitLab, Codeberg…</li>
+<li>Repository F-Droid: F-Droid, IzzyOnDroid, l'Archivio di F-Droid e una trentina di quelli dei singoli progetti, tutti modificabili.</li>
+<li>Obtainium: importa il suo file di esportazione.</li>
 <li>Nomi dei pacchetti: io.github.utente.app è spesso github.com/utente/app, usato se quel repository esiste.</li>
 <li>A mano: aggiungi o cambia il repository di qualsiasi app.</li>
 </ul>
 <p><b>Le stelle</b></p>
 <ul>
-<li>Su GitHub, GitLab (gitlab.com e installazioni proprie, ad es. KDE, GNOME) e Forgejo/Gitea (Codeberg e installazioni proprie) la stella si mette direttamente, accedendo (GitHub, gitlab.com), o con un token di accesso del tuo account.</li>
+<li>Su GitHub, GitLab (gitlab.com e installazioni proprie, ad es. KDE, GNOME) e Forgejo/Gitea (Codeberg e installazioni proprie) la stella si mette direttamente, accedendo (GitHub, gitlab.com, Codeberg), o con un token di accesso del tuo account.</li>
 <li>Altrove, o senza token, la stella apre il repository nel browser per metterla lì.</li>
 </ul>
+<p><b>Le donazioni</b></p>
+<p>Il filtro Dona elenca le app che hanno un modo per ricevere donazioni, dalla loro scheda F-Droid o dal loro repository.</p>
 <p>I token restano sul telefono, cifrati con una chiave nel Keystore di Android.</p>
