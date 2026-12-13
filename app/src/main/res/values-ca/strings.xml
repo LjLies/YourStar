@@ -67,6 +67,8 @@
     <string name="sort">Ordena</string>
     <string name="sort_fewest_stars">Primer les que tenen menys estrelles</string>
     <string name="sort_most_stars">Primer les que tenen més estrelles</string>
+    <string name="sort_newest">Primer les instal·lades més recentment</string>
+    <string name="sort_oldest">Primer les instal·lades fa més temps</string>
     <string name="sort_name">Nom</string>
     <string name="scan_counting">Comptant estrelles (%1$d de %2$d)…</string>
     <string name="donate_opened">Dona (ja obert)</string>

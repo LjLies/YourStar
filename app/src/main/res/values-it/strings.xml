@@ -67,6 +67,8 @@
     <string name="sort">Ordina</string>
     <string name="sort_fewest_stars">Prima le meno stellate</string>
     <string name="sort_most_stars">Prima le più stellate</string>
+    <string name="sort_newest">Prima le installate più di recente</string>
+    <string name="sort_oldest">Prima le installate da più tempo</string>
     <string name="sort_name">Nome</string>
     <string name="scan_counting">Conto le stelle (%1$d di %2$d)…</string>
     <string name="donate_opened">Dona (già aperto)</string>

@@ -63,6 +63,8 @@
     <string name="sort">مرتب‌سازی</string>
     <string name="sort_fewest_stars">اول کم‌ستاره‌ترها</string>
     <string name="sort_most_stars">اول پرستاره‌ترها</string>
+    <string name="sort_newest">اول تازه‌نصب‌شده‌ها</string>
+    <string name="sort_oldest">اول قدیمی‌ترین نصب‌ها</string>
     <string name="sort_name">نام</string>
     <string name="scan_counting">در حال شمردن ستاره‌ها (%1$d از %2$d)…</string>
     <string name="donate_opened">کمک مالی (قبلاً باز شده)</string>

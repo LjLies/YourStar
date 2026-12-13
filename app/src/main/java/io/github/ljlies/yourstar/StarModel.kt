@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 /** How the lists are sorted. Fewest stars first by default: the apps that could use one the most. */
-enum class SortOrder { FEWEST_STARS, MOST_STARS, NAME }
+enum class SortOrder { FEWEST_STARS, MOST_STARS, NEWEST, OLDEST, NAME }
 
 /** How far the look for ways to donate is: [done] apps of [total]. */
 data class DonationSearch(val done: Int, val total: Int, val waitingForWifi: Boolean = false)

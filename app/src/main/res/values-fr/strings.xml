@@ -67,6 +67,8 @@
     <string name="sort">Trier</string>
     <string name="sort_fewest_stars">Moins d’étoiles d’abord</string>
     <string name="sort_most_stars">Plus d’étoiles d’abord</string>
+    <string name="sort_newest">Installées le plus récemment d’abord</string>
+    <string name="sort_oldest">Installées depuis le plus longtemps d’abord</string>
     <string name="sort_name">Nom</string>
     <string name="scan_counting">Comptage des étoiles (%1$d sur %2$d)…</string>
     <string name="donate_opened">Faire un don (déjà ouvert)</string>

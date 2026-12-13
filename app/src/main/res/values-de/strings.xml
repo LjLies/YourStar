@@ -63,6 +63,8 @@
     <string name="sort">Sortieren</string>
     <string name="sort_fewest_stars">Wenigste Sterne zuerst</string>
     <string name="sort_most_stars">Meiste Sterne zuerst</string>
+    <string name="sort_newest">Zuletzt installierte zuerst</string>
+    <string name="sort_oldest">Zuerst installierte zuerst</string>
     <string name="sort_name">Name</string>
     <string name="scan_counting">Sterne werden gezählt (%1$d von %2$d)…</string>
     <string name="donate_opened">Spenden (schon geöffnet)</string>

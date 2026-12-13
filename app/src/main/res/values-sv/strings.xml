@@ -63,6 +63,8 @@
     <string name="sort">Sortera</string>
     <string name="sort_fewest_stars">Minst stjärnor först</string>
     <string name="sort_most_stars">Flest stjärnor först</string>
+    <string name="sort_newest">Senast installerade först</string>
+    <string name="sort_oldest">Tidigast installerade först</string>
     <string name="sort_name">Namn</string>
     <string name="scan_counting">Räknar stjärnor (%1$d av %2$d)…</string>
     <string name="donate_opened">Donera (öppnat tidigare)</string>

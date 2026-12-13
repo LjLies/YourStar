@@ -15,7 +15,7 @@ repositories on GitHub, GitLab, Codeberg and the like, or donate.
 The main screen lists the apps under one filter: **Queue** (not starred yet, nor skipped),
 **Starred**, **Skipped**, **Donate** (apps with a way to donate you haven't opened yet) and
 **No repository**. They're sorted by **fewest stars first**, so the apps that could use a star the
-most come first; the sort button also offers most stars first, or by name. Next to each app is its repository's **star**:
+most come first; the sort button also offers most stars first, most or least recently installed, or by name. Next to each app is its repository's **star**:
 outline when it isn't starred, solid when it is. Tapping it stars or unstars the repository, and it
 turns solid only once the site has confirmed it. **Swiping** an app away skips it (in Skipped, puts
 it back in the queue); the snackbar can undo that. Swiping never changes anything on the site.

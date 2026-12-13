@@ -59,6 +59,8 @@
     <string name="sort">정렬</string>
     <string name="sort_fewest_stars">별이 적은 순</string>
     <string name="sort_most_stars">별이 많은 순</string>
+    <string name="sort_newest">최근 설치한 순</string>
+    <string name="sort_oldest">오래전에 설치한 순</string>
     <string name="sort_name">이름</string>
     <string name="scan_counting">별 개수 세는 중 (%2$d개 중 %1$d개)…</string>
     <string name="donate_opened">후원하기 (이전에 열었음)</string>
