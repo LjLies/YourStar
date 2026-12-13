@@ -1,4 +1,3 @@
-<p>YourStar gaat langs de open source apps op je telefoon, zodat je hun repositories op GitHub, GitLab, Codeberg en dergelijke een ster kunt geven, of aan ze kunt doneren.</p>
 <p>De apps zonder ster wachten in een wachtrij, die met de minste sterren eerst. Tik op de ster van een app om zijn repository een ster te geven, of veeg de app weg om hem over te slaan. Apps waaraan je op hun site al een ster gaf, gaan meteen naar Met ster.</p>
 <p>Een tijdje nadat je een app installeert, vraagt een melding of je hem een ster wilt geven.</p>
 <p><b>Waar de repositories vandaan komen</b></p>

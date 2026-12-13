@@ -1,4 +1,3 @@
-<p>O YourStar percorre os apps de código aberto instalados no seu celular, para você dar estrela aos repositórios deles no GitHub, GitLab, Codeberg e similares, ou fazer uma doação.</p>
 <p>Os apps ainda sem estrela esperam em uma fila, primeiro os com menos estrelas. Toque na estrela de um app para dar estrela ao repositório dele, ou deslize o app para ignorá-lo. Os apps que você já marcou com estrela no site vão direto para Com estrela.</p>
 <p>Algum tempo depois de você instalar um app, uma notificação pergunta se você quer dar uma estrela a ele.</p>
 <p><b>De onde vêm os repositórios</b></p>

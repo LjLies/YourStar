@@ -1,4 +1,3 @@
-<p>YourStar passe en revue les applis open source installées sur votre téléphone, pour que vous puissiez mettre une étoile à leurs dépôts sur GitHub, GitLab, Codeberg et autres, ou leur faire un don.</p>
 <p>Les applis pas encore étoilées attendent dans une file, celles qui ont le moins d'étoiles d'abord. Touchez l'étoile d'une appli pour mettre une étoile à son dépôt, ou faites glisser l'appli pour l'ignorer. Les applis auxquelles vous avez déjà mis une étoile sur leur site vont directement dans Étoilées.</p>
 <p>Quelque temps après l'installation d'une appli, une notification vous demande si vous voulez lui mettre une étoile.</p>
 <p><b>D'où viennent les dépôts</b></p>

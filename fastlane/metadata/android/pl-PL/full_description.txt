@@ -1,4 +1,3 @@
-<p>YourStar przegląda aplikacje open source zainstalowane na telefonie, aby można było dodać gwiazdkę ich repozytoriom na GitHub, GitLab, Codeberg i podobnych albo je wesprzeć.</p>
 <p>Aplikacje bez gwiazdki czekają w kolejce, najpierw te z najmniejszą liczbą gwiazdek. Dotknij gwiazdki aplikacji, aby oznaczyć jej repozytorium, albo przesuń aplikację w bok, aby ją pominąć. Aplikacje, które mają już Twoją gwiazdkę w serwisie, trafiają od razu do „Z gwiazdką”.</p>
 <p>Jakiś czas po zainstalowaniu aplikacji powiadomienie zapyta, czy chcesz dodać jej gwiazdkę.</p>
 <p><b>Skąd się biorą repozytoria</b></p>

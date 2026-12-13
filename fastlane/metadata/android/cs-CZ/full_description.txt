@@ -1,4 +1,3 @@
-<p>YourStar projde open-source aplikace nainstalované ve vašem telefonu, takže můžete dát hvězdičku jejich repozitářům na GitHubu, GitLabu, Codebergu a podobně, nebo jim přispět.</p>
 <p>Aplikace bez hvězdičky čekají ve frontě, nejdřív ty s nejméně hvězdičkami. Klepnutím na hvězdičku aplikace dáte hvězdičku jejímu repozitáři, nebo aplikaci odsunutím stranou přeskočíte. Aplikace, kterým jste už dali hvězdičku na jejich webu, rovnou přejdou mezi S hvězdičkou.</p>
 <p>Nějakou dobu po instalaci aplikace se vás oznámení zeptá, jestli jí chcete dát hvězdičku.</p>
 <p><b>Odkud repozitáře pocházejí</b></p>

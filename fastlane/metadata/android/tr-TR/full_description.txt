@@ -1,4 +1,3 @@
-<p>YourStar telefonunuzda yüklü açık kaynaklı uygulamaları gözden geçirir; böylece depolarını GitHub, GitLab, Codeberg ve benzerlerinde yıldızlayabilir ya da onlara bağış yapabilirsiniz.</p>
 <p>Henüz yıldızlanmamış uygulamalar, en az yıldızlılar önce olmak üzere bir sırada bekler. Bir uygulamanın deposunu yıldızlamak için yıldızına dokunun ya da atlamak için uygulamayı kaydırıp kaldırın. Sitesinde zaten yıldızladığınız uygulamalar doğrudan Yıldızlı bölümüne gider.</p>
 <p>Bir uygulamayı yükledikten bir süre sonra, bir bildirim onu yıldızlamak isteyip istemediğinizi sorar.</p>
 <p><b>Depolar nereden geliyor</b></p>

@@ -1,4 +1,3 @@
-<p>YourStar passa in rassegna le app open source installate sul telefono, così puoi mettere una stella ai loro repository su GitHub, GitLab, Codeberg e simili, o fare una donazione.</p>
 <p>Le app ancora senza stella aspettano in coda, prima quelle con meno stelle. Tocca la stella di un'app per metterla al suo repository, o scorri via l'app per saltarla. Le app a cui hai già messo la stella sul loro sito vanno direttamente tra quelle con stella.</p>
 <p>Qualche tempo dopo che installi un'app, una notifica ti chiede se vuoi metterle una stella.</p>
 <p><b>Da dove vengono i repository</b></p>

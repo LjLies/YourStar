@@ -1,4 +1,3 @@
-<p>YourStar repasa las apps de código abierto instaladas en tu móvil, para que puedas dar estrella a sus repositorios en GitHub, GitLab, Codeberg y similares, o hacerles una donación.</p>
 <p>Las apps sin estrella aún esperan en una cola, primero las que tienen menos estrellas. Toca la estrella de una app para dar estrella a su repositorio, o desliza la app para omitirla. Las apps a las que ya diste estrella en su sitio pasan directamente a Con estrella.</p>
 <p>Un tiempo después de instalar una app, una notificación te pregunta si quieres darle una estrella.</p>
 <p><b>De dónde vienen los repositorios</b></p>

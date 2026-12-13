@@ -1,4 +1,3 @@
-<p>YourStar geht die auf deinem Handy installierten Open-Source-Apps durch, damit du ihren Repositories auf GitHub, GitLab, Codeberg und Ähnlichen einen Stern geben oder für sie spenden kannst.</p>
 <p>Die Apps ohne Stern warten in einer Warteschlange, die mit den wenigsten Sternen zuerst. Tippe auf den Stern einer App, um ihr Repository mit einem Stern zu markieren, oder wische die App weg, um sie zu überspringen. Apps, denen du auf ihrer Seite schon einen Stern gegeben hast, landen direkt bei „Mit Stern“.</p>
 <p>Einige Zeit nachdem du eine App installiert hast, fragt dich eine Benachrichtigung, ob du ihr einen Stern geben möchtest.</p>
 <p><b>Woher die Repositories kommen</b></p>

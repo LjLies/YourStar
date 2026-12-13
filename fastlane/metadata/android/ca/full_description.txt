@@ -1,4 +1,3 @@
-<p>YourStar repassa les apps de codi obert instal·lades al teu telèfon, perquè puguis posar una estrella als seus repositoris a GitHub, GitLab, Codeberg i similars, o fer-hi una donació.</p>
 <p>Les apps que encara no tenen estrella esperen en una cua, primer les que en tenen menys. Toca l'estrella d'una app per posar-la al seu repositori, o llisca l'app cap a un costat per ometre-la. Les apps a les quals ja has posat estrella al seu lloc van directament a Amb estrella.</p>
 <p>Un temps després d'instal·lar una app, una notificació et pregunta si li vols posar una estrella.</p>
 <p><b>D'on surten els repositoris</b></p>
