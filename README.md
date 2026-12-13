@@ -12,8 +12,7 @@ repositories on GitHub, GitLab, Codeberg and the like, or donate.
 
 ## Installing
 
-- **F-Droid:** from the [LjL-Droid](https://github.com/LjLies/LjL-Droid) repository, with "unstable
-  updates" on (once the app has been added there).
+- **F-Droid:** from the [LjL-Droid](https://github.com/LjLies/LjL-Droid) repository.
 - **APK:** from the [releases](https://github.com/LjLies/YourStar/releases), or a debug build from
   the latest run under Actions.
 
@@ -38,10 +37,10 @@ Some time after you install an app (a week by default), a notification asks whet
 1. An address you typed for it (All apps → the app → Change the repository).
 2. **F-Droid indexes**: F-Droid.org, IzzyOnDroid, the F-Droid Archive, and about thirty projects'
    own repositories are in the list (Settings → F-Droid repositories).
-4. **Obtainium**: its export file (Obtainium → Import/export → Export), imported in the settings.
+3. **Obtainium**: its export file (Obtainium → Import/export → Export), imported in the settings.
    Only links to code hosting count: an app Obtainium follows on a website or on F-Droid doesn't
    say where its code is.
-5. **Package names**: `io.github.user.app` / `com.github.user.app` → github.com/user/app, and
+4. **Package names**: `io.github.user.app` / `com.github.user.app` → github.com/user/app, and
    likewise `io.gitlab.*` and `org.codeberg.*` / `page.codeberg.*`. A guess is only kept when the
    repository exists, and it's shown as a guess.
 
@@ -82,7 +81,7 @@ need their own application, so they take pasted tokens. Forgejo/Gitea (Codeberg)
 flow, and its OAuth tokens have no scopes (full control of the account), so it takes pasted tokens
 too.
 
-**codeberg.org** has no device flow, so its sign-in goes through the phone's browser, butForgejo's
+**codeberg.org** has no device flow, so its sign-in goes through the phone's browser, but Forgejo's
 OAuth tokens have no scopes, so this grants full control of the account: the safer choice of a
 token is offered first, and this as the alternative. Tokens last an hour and are renewed without a
 secret.
