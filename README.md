@@ -62,7 +62,7 @@ An app's card shows a **Donate** button when there's a way to support it:
    mobile data only if the index setting says to download).
 
 Opening one of an app's ways to donate makes its Donate button solid: whether a donation went
-through, there's no knowing.
+through, the app can't know.
 
 Pages open in the browser; Bitcoin and Litecoin addresses open as `bitcoin:`/`litecoin:` links, so
 an installed wallet app takes them (as in F-Droid), or are copied when there's none. The web
