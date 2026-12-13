@@ -46,6 +46,47 @@ class SourcesTest {
         assertEquals(idx, RepoIndex.fromJson(idx.toJson()))
     }
 
+    @Test fun indexV2Diff() {
+        val old = FdroidIndex.parseV2(stream("""
+            {"repo": {"name": {"en-US": "Repo"}},
+             "packages": {
+               "same": {"metadata": {"sourceCode": "https://a/same", "liberapay": "same"}},
+               "moved": {"metadata": {"sourceCode": "https://a/old", "donate": ["https://ko-fi.com/x"]}},
+               "gone": {"metadata": {"sourceCode": "https://a/gone"}},
+               "dropped": {"metadata": {"sourceCode": "https://a/dropped", "liberapay": "d"}}
+             }}
+        """.trimIndent()), "v2:1")
+        // Only what changed: a new source keeps the donation, a package goes, a field goes, one arrives
+        val diff = """
+            {"repo": {"timestamp": 2},
+             "packages": {
+               "same": {"metadata": {"lastUpdated": 2}, "versions": {"x": null}},
+               "moved": {"metadata": {"sourceCode": "https://a/new"}},
+               "gone": null,
+               "dropped": {"metadata": {"liberapay": null}},
+               "new": {"metadata": {"sourceCode": "https://a/new2", "donate": ["https://liberapay.com/n"], "name": {"en-US": "N"}}}
+             }}
+        """.trimIndent()
+        // The version is the one the diff says it brings to
+        val idx = FdroidIndex.applyV2Diff(stream(diff), old, "v2:9")
+        assertEquals("v2:2", idx.version)
+        assertEquals("Repo", idx.name)
+        assertEquals(
+            mapOf("same" to "https://a/same", "moved" to "https://a/new", "dropped" to "https://a/dropped", "new" to "https://a/new2"),
+            idx.sources,
+        )
+        assertEquals(listOf("https://ko-fi.com/x"), idx.donations.getValue("moved").map { it.url })
+        assertEquals(listOf("https://liberapay.com/same"), idx.donations.getValue("same").map { it.url })
+        assertNull(idx.donations["dropped"])
+        // The old copy is untouched, and the new one survives the cache
+        assertEquals("https://a/old", old.sources["moved"])
+        assertEquals(idx, RepoIndex.fromJson(idx.toJson()))
+    }
+
+    @Test fun olderCachesAreReadAgain() {
+        assertNull(RepoIndex.fromJson(org.json.JSONObject("""{"format": 2, "name": "x", "version": "v2:1", "sources": {}, "donations": {}}""")))
+    }
+
     @Test fun repoAddresses() {
         assertEquals("https://example.org/fdroid/repo", FdroidIndex.normalizeAddress("fdroidrepos://example.org/fdroid/repo?fingerprint=AB12"))
         assertEquals("https://ljlies.github.io/LjL-Droid/repo", FdroidIndex.normalizeAddress("https://fdroid.link/#https://ljlies.github.io/LjL-Droid/repo?fingerprint=A5"))
