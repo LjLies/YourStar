@@ -75,11 +75,13 @@ Accounts → github.com → **Sign in with GitHub** uses GitHub's OAuth device f
 code, you approve it at github.com/login/device, and GitHub gives the app a token for your account.
 The access can be revoked on GitHub under Settings → Applications.
 
-**gitlab.com** works the same way, although `api` gives full access to the GitLab account, as
-a token able to star would; YourStar only stars and unstars with it. Other GitLab servers would each
-need their own application, so they take pasted tokens. Forgejo/Gitea (Codeberg) has no device
-flow, and its OAuth tokens have no scopes (full control of the account), so it takes pasted tokens
-too.
+**gitlab.com** also uses the OAuth device flow. YourStar requests `api`, which grants broad
+read and write access to the GitLab API. YourStar uses it to identify your account, read project
+details and star status, and add or remove stars. GitLab's fine-grained OAuth beta is currently
+limited to first-party apps. Other GitLab servers require a separate OAuth application per
+instance, so YourStar uses pasted tokens for those servers.
+[GitLab OAuth scopes](https://docs.gitlab.com/integration/oauth_provider/#view-all-authorized-applications) ·
+[Fine-grained OAuth beta](https://gitlab.com/gitlab-org/gitlab/-/work_items/605306)
 
 **codeberg.org** has no device flow, so its sign-in goes through the phone's browser, but Forgejo's
 OAuth tokens have no scopes, so this grants full control of the account: the safer choice of a
@@ -93,9 +95,19 @@ Tokens are stored encrypted with an AES key in the Android Keystore, and left ou
 | Site | API | Token |
 |---|---|---|
 | GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
-| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`), or a pasted personal access token with `api` (no narrower scope can star; both give full access to the account). Other GitLab servers: pasted tokens |
+| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`). The pasted-token option works with a classic personal access token with `api`. GitLab also supports fine-grained personal access tokens on eligible instances. |
 | Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | A token with `user` *and* `repository`: Read and write. On codeberg.org, also **sign in through the browser** (OAuth with PKCE, a public application: no secret), offered second because Forgejo's OAuth tokens have no scopes, so it grants the whole account |
 | Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
+
+GitLab introduced fine-grained personal access tokens in 18.10 as a beta and made them generally
+available in 19.2. These tokens can star and unstar projects covered by a project-level
+`Project: Update` grant, which also allows other project updates within the token owner's
+permissions. YourStar's account and star-sync calls also use `User: Read` and user-level
+`Project: Read`. Project details and starrer lookups use project-level `Project: Read` where
+the instance requires an explicit grant. A token's project coverage determines which
+repositories you can star with it.
+[Fine-grained personal access tokens](https://docs.gitlab.com/auth/tokens/fine_grained_access_tokens/) ·
+[REST API permissions](https://docs.gitlab.com/auth/tokens/fine_grained_access_tokens_rest/)
 
 Hosts that aren't in the built-in lists are recognised by asking their API (`/api/v1/version`
 for Forgejo/Gitea, `/api/v4/…` for GitLab); a self-hosted server can also be added by hand under
