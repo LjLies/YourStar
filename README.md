@@ -57,17 +57,14 @@ An app's card shows a **Donate** button when there's a way to support it:
 2. otherwise, the repository's own `FUNDING.yml` (GitHub's Sponsor button file, looked for where
    GitHub looks: `.github/`, the root, `docs/`, then the owner's `.github` repository) and
    `funding.json` ([fundingjson.org](https://fundingjson.org/)), read as files from the default
-   branch without a token. For apps as they scroll into view, at most once a day each; and, when
-   the Donate filter is opened, for every app not looked up this week, one every 2 seconds (on
-   mobile data only if the index setting says to download).
+   branch without a token, for the apps you scroll to, and for all of them when the Donate filter
+   is opened (on mobile data only if the index setting says to download).
 
 Opening one of an app's ways to donate makes its Donate button solid: whether a donation went
 through, the app can't know.
 
 Pages open in the browser; Bitcoin and Litecoin addresses open as `bitcoin:`/`litecoin:` links, so
-an installed wallet app takes them (as in F-Droid), or are copied when there's none. The web
-addresses of the FUNDING.yml platforms are the ones GitHub links to, as collected by
-[git-pkgs/forge](https://github.com/git-pkgs/forge)'s funding package.
+an installed wallet app takes them (as in F-Droid), or are copied when there's none.
 
 ### Signing in to GitHub and gitlab.com
 
@@ -77,42 +74,33 @@ The access can be revoked on GitHub under Settings → Applications.
 
 **gitlab.com** works the same way, although `api` gives full access to the GitLab account, as
 a token able to star would; YourStar only stars and unstars with it. Other GitLab servers would each
-need their own application, so they take pasted tokens. Forgejo/Gitea (Codeberg) has no device
-flow, and its OAuth tokens have no scopes (full control of the account), so it takes pasted tokens
-too.
+need their own application, so they take pasted tokens, and so do Forgejo and Gitea servers
+other than codeberg.org.
 
 **codeberg.org** has no device flow, so its sign-in goes through the phone's browser, but Forgejo's
 OAuth tokens have no scopes, so this grants full control of the account: the safer choice of a
-token is offered first, and this as the alternative. Tokens last an hour and are renewed without a
-secret.
+token is offered first, and this as the alternative.
 
-Tokens are stored encrypted with an AES key in the Android Keystore, and left out of backups.
+Tokens are stored encrypted on the phone, with a key in the Android Keystore, and left out of
+backups.
 
-### Technicalities of starring
+### Starring elsewhere
 
-| Site | API | Token |
-|---|---|---|
-| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
-| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`). The pasted-token option works with a classic personal access token with `api`. GitLab also supports fine-grained personal access tokens on eligible instances. |
-| Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | A token with `user` *and* `repository`: Read and write. On codeberg.org, also **sign in through the browser** (OAuth with PKCE, a public application: no secret), offered second because Forgejo's OAuth tokens have no scopes, so it grants the whole account |
-| Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
+GitHub needs **Sign in with GitHub** or a pasted **classic** token with `public_repo`: fine-grained
+tokens can't star other people's repositories. GitLab takes a token with `api`, and Forgejo/Gitea
+one with `user` and `repository` (read and write). On any other site (SourceHut, Bitbucket, a
+project's own site…) the star opens the repository in the browser and counts it as starred.
+A self-hosted server can be added by hand under Accounts. When a site refuses a star, the
+message says why, with the site's own answer.
 
-Hosts that aren't in the built-in lists are recognised by asking their API (`/api/v1/version`
-for Forgejo/Gitea, `/api/v4/…` for GitLab); a self-hosted server can also be added by hand under
-Accounts. Without a token for a site, the star offers to add one or to star in the browser.
+### What is sent where
 
-A card suggests adding a token for the site with the most apps in the queue that could be starred
-from here, when they're at least 5 and at least a tenth of the queue: worth it for GitHub, and for
-GitLab or Codeberg when many of your apps live there, but not for a server with an app or two (their
-star asks for a token when tapped). Swiped away or closed, it doesn't come back for that site.
-
-When a site refuses a star, the snackbar says why, with the site's own answer (HTTP status and
-message), and stays until it's dismissed.
-
-The same APIs give each repository's description, its stars, whether it's archived, and (with a
-token) whether you starred it already; they're fetched as the list is scrolled, at most once a day
-per app, and a refresh fetches the queue's missing star counts so it can be sorted by them. A site
-that answers "rate limited" is left alone for 15 minutes.
+- For every installed app with a repository on GitHub, GitLab or a Forgejo/Gitea server, YourStar
+  asks that site for the repository's description and stars, without an account, as the list is
+  scrolled and when the queue is refreshed. The site sees your IP address and which repositories
+  you have apps from.
+- With a token, it also asks whether you starred each repository, and stars and unstars with it.
+- The F-Droid indexes are downloaded from the repositories listed in the settings.
 
 ## Building
 
@@ -130,6 +118,19 @@ Unit tests, and screenshots of the main screens rendered with Robolectric (plus 
 every default repository, and the GitHub, GitLab and Codeberg APIs.
 
 Debug builds are signed with the throwaway key in `app/debug.keystore`, so they update each other.
+
+## Starring APIs
+
+| Site | API | Token |
+|---|---|---|
+| GitHub | `PUT`/`DELETE /user/starred/{owner}/{repo}` | **Sign in with GitHub** (OAuth device flow, scope `public_repo`), or a pasted **classic** token with `public_repo`. Fine-grained tokens and GitHub Apps can't be used: starring needs `starring=write` *and* `metadata=read` on the starred repository, and those can only hold `metadata=read` for the repositories they were given (or are installed on), so starring anyone else's gets "403 Resource not accessible by personal access token" (or "…by integration"). Checking and listing stars does work with them |
+| GitLab (gitlab.com, invent.kde.org, gitlab.gnome.org, framagit.org, salsa.debian.org, … any instance) | `POST /projects/:id/star`, `/unstar` | **Sign in with GitLab** on gitlab.com (OAuth device flow, scope `api`). The pasted-token option works with a classic personal access token with `api`. GitLab also supports fine-grained personal access tokens on eligible instances. |
+| Forgejo / Gitea (codeberg.org, … any instance) | `PUT`/`DELETE /api/v1/user/starred/{owner}/{repo}` | A token with `user` *and* `repository`: Read and write. On codeberg.org, also **sign in through the browser** (OAuth with PKCE, a public application: no secret), offered second because Forgejo's OAuth tokens have no scopes, so it grants the whole account |
+| Anything else (SourceHut, Bitbucket, a project's own site…) | none | The star opens the repository in the browser and counts it as starred |
+
+Hosts that aren't in the built-in lists are recognised by asking their API (`/api/v1/version`
+for Forgejo/Gitea, `/api/v4/…` for GitLab); a self-hosted server can also be added by hand under
+Accounts. Without a token for a site, the star offers to add one or to star in the browser.
 
 ## License
 
